@@ -11,9 +11,9 @@
 
 指针会轻轻转动，光线随之掠过晶面。忙碌时，三颗小晶体会依次亮起。喜欢静止的指针，可以选择 **Static** 方案。
 
-![IceGem 冰蓝、紫罗兰、玫瑰粉、薄荷绿和琥珀五种配色](themes/icegem/preview/colorways.png)
+![IceGem 4.5 冰蓝版的 18 种指针在深浅背景下的效果](themes/icegem/preview/all-components-4.5-tail-drop/icegem-all-components.png)
 
-[查看 Windows 4.5 后台运行时的环绕动画](themes/icegem/preview/working-4.5-split-material/working-crystal-ring.gif)
+[查看 4.5 完整动图（20 MB）](themes/icegem/preview/all-components-4.5-tail-drop/icegem-all-components.gif) · [查看后台运行时的环绕动画](themes/icegem/preview/working-4.5-split-material/working-crystal-ring.gif)
 
 ### Windows
 

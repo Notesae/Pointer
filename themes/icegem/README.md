@@ -4,7 +4,7 @@
 
 冰蓝、紫罗兰、玫瑰粉、薄荷绿、琥珀五套配色，沿用修长晶体造型和加强版点击线条。
 
-![五色预览](preview/colorways.png)
+![IceGem 4.5 冰蓝版的 18 种指针在深浅背景下的效果](preview/all-components-4.5-tail-drop/icegem-all-components.png)
 
 ## 4.5 更新 · 三晶分离
 
