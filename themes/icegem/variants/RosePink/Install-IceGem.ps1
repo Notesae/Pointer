@@ -31,7 +31,7 @@ if([string]::IsNullOrWhiteSpace($localData)){$localData=$env:LOCALAPPDATA}
 if([string]::IsNullOrWhiteSpace($localData)){throw 'Windows did not provide a LocalApplicationData directory.'}
 $root=Join-Path -Path $localData -ChildPath 'IceGem-Managed'
 $backupRoot=Join-Path -Path $localData -ChildPath 'IceGem-Backups'
-Write-Host "IceGem 4.5 RosePink installer | Source: $SourceRoot"
+Write-Host "IceGem 4.6 RosePink installer | Source: $SourceRoot"
 Write-Host "User data: $localData"
 $baseline=Join-Path $backupRoot 'Before-IceGem.clixml'
 $marker=Join-Path $root '.icegem-managed'
@@ -150,14 +150,14 @@ try {
             Check-Cursor $path
         }
         $linkExpected=@{
-            '32'='2E6854A9FE60008B8B248D3A65AEDB2465D5F31A77AFE6FA85B972292D1379DD'
-            '48'='28428C164E22AD293E294DD6F7F537B27549D04F9D23669B2560FE998FA0C214'
-            '64'='DBE537D9C14B0F0A848AD7D882F700C88841AC7E2F1325FD907C565D6AF8D1DF'
-            'multi'='B95948DB38A1125398B2E00E08D2E7846AF93337B772D119EE0E4259D24EF8EB'
+            '32'='C314985AB959838A638E88FABCED328F4D6040E3BD3EE1D73B70CBFCD46D3643'
+            '48'='82978525E689356B6A0A41DE8E236C2DC29173369800EBC59C6D5417D8DEF134'
+            '64'='98195D6819CE852992DCD388E99AA10E1D09DEF6A4A6D2A02EA95CAC101A500B'
+            'multi'='3B3B0A025E54AE6E3BC2B1186294F819FD5B83595AF4FF94DBB748FAE0666E29'
         }
         $linkSource=Join-Path $source 'icegem-link.cur'
         if((Get-FileHash -LiteralPath $linkSource -Algorithm SHA256).Hash -ne $linkExpected[$Size]){
-            throw 'Link resource is not the 4.5 RosePink rotating crystal. Extract the complete versioned package into a NEW folder.'
+            throw 'Link resource is not the 4.6 RosePink rotating crystal. Extract the complete versioned package into a NEW folder.'
         }
         $before=Capture-Settings
         New-Item -ItemType Directory -Path $backupRoot -Force | Out-Null
@@ -204,7 +204,7 @@ try {
         $expectedLink=Join-Path $destination "icegem-link.$linkExtension"
         if($activeLink -ne $expectedLink){throw "Link registry readback mismatch: $activeLink"}
         if((Get-FileHash -LiteralPath $activeLink -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath (Join-Path $source "icegem-link.$linkExtension") -Algorithm SHA256).Hash){throw 'Installed Link hash mismatch.'}
-        Write-Host '[VERIFIED] Link Select = 4.5 RosePink ROTATING CRYSTAL (file + registry).' -ForegroundColor Cyan
+        Write-Host '[VERIFIED] Link Select = 4.6 RosePink ROTATING CRYSTAL (file + registry).' -ForegroundColor Cyan
         Write-Host "Active Hand: $activeLink"
         $mutationStarted=$false
         Write-Host "Installed and applied: IceGem RosePink $Mode ($Size)" -ForegroundColor Green

@@ -1,7 +1,6 @@
 {
   "theme": "RosePink",
-  "alpha_unchanged": true,
-  "hotspots_unchanged": true,
-  "ice_blue_identical_to_v3_5": false,
-  "windows_runtime": "NOT RUN"
+  "gemstone": "粉色尖晶石",
+  "version": "4.6",
+  "binary_checks": "PASS: binary structure, bounds, alpha, hotspots, animated frame variation"
 }

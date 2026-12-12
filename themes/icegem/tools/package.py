@@ -1,4 +1,4 @@
-"""从已构建的五色资源生成 4.5 Windows 包；Linux 仅在显式要求时构建。"""
+"""Package IceGem for Windows and optionally Linux."""
 from pathlib import Path
 import argparse
 import base64
@@ -12,8 +12,10 @@ import zipfile
 from urllib.parse import quote
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='4.5'
-COLORS=('IceBlue','Violet','RosePink','Mint','Amber')
+THEME=json.loads((ROOT/'theme.json').read_text(encoding='utf-8'))
+VERSION=THEME['version']
+COLORS=THEME['variants']
+SHARED=ROOT/'variants/icegem_render'
 
 
 def load_module(name,path):
@@ -30,8 +32,17 @@ def package(windows_only=True):
     windows=dist/f'IceGem-{VERSION}-Color-Collection.zip'
     staged=windows.with_suffix('.tmp.zip')
     with zipfile.ZipFile(staged,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
+        for path in sorted(SHARED.glob('*.py')):
+            archive.write(path, 'IceGem-Colors/icegem_render/'+path.name)
+        links=[]
         for color in COLORS:
             folder=ROOT/'variants'/color
+            info=json.loads((folder/'theme.json').read_text(encoding='utf-8'))
+            if info['theme']!=color or info['version']!=VERSION:
+                raise ValueError(f'Mismatched theme metadata for {color}')
+            links.append(f'<a href="{color}/preview/IceGem-Preview.html">'
+                         f'<img src="{color}/preview/icegem-normal-64.png" alt="">'
+                         f'<b>{info["gemstone"]}</b><small>{color}</small></a>')
             for path in sorted(folder.rglob('*')):
                 if not path.is_file() or '__pycache__' in path.parts or 'animation' in path.parts:
                     continue
@@ -51,8 +62,15 @@ def package(windows_only=True):
                 archive.write(path,'IceGem-Colors/companion/'+path.name)
         archive.writestr('IceGem-Colors/Start-Companion.cmd','@echo off\r\ncall "%~dp0companion\\Start.cmd"\r\n')
         # 分色页面直接预览对应安装资源，减少重复内嵌帧与不一致的动画时间表。
-        links=''.join(f'<li><a href="{color}/preview/IceGem-Preview.html">{color}</a></li>' for color in COLORS)
-        archive.writestr('IceGem-Colors/IceGem-Colors-Preview.html',f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>IceGem {VERSION}</title><h1>IceGem {VERSION} · 晶体旋律</h1><p>选择颜色查看不同幅度的原生晶体旋转和三晶体等待动画。</p><ul>'+links+'</ul></html>')
+        archive.writestr('IceGem-Colors/IceGem-Colors-Preview.html',f'''<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IceGem {VERSION}</title><style>
+body{{margin:12vh auto;padding:0 6vw;max-width:960px;font:16px system-ui;background:#101b2b;color:#eef6ff}}
+main{{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:48px 0}}
+a{{display:grid;justify-items:center;padding:24px 0;gap:10px;color:inherit;text-decoration:none}}
+a:hover,a:focus-visible{{background:#22314a}}small,p{{color:#b4c5da}}
+</style><h1>IceGem {VERSION}</h1><p>选择一颗宝石，预览全部 18 种指针。</p>
+<main>{''.join(links)}</main><p>双击对应的 Install-配色名.cmd 安装。例如，海蓝宝使用 Install-IceBlue.cmd。</p></html>''')
         archive.writestr('IceGem-Colors/README.txt',f'IceGem {VERSION}\nInstall: Install-<Color>.cmd\nOptional interaction: Start-Companion.cmd\nCompanion does not change the cursor theme or start automatically at login.\n')
     with zipfile.ZipFile(staged) as archive:
         assert archive.testzip() is None
@@ -66,6 +84,8 @@ def package(windows_only=True):
     metadata={'version':f'{VERSION}-linux.1','sizes':linux.SIZES,'themes':[],'aliases':linux.ALIASES,'animation':{}}
     # payload 只存常规文件；别名独立保存为 tar 符号链接，不需要宿主的 symlink 权限。
     payload={name:(ROOT/'linux'/name).read_bytes() for name in ('Install.sh','install.py','README.md','build.py','requirements-build.txt','validate.py')}
+    for path in sorted(SHARED.glob('*.py')):
+        payload['source/variants/icegem_render/'+path.name]=path.read_bytes()
     aliases={}
     for color in COLORS:
         path=ROOT/'variants'/color/'tools/build.py'

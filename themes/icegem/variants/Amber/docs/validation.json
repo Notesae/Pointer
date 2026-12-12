@@ -6,5 +6,5 @@
     "images": 7770,
     "ani_frames": 5108
   },
-  "windows_runtime": "NOT RUN; use tools/Validate-Windows.ps1"
+  "windows_runtime": "PASS: LoadImage, multi CUR/ANI at 32/48/64 px (99 loads)"
 }

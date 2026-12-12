@@ -1,13 +1,51 @@
 """验证 IceGem 动效时序、周期闭合、热点及静态角色稳定性。"""
 from pathlib import Path
 import importlib.util
+import json
 import unittest
+from xml.etree import ElementTree
 from PIL import ImageChops, ImageStat
 
 ROOT=Path(__file__).resolve().parents[1]
 
 class MotionTests(unittest.TestCase):
     """用实际五色渲染器验证用户可感知的动效约束。"""
+    def test_facets_and_sparkle(self):
+        """A white return and coloured shadow must survive downsampling, even at rest."""
+        theme = json.loads((ROOT/'theme.json').read_text(encoding='utf-8'))
+        cuts = set()
+        for color in theme['variants']:
+            folder = ROOT/'variants'/color
+            spec = importlib.util.spec_from_file_location(color,folder/'tools/build.py')
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            renderer = module.renderer
+            metadata = json.loads((folder/'theme.json').read_text(encoding='utf-8'))
+            self.assertEqual(metadata['gemstone'],renderer.stone.name)
+            self.assertEqual(len(module.ANIMATIONS),theme['animated_states'])
+            self.assertEqual(len(module.NAMES),theme['states_per_variant'])
+            first = renderer.geometry('normal')
+            doc = ElementTree.fromstring(renderer.svg(first))
+            faces = doc.findall('.//{*}polygon')
+            cuts.add(tuple(p.attrib['points'] for p in faces))
+            for size in theme['sizes']:
+                with self.subTest(color=color,size=size):
+                    im = renderer.render(first,size)
+                    pixels = [im.getpixel((x,y)) for y in range(size) for x in range(size)
+                              if im.getpixel((x,y))[3] > 235]
+                    light = sorted(.2126*r + .7152*g + .0722*b for r,g,b,_ in pixels)
+                    chroma = sorted(max(r,g,b)-min(r,g,b) for r,g,b,_ in pixels)
+                    self.assertGreater(light[-1],235)
+                    self.assertGreater(light[-len(light)//10]-light[len(light)//10],95)
+                    self.assertGreater(chroma[len(chroma)//2],65)
+            # Only internal light changes when the cut turns half a revolution.
+            a = renderer.render(first,64)
+            b = renderer.render(renderer.geometry('normal',48),64)
+            self.assertEqual(a.getchannel('A').tobytes(),b.getchannel('A').tobytes())
+            change = ImageChops.difference(a.convert('L'),b.convert('L'))
+            self.assertGreater(change.getextrema()[1],90)
+        self.assertEqual(len(cuts),len(theme['variants']))
+
     def test_approved_unavailable_preview(self):
         """检查失能下垂五色多尺寸与确认稿相同，热点、标识和首尾保持稳定。"""
         import preview_unavailable_tail_drop as approved

@@ -1,7 +1,7 @@
 {
   "id": "icegem",
   "name": "IceGem 冰晶宝石",
-  "version": "4.4",
+  "version": "4.6",
   "platform": "Windows",
   "variants": [
     "IceBlue",
@@ -16,8 +16,8 @@
     48,
     64
   ],
-  "package": "dist/IceGem-4.4-Color-Collection.zip",
-  "animated_states": 14,
-  "animation_timing": "Per-state jiffy tables in variants/*/tools/build.py",
+  "package": "dist/IceGem-4.6-Color-Collection.zip",
+  "animated_states": 15,
+  "animation_timing": "variants/icegem_render/__init__.py",
   "companion": "companion/README.md"
 }

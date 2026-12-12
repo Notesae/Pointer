@@ -4,21 +4,21 @@
 
 | 主题 | Windows | Linux |
 | --- | --- | --- |
-| IceGem · 五色冰晶 | [下载 4.5（ZIP）](themes/icegem/dist/IceGem-4.5-Color-Collection.zip?raw=true) | [下载 4.4（TAR.GZ）](themes/icegem/dist/IceGem-4.4-Linux.tar.gz?raw=true) |
+| IceGem · 五色冰晶 | [下载 4.6（ZIP）](themes/icegem/dist/IceGem-4.6-Color-Collection.zip?raw=true) | [下载 4.4（TAR.GZ）](themes/icegem/dist/IceGem-4.4-Linux.tar.gz?raw=true) |
 | Cat Paw · 猫爪 | 暂未提供 | [下载 0.5.1（TAR.GZ）](themes/cat-paw/dist/CatPaw-0.5.1-Linux.tar.gz?raw=true) |
 
 ## IceGem · 五色冰晶
 
-指针会轻轻转动，光线随之掠过晶面。忙碌时，三颗小晶体会依次亮起。喜欢静止的指针，可以选择 **Static** 方案。
+Windows 4.6 给五种颜色配了不同的切面。海蓝宝透出水蓝色的长亮面，祖母绿以阶梯切面交替反光，金色锆石在转动时会闪出一线彩光。喜欢静止的指针，可以选择 **Static** 方案。
 
-![IceGem 4.5 冰蓝版的 18 种指针在深浅背景下的效果](themes/icegem/preview/all-components-4.5-tail-drop/icegem-all-components.png)
+![IceGem 五种宝石的放大图和 32、48、64 像素实帧](themes/icegem/preview/gemstones-4.6.png)
 
-[查看 4.5 完整动图（20 MB）](themes/icegem/preview/all-components-4.5-tail-drop/icegem-all-components.gif) · [查看后台运行时的环绕动画](themes/icegem/preview/working-4.5-split-material/working-crystal-ring.gif)
+[查看五色转动和火彩](themes/icegem/preview/gemstones-4.6.webp)
 
 ### Windows
 
 1. 完整解压 ZIP，打开 `IceGem-Colors-Preview.html` 预览五种配色。
-2. 双击喜欢的颜色对应的安装文件。例如，冰蓝选 `Install-IceBlue.cmd`，薄荷绿选 `Install-Mint.cmd`。
+2. 双击喜欢的颜色对应的安装文件。例如，海蓝宝选 `Install-IceBlue.cmd`，祖母绿选 `Install-Mint.cmd`。
 3. 默认启用动态版。打开 **鼠标属性 → 指针 → 方案**，可切换已安装的颜色或选择静态版。
 
 [查看全部配色的安装文件、恢复与卸载方法](themes/icegem/)
