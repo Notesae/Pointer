@@ -6,7 +6,7 @@ import ctypes.util
 import json
 import os
 import struct
-from build import ALIASES, SIZES, ANIMATED
+from build import ALIASES, SIZES
 
 
 class CursorImage(C.Structure):
@@ -36,11 +36,14 @@ def validate(folder):
         counts['themes'] += 1
         for state, aliases in ALIASES.items():
             path = theme / 'cursors' / aliases[0]
-            frames = timing[state]['frames'] if theme.name.endswith('Animated') and state in ANIMATED else 1
+            frames = timing[state]['frames'] if theme.name.endswith('Animated') else 1
+            assert frames >= 1, path
+            period = timing[state]['periodMs'] if frames > 1 else 0
             b = path.read_bytes()
             magic, header, version, ntoc = struct.unpack_from('<4I', b)
             assert (magic, header, version, ntoc) == (0x72756358, 16, 0x10000, frames * len(SIZES))
             end = 16 + 12 * ntoc
+            frame_counts = {size: 0 for size in SIZES}
             periods = {size: 0 for size in SIZES}
             for k in range(ntoc):
                 kind, nominal, offset = struct.unpack_from('<3I', b, 16 + k * 12)
@@ -53,11 +56,12 @@ def validate(folder):
                 assert pixels[(hy * width + hx) * 4 + 3] > 0, (path, nominal, hx, hy)
                 for blue, green, red, alpha in struct.iter_unpack('4B', pixels):
                     assert max(blue, green, red) <= alpha
+                frame_counts[nominal] += 1
                 periods[nominal] += delay
                 end = offset + 36 + len(pixels)
             assert end == len(b)
-            if frames > 1:
-                assert set(periods.values()) == {timing[state]['periodMs']}
+            assert set(frame_counts.values()) == {frames}, path
+            assert set(periods.values()) == {period}, path
             for size in SIZES:
                 loaded = lib.XcursorFilenameLoadImages(os.fsencode(path), size)
                 assert loaded and loaded.contents.nimage == frames, path

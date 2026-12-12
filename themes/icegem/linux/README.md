@@ -77,24 +77,16 @@ gsettings set org.gnome.desktop.interface cursor-size 32
 
 Flatpak、Snap、远程桌面、浏览器自定义 cursor 或软件内置光标可能使用不同的资源路径。此安装器不会自动放宽沙箱权限；若只有特定软件不生效，请记录软件名、安装来源和 X11/Wayland 会话类型后再排查。
 
-## 构建与验证
+## 从源码构建
 
-尺寸为 24/32/48/64/96px。32/48/64 的几何与热点沿用 Windows 版本；24px 手写热点向笔尖内侧取整。Xcursor 像素采用预乘 Alpha，防止半透明边缘出现色边。
-
-从源码构建需要 Python 3、Pillow、CairoSVG 和 Cairo 系统库。仓库用户先进入 `themes/icegem/linux/`，再执行以下命令；构建后才能运行本目录的安装器：
+仓库源码使用当前宝石材质，4.4 压缩包自带当时的渲染器。构建需要 Python、Pillow、CairoSVG 和 Cairo，原生加载检查需要 libXcursor。在 `themes/icegem/linux/` 中运行以下命令。
 
 ```bash
-python3 -m pip install Pillow CairoSVG
+python3 -m pip install -r requirements-build.txt
 python3 build.py
 python3 validate.py
 python3 test_install.py
 ```
-
-仓库中的构建器读取相邻 `variants/`；安装包中的构建器读取 `source/variants/`。运行验证需要系统 `libXcursor`。
-
-4.2 的跨平台结构检查见主题 `preview/motion-4.2-validation.json`。当前 Windows 构建机没有执行新版 `libXcursor` 原生加载；可在 Linux 运行 `python validate.py themes` 验证原生加载及别名解析。仓库 `validation.json` 为历史版本记录。安装器测试使用隔离的临时目录及模拟桌面设置。
-
-**尚未在真实 Zorin OS 18.1 Pro 桌面执行安装、动画播放和多屏/DPI 验收。** 本地库加载通过不能代替 Zorin 实机验证。
 
 ## 参考
 

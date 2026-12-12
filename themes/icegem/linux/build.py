@@ -9,8 +9,6 @@ from PIL import Image, ImageChops
 HERE = Path(__file__).resolve().parent
 COLORS = ('IceBlue', 'Violet', 'RosePink', 'Mint', 'Amber')
 SIZES = (24, 32, 48, 64, 96)
-# 支持原生动画的角色；实际帧数和时长从配色生成器读取。
-ANIMATED = ('normal','working','busy','link','help','location','person','text','vertical-text','move','resize-ew','resize-ns','resize-nwse','resize-nesw')
 
 
 def hotspot(renderer, name, size):
@@ -63,6 +61,8 @@ def build(variants, output):
         spec = importlib.util.spec_from_file_location('icegem_' + color, variants / color / 'tools/build.py')
         renderer = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(renderer)
+        if hasattr(renderer, "VERSION"):
+            metadata["version"] = f"{renderer.VERSION}-linux.1"
         rendered = {}
         for name, _, _ in renderer.NAMES:
             # 与 Windows 共用 jiffy 时间表，累计取整保证 Linux 周期总长相同。
@@ -82,8 +82,9 @@ def build(variants, output):
             (root / '.icegem-linux').write_text('IceGem-Linux-v1\n')
             for name, aliases in ALIASES.items():
                 images = rendered[name]
-                if mode == 'Static' and name in ANIMATED:
-                    images = [(n, h, 0, im) for n, h, _, im in images[::len(renderer.ANIMATIONS[name])]]
+                if mode == 'Static':
+                    frames = metadata['animation'][name]['frames']
+                    images = [(n, h, 0, im) for n, h, _, im in images[::frames]]
                 canonical = cursors / aliases[0]
                 canonical.write_bytes(encode(images))
                 for alias in aliases[1:]:
