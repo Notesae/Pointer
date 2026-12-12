@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Check delivery coverage, SVG safety, sizes, hotspots and raster clipping."""
 import json
+import re
 import struct
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from build_assets import CURSOR_STATES, cursor, svg
 
 ROOT=Path(__file__).resolve().parents[1]
 theme=json.loads((ROOT/'theme.json').read_text())
@@ -13,8 +15,12 @@ expected={(c,s,n) for c in theme['colorways'] for s in theme['sizes'] for n in s
 actual={(i['color'],i['size'],i['state']) for i in manifest['cursors']}
 assert expected==actual and len(actual)==len(manifest['cursors'])
 ns='{http://www.w3.org/2000/svg}'
+labels = {state: title for state, title, _ in CURSOR_STATES}
 for item in manifest['cursors']:
     f=ROOT/item['file']; root=ET.parse(f).getroot(); size=item['size']
+    state, color = item['state'], item['color']
+    expected_svg = svg(cursor(state, color, size), size, title=f'{labels[state]} · {color} · {size}px')
+    assert f.read_text(encoding='utf-8') == expected_svg, (f, 'Rebuild from the SVG masters')
     assert root.tag==ns+'svg' and root.attrib['width']==str(size) and root.attrib['height']==str(size), f
     assert all(0<=v<size for v in item['hotspot']), f
     png=ROOT/'preview/raster'/item['color']/str(size)/(item['state']+'.png')
@@ -31,6 +37,11 @@ for level in ('small','medium','detail'):
 assert len(manifest['compositions'])==(len(states)+1)*len(theme['colorways'])
 assert not list((ROOT/'assets/states').glob('*/*/click.svg'))
 assert not list((ROOT/'preview/raster').glob('*/*/click.png'))
+for installer in (ROOT/'windows').rglob('*.inf'):
+    raw = installer.read_bytes()
+    encoding = 'utf-16' if raw.startswith((b'\xff\xfe', b'\xfe\xff')) else 'utf-8-sig'
+    for line in raw.decode(encoding).splitlines():
+        assert not re.search(r'\bclick\.(cur|ani)\b', line.partition(';')[0], re.I), installer
 assert {(a['color'],a['size']) for a in manifest['companionAnimations']}=={(c,s) for c in theme['colorways'] for s in theme['sizes']}
 for item in manifest['companionAnimations']:
     assert 'hotspot' not in item and set(item['frames'])=={'press','rebound','rest'}

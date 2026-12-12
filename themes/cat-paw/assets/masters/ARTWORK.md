@@ -21,9 +21,4 @@ Precise background replacement for vectorization. Keep all SIX illustrated objec
 
 以上生成发生在用户提出“不要灰色版本”之前；最终母稿只导入粉色、咖啡色和共用的 I-Beam。提示词保留实际历史，避免将生成过程描述为完全手工绘制。
 
-## 维护与限制
-
-- 普通构建使用已提交的 masters，不调用图像服务。
-- `trace-report.json` 记录三档追踪参数和路径数。
-- 手绘明暗在路径化过程中有色阶离散化，放大到远高于光标尺寸时可见。交付预览均由实际 SVG 渲染。
-- 光标性能最终由栅格化后的系统帧决定；当前还没有运行时与平台性能验收。
+[追踪记录](trace-report.json) 保存三个尺寸档位的参数和路径数。手绘明暗转为路径后，放大时能看到离散色阶。
