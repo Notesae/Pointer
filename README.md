@@ -1,50 +1,54 @@
 # Pointer
 
-> **IceGem 4.5**：后台运行采用三晶分离、环绕与回收动画，优化小晶体切面及光影；仅更新 Windows，Linux 暂留 4.4。[Crystal（切面晶石）](themes/crystal/) 仍作为独立主题开发，静态资源尚需校对，见[后续待办](themes/crystal/TODO.md)。
+为 Windows 和 Linux 换一套鼠标指针。喜欢通透的宝石，可以试试 **IceGem**。想让猫爪跟着鼠标走，可以在 Linux 上试试 **Cat Paw**。
 
-Windows / Linux 自定义光标主题集合。**每套光标独立目录，主题内再区分配色**，方便持续加入不同造型和风格。
+| 主题 | Windows | Linux |
+| --- | --- | --- |
+| IceGem · 五色冰晶 | [下载 4.5（ZIP）](themes/icegem/dist/IceGem-4.5-Color-Collection.zip?raw=true) | [下载 4.4（TAR.GZ）](themes/icegem/dist/IceGem-4.4-Linux.tar.gz?raw=true) |
+| Cat Paw · 猫爪 | 暂未提供 | [下载 0.5.1（TAR.GZ）](themes/cat-paw/dist/CatPaw-0.5.1-Linux.tar.gz?raw=true) |
 
-## 光标主题
+## IceGem · 五色冰晶
 
-| 主题 | 风格 | 配色 | 入口 |
-|---|---|---|---|
-| Crystal（切面晶石） | 完整宝石、台面折射、原生本体动画 | 冰蓝原型 | [设计与动画预览](themes/crystal/) |
-| Cat Paw | 暖白猫咪、独立猫爪、柔和肉垫 | 粉色 / 咖啡色 | [视觉预览与 Linux 安装](themes/cat-paw/) |
-| IceGem | 修长切面、冰透宝石、轻盈微光 | 冰蓝 / 紫罗兰 / 玫瑰粉 / 薄荷绿 / 琥珀 | [预览与安装](themes/icegem/) |
+指针会轻轻转动，光线随之掠过晶面。忙碌时，三颗小晶体会依次亮起。喜欢静止的指针，可以选择 **Static** 方案。
 
-[下载 Cat Paw 0.5.1 Linux 两色安装包](themes/cat-paw/dist/CatPaw-0.5.1-Linux.tar.gz?raw=true) · [Zorin 安装说明](themes/cat-paw/linux/)
+![IceGem 冰蓝、紫罗兰、玫瑰粉、薄荷绿和琥珀五种配色](themes/icegem/preview/colorways.png)
 
-![IceGem 五色预览](themes/icegem/preview/colorways.png)
+[查看 Windows 4.5 后台运行时的环绕动画](themes/icegem/preview/working-4.5-split-material/working-crystal-ring.gif)
 
-[下载 IceGem 4.5 Windows 五色安装包](themes/icegem/dist/IceGem-4.5-Color-Collection.zip?raw=true)
+### Windows
 
-[下载 IceGem 4.4 Linux 安装包](themes/icegem/dist/IceGem-4.4-Linux.tar.gz?raw=true) · [Linux / Zorin 安装说明](themes/icegem/linux/)
+1. 完整解压 ZIP，打开 `IceGem-Colors-Preview.html` 预览五种配色。
+2. 双击喜欢的颜色对应的安装文件。例如，冰蓝选 `Install-IceBlue.cmd`，薄荷绿选 `Install-Mint.cmd`。
+3. 默认启用动态版。打开 **鼠标属性 → 指针 → 方案**，可切换已安装的颜色或选择静态版。
 
-## IceGem 无动画稳定基线
+[查看全部配色的安装文件、恢复与卸载方法](themes/icegem/)
 
-动效改造前保留 **IceGem 4.0 的 Static 全静态方案**作为回退基线（Windows 包提交 `58b6580`，Linux 包提交 `2225503`）。4.0 整个发行包仍含动态方案；只有选择 Static 且退出 Companion 才是完全无动画效果。
+### Linux
 
-- [Windows 4.0 原始归档](themes/icegem/dist/IceGem-4.0-Color-Collection.zip?raw=true)：解压后进入所需配色目录，运行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\Install-IceGem.ps1 -Mode Static`。
-- [Linux 4.0 原始归档](themes/icegem/dist/IceGem-4.0-Linux.tar.gz?raw=true)：安装后选择对应颜色的 `IceGem-<Color>-Static` 主题。
-- Windows 原始包 SHA256：`3fe514214132b23614136316c937e06039ebddc3451dca6e377a7fa169cdcf9a`。已核验压缩包及静态 CUR 资源；历史包不随 4.2 修改。
-- 4.2 为动效迭代版本，尚未完成用户桌面视觉验收，不取代上述稳定外观基线。
+解压后，在 `IceGem-Linux` 文件夹中打开终端，运行以下命令即可启用 32 像素的冰蓝动态版。
 
-## 目录约定
+```bash
+bash Install.sh
+```
 
-| 路径 | 用途 |
-|---|---|
-| `themes/<主题名>/README.md` | 主题说明、预览、安装与构建方法 |
-| `themes/<主题名>/theme.json` | 主题版本、配色和规格 |
-| `themes/<主题名>/variants/<配色名>/` | 各配色的源码、构建器和安装脚本 |
-| `themes/<主题名>/linux/` | Linux 安装器、构建工具与说明 |
-| `themes/<主题名>/preview/` | 预览图片 |
-| `themes/<主题名>/dist/` | 完整可安装分发包 |
-| `themes/<主题名>/tools/` | 主题级构建工具 |
+[更换颜色、尺寸或切换到静态版](themes/icegem/linux/)
 
-发行交付统一打包到 `themes/<主题名>/dist/`，不在仓库根目录保留解压后的运行副本；源码与预览分别留在主题目录中。
+## Cat Paw · 猫爪
 
-新增主题时创建与 `icegem` 同级的目录，独立管理资源与版本，再在上方主题表登记。不同主题不混放文件。主题安装器应使用独立方案名、安装目录与备份归属，避免主题之间互相覆盖。
+暖白小猫搭配粉色或咖啡色肉垫。可以只换系统指针，也可以在支持合成的 X11 桌面上开启猫爪跟随和点击动画。
 
-IceGem 的 CUR/ANI 文件校验已通过；Windows 实机兼容性验证范围见主题说明。
+![Cat Paw 在 Linux 上的忙碌动画](themes/cat-paw/preview/Cat%20Paw%20Linux%20Animation.gif)
 
-IceGem Linux 提供五色动态/静态共十套原生 Xcursor 主题，支持 24/32/48/64/96px；Zorin 桌面实机验收仍待完成。
+解压 Linux 安装包，在解压目录中打开终端。只安装粉色指针时运行以下命令，Wayland 用户也可以用这种方式。
+
+```bash
+bash Install.sh --color pink --size 32 --theme-only
+```
+
+把 `pink` 换成 `coffee` 即可选择咖啡色。在 X11 下，去掉 `--theme-only` 会同时开启猫爪跟随、点击动画和登录自启动。
+
+[查看全部指针样式](themes/cat-paw/preview/Cat%20Paw%20Linux%20Roles.png) · [恢复原指针或卸载](themes/cat-paw/linux/)
+
+## Crystal · 切面晶石（预览）
+
+Crystal 采用更饱满的冰蓝宝石造型，目前还在开发中。可以先看看它在[浅色背景](themes/crystal/preview/crystal-motion-prototype.gif)和[深色背景](themes/crystal/preview/crystal-motion-prototype-dark.gif)下的转动效果。
