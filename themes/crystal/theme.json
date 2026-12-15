@@ -1,13 +1,20 @@
 {
   "id": "crystal",
   "name": "Crystal 切面晶石",
-  "version": "0.1.0-dev",
-  "status": "prototype",
-  "animation": "native body only",
+  "version": "1.0.0",
+  "status": "release",
+  "animation": "Windows ANI",
   "preview_sizes": [
     32,
     48,
     64
   ],
-  "installable": false
+  "windows": {
+    "archive": "dist/Crystal-Windows.zip",
+    "roles": [
+      "Arrow", "Help", "AppStarting", "Wait", "Crosshair", "IBeam", "NWPen", "No",
+      "SizeNS", "SizeWE", "SizeNWSE", "SizeNESW", "SizeAll", "UpArrow", "Hand", "Pin", "Person"
+    ]
+  },
+  "installable": true
 }

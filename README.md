@@ -4,6 +4,7 @@
 
 | 主题 | Windows | Linux |
 | --- | --- | --- |
+| Crystal · 切面晶石 | [下载五色动态与静态指针（ZIP）](themes/crystal/dist/Crystal-Windows.zip?raw=true) | — |
 | Lustre · 双棱彩宝 | [下载动态指针（ZIP）](themes/lustre/dist/Lustre-Windows.zip?raw=true) | — |
 | IceGem · 五色冰晶 | [下载 4.7（ZIP）](themes/icegem/dist/IceGem-4.7-Color-Collection.zip?raw=true) | [下载 4.4（TAR.GZ）](themes/icegem/dist/IceGem-4.4-Linux.tar.gz?raw=true) |
 | Cat Paw · 猫爪 | 暂未提供 | [下载 0.5.1（TAR.GZ）](themes/cat-paw/dist/CatPaw-0.5.1-Linux.tar.gz?raw=true) |
@@ -60,6 +61,12 @@ bash Install.sh --color pink --size 32 --theme-only
 
 [查看全部指针样式](themes/cat-paw/preview/Cat%20Paw%20Linux%20Roles.png) · [恢复原指针或卸载](themes/cat-paw/linux/)
 
-## Crystal · 切面晶石（预览）
+## Crystal · 切面晶石
 
-Crystal 采用更饱满的冰蓝宝石造型，目前还在开发中。可以先看看它在[浅色背景](themes/crystal/preview/crystal-motion-prototype.gif)和[深色背景](themes/crystal/preview/crystal-motion-prototype-dark.gif)下的转动效果。
+主石绕尖端侧转，台面和底尖的反光向相反方向移动。指向链接时，三枚晶片在尖端展开。选择文字时，上下晶冠开合，中央细杆对准插入位置。
+
+![Crystal 的 17 种 Windows 动态指针](themes/crystal/preview/Components.webp)
+
+[下载五色安装包](themes/crystal/dist/Crystal-Windows.zip?raw=true) · [对照五色与 17 种状态](themes/crystal/preview/States.png) · [查看宝石切面与火彩](themes/crystal/preview/gemstones.webp) · [单独选取指针](themes/crystal/)
+
+完整解压 ZIP，打开 `Crystal`，双击 `Install.cmd`。在「鼠标属性 → 指针 → 方案」里选择 Crystal 配色，点击「应用」。`Animated` 为动态版，`Static` 为静态版。

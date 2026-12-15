@@ -1,27 +1,157 @@
 """Check the approved Crystal outline and the separate functional cursor studies."""
 
-import io
+import subprocess
+import sys
 import unittest
 from xml.etree import ElementTree
 
-import cairosvg
 import preview_motion
 import preview_roles
-from PIL import Image
+from components import CURSORS, POINTERS, hotspot
+from gemstones import GEMS, Cut, pavilion
+from PIL import Image, ImageChops, ImageSequence, ImageStat
+from raster import render
+from static_trace import OUTLINE, TABLE
 
 
 class PreviewTests(unittest.TestCase):
-    def test_fixed_silhouette_and_clipped_light(self):
+    def test_frame_api_without_system_cairo(self):
+        probe = """
+import sys
+sys.modules["cairosvg"] = None
+import preview_motion
+preview_motion.document(0, 0)
+"""
+        subprocess.run(
+            [sys.executable, "-c", probe],
+            cwd=preview_motion.ROOT / "tools",
+            check=True,
+        )
+
+    def test_rolling_master_and_distinct_cuts(self):
+        self.assertEqual(set(GEMS), {"IceBlue", "Mint", "Violet", "RosePink", "Amber"})
+        self.assertEqual(len(pavilion(Cut.ZIRCON)), len(pavilion(Cut.BRILLIANT)) + 8)
+        master = (preview_motion.OUT / "static-study-14.svg").read_text(encoding="utf-8")
+        self.assertIn(OUTLINE, master)
+        self.assertIn(TABLE, master)
+        self.assertEqual(render(master, 32).size, (32, 32))
         self.assertEqual(preview_motion.PERIODS, [96, 48, 48, 36])
-        for role, frames in enumerate(preview_motion.PERIODS):
-            shapes = set()
-            for frame in range(frames):
-                doc = ElementTree.fromstring(preview_motion.document(role, frame))
-                polygons = doc.findall(".//{*}polygon")
-                shapes.add(tuple(p.attrib["points"] for p in polygons))
-                self.assertEqual(polygons[-1].attrib["points"], preview_motion.points(preview_motion.OUTER))
-                self.assertIsNotNone(doc.find('.//{*}g[@clip-path="url(#tableClip)"]/{*}rect'))
-            self.assertEqual(len(shapes), 1)
+        cuts = set()
+        for color in GEMS:
+            for role, spec in CURSORS.items():
+                first = preview_motion.document(role, 0, color)
+                self.assertEqual(first, preview_motion.document(role, spec.frames, color))
+                if role not in POINTERS:
+                    continue
+                for frame in (0, spec.frames // 3):
+                    doc = ElementTree.fromstring(preview_motion.document(role, frame, color))
+                    body = doc.find('.//{*}g[@clip-path="url(#bodyClip)"]')
+                    self.assertIsNotNone(body.find('.//{*}g[@clip-path="url(#tableClip)"]/{*}rect'))
+                    for name, path in (("bodyClip", OUTLINE), ("tableClip", TABLE)):
+                        clip = doc.find(f'.//{{*}}clipPath[@id="{name}"]/{{*}}path')
+                        self.assertEqual(clip.get("d"), path)
+                    planes = tuple(p.get("points") for p in body.findall(".//{*}polygon"))
+                    if frame == 0:
+                        rest = planes
+                        cuts.add(rest)
+                    else:
+                        self.assertNotEqual(planes, rest)
+                if role == "Arrow":
+                    self.assertEqual(first, preview_motion.document(role, spec.frames - 1, color))
+        self.assertEqual(len(cuts), len(GEMS))
+
+    def test_dispersion_at_32_pixels(self):
+        # Compare the same lighting with and without spectral returns.
+        def small(svg):
+            return render(svg, 384).resize((32, 32), Image.Resampling.LANCZOS).convert("RGBa")
+
+        fire = {}
+        for color in GEMS:
+            svg = preview_motion.document(0, 0, color)
+            difference = ImageChops.difference(small(svg), small(svg.replace("url(#spectrum)", "none")))
+            fire[color] = sum(ImageStat.Stat(difference).sum)
+            self.assertGreater(max(high for low, high in difference.getextrema()), 20)
+        self.assertEqual(max(fire, key=fire.get), "Amber")
+        self.assertEqual(min(fire, key=fire.get), "Mint")
+
+    def test_sparkle_survives_resampling(self):
+        self.assertEqual(preview_motion.SIZES, [32, 48, 64])
+        for color in GEMS:
+            for role, frames in enumerate(preview_motion.PERIODS):
+                samples = [
+                    render(preview_motion.document(role, f, color), 384)
+                    for f in (0, frames // 3, frames // 2, frames - 1)
+                ]
+                for size in preview_motion.SIZES:
+                    with self.subTest(color=color, role=role, size=size):
+                        images = [im.resize((size, size), Image.Resampling.LANCZOS) for im in samples]
+                        xy = hotspot(preview_motion.PREVIEW_ROLES[role], size)
+                        for im in images:
+                            self.assertGreaterEqual(im.getpixel(xy)[3], 128)
+                        first = images[0].convert("L")
+                        changes = [
+                            ImageChops.difference(first, im.convert("L")).getextrema()[1]
+                            for im in images[1:]
+                        ]
+                        self.assertGreater(max(changes), 70)
+                        if role == 0:
+                            light = sorted(
+                                first.getpixel((x, y))
+                                for x in range(size)
+                                for y in range(size)
+                                if images[0].getpixel((x, y))[3] > 240
+                            )
+                            self.assertGreater(light[-1], 235)
+                            decile = len(light) // 10
+                            self.assertGreater(light[-1 - decile] - light[decile], 95)
+
+    def test_encoded_loops(self):
+        for name, milliseconds in (
+            ("gemstones.webp", 3200),
+            ("Components.webp", 9600),
+            ("crystal-motion-prototype.gif", 9600),
+            ("crystal-motion-prototype-dark.gif", 9600),
+        ):
+            with Image.open(preview_motion.OUT / name) as image:
+                self.assertEqual(image.info["loop"], 0)
+                self.assertTrue(image.is_animated)
+                duration = 0
+                for frame in ImageSequence.Iterator(image):
+                    frame.load()
+                    duration += frame.info["duration"]
+                self.assertEqual(duration, milliseconds)
+
+    def test_individual_cursor_assets(self):
+        folder = preview_motion.OUT / "gemstones"
+        for color in GEMS:
+            svg = (folder / f"{color}.svg").read_text(encoding="utf-8")
+            self.assertEqual(svg, preview_motion.document(0, 0, color))
+            first = render(svg, 384).resize((64, 64), Image.Resampling.LANCZOS)
+            with Image.open(folder / f"{color}.webp") as image:
+                self.assertEqual(image.size, (64, 64))
+                self.assertEqual(image.info["loop"], 0)
+                self.assertTrue(image.is_animated)
+                self.assertEqual(image.convert("RGBa").tobytes(), first.convert("RGBa").tobytes())
+                duration = 0
+                silhouettes = set()
+                for frame in ImageSequence.Iterator(image):
+                    silhouettes.add(frame.getchannel("A").tobytes())
+                    duration += frame.info["duration"]
+                self.assertGreater(len(silhouettes), 48)
+                self.assertEqual(duration, 3200)
+
+    def test_insertion_bar_and_link_shards(self):
+        for frame in (0, 12, 24, 36):
+            beam = render(preview_motion.document("IBeam", frame), 384).resize((32, 32))
+            # At the insertion point only the narrow, stationary stem crosses the text.
+            row = [x for x in range(32) if beam.getpixel((x, 16))[3] > 127]
+            self.assertEqual(row, [15, 16])
+            link = render(preview_motion.document("Hand", frame), 384).resize((64, 64))
+            # The three click rays surround the stone and leave the tip visible.
+            mask = link.getchannel("A")
+            for box in ((0, 0, 9, 9), (16, 0, 34, 12), (0, 16, 12, 34)):
+                self.assertGreater(mask.crop(box).getextrema()[1], 220)
+            self.assertGreaterEqual(mask.getpixel(hotspot("Hand", 64)), 128)
 
     def test_approved_master_and_centered_roles(self):
         preview = preview_roles.ROOT / "preview"
@@ -34,8 +164,7 @@ class PreviewTests(unittest.TestCase):
             svg = preview_roles.document(role)
             self.assertEqual(svg, (roles / f"{role}.svg").read_text(encoding="utf-8"))
             for size in (32, 48, 64):
-                data = cairosvg.svg2png(bytestring=svg.encode(), output_width=size, output_height=size)
-                alpha = Image.open(io.BytesIO(data)).getchannel("A")
+                alpha = render(svg, size).getchannel("A")
                 self.assertGreater(alpha.getpixel((size // 2, size // 2)), 0)
 
 

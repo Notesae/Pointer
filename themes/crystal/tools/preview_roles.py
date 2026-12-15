@@ -1,7 +1,6 @@
 """生成 Crystal 功能光标的静态 SVG 与深浅背景审核图，不写入系统光标。"""
 from pathlib import Path
-import io
-import cairosvg
+from raster import render
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,10 +86,10 @@ def build():
         draw.text((x+16,y+12),title,font=font,fill='#263f64')
         for offset,bg in [(50,'#f3f7fc'),(228,'#172638')]:
             draw.rectangle((x+10,y+offset,x+330,y+offset+166),fill=bg)
-            im=Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(),output_width=142,output_height=142))).convert('RGBA')
+            im=render(svg,142)
             sheet.paste(im,(x+18,y+offset+12),im)
             for size,px,py in [(32,188,12),(48,246,12),(64,217,72)]:
-                im=Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(),output_width=size,output_height=size))).convert('RGBA')
+                im=render(svg,size)
                 sheet.paste(im,(x+px,y+offset+py),im)
             draw.text((x+177,y+offset+143),'32 / 48 / 64 px',font=small,fill='#8296b0')
         draw.text((x+15,y+404),'中心热点 · 静态待校对' if role!='normal' else '第14轮主体 · 已确认',font=small,fill='#647d9b')

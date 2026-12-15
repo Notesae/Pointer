@@ -1,8 +1,7 @@
 """Crystal 静态校准稿：按设计参考调整倾角、台面和冠部边缘，暂不替换动画原型。"""
 from pathlib import Path
-import io
 import math
-import cairosvg
+from raster import render
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -115,11 +114,11 @@ def build_study():
     reference.thumbnail((330,280), Image.Resampling.LANCZOS)
     sheet.paste(reference,(30,125))
     draw.text((30,72), '设计稿 · 静置局部',font=label,fill='#233d64')
-    draw.text((410,72), '上一版 · 约 47°',font=label,fill='#233d64')
+    draw.text((410,72), '当前动画 · 首帧',font=label,fill='#233d64')
     draw.text((800,72), '校准稿 · 约 37°',font=label,fill='#233d64')
     for column, module in [(1,previous),(2,None)]:
         svg = previous.document(0,0) if module else document(0,0)
-        crystal = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(),output_width=768,output_height=768))).convert('RGBA')
+        crystal = render(svg,768)
         large = crystal.resize((300,300),Image.Resampling.LANCZOS)
         sheet.paste(large,(column*390+20,90),large)
         draw.rectangle((column*390+12,409,column*390+365,632), fill='#172638')

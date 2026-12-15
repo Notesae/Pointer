@@ -1,7 +1,6 @@
 """按已确认静置参考的局部坐标校准宝石；只生成静态审核图，不修改动画。"""
 from pathlib import Path
-import io
-import cairosvg
+from raster import render as rasterize
 import math
 from PIL import ImageFilter
 from PIL import Image, ImageDraw, ImageFont
@@ -236,7 +235,7 @@ def build():
     svg=document()
     (out/'static-study-14.svg').write_text(svg,encoding='utf-8')
     original=Image.open(ROOT/'docs/shape-approved.png').convert('RGB').crop((690,166,936,350))
-    render=Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(),output_width=984,output_height=736))).convert('RGBA')
+    render=rasterize(svg,984,736)
     sheet=Image.new('RGB',(1120,650),'#f1f6fb')
     d=ImageDraw.Draw(sheet)
     font=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',22)
@@ -250,7 +249,7 @@ def build():
     d.rectangle((580,485,1095,634),fill='#172638')
     for size,x in [(32,620),(48,710),(64,810),(96,925)]:
         # 正方形光标画布保持原比例居中，不拉伸宝石。
-        im=Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(),output_width=size,output_height=size))).convert('RGBA')
+        im=rasterize(svg,size)
         sheet.paste(im,(x,504),im)
         d.text((x,609),str(size)+'px',font=small,fill='#e0edff')
     d.text((24,510),'统一圆角切线，外缘反光向内柔和过渡。',font=small,fill='#263e63')
@@ -260,7 +259,7 @@ def build():
     # 局部对照统一坐标与倍率，便于比较肩角、下冠面和尖端的轮廓变化。
     detail=Image.new('RGB',(1120,820),'#f1f6fb')
     labels=ImageDraw.Draw(detail)
-    previous=Image.open(io.BytesIO(cairosvg.svg2png(url=str(out/'static-study-13.svg'),output_width=984,output_height=736))).convert('RGBA')
+    previous=rasterize((out/'static-study-13.svg').read_text(encoding='utf-8'),984,736)
     sources=[('设计参考',original.resize((984,736),Image.Resampling.BICUBIC)),('第13轮',previous),('第14轮',render)]
     regions=[('左下肩角',(190,330,460,550)),('下侧切面',(390,430,780,670)),('右下尖端',(710,480,984,736))]
     for column,(title,box) in enumerate(regions):
