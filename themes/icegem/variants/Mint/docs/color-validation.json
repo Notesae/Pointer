@@ -1,6 +1,6 @@
 {
   "theme": "Mint",
   "gemstone": "祖母绿",
-  "version": "4.6",
+  "version": "4.7",
   "binary_checks": "PASS: binary structure, bounds, alpha, hotspots, animated frame variation"
 }

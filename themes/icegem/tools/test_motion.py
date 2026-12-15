@@ -1,12 +1,27 @@
 """验证 IceGem 动效时序、周期闭合、热点及静态角色稳定性。"""
-from pathlib import Path
 import importlib.util
 import json
+import math
+import re
 import unittest
+from dataclasses import replace
+from itertools import pairwise
+from pathlib import Path
 from xml.etree import ElementTree
+
 from PIL import ImageChops, ImageStat
+from preview_gemstones import load
 
 ROOT=Path(__file__).resolve().parents[1]
+
+
+def fire_pixels(module, plain, name, frame):
+    lit = module.render(module.geometry(name, frame), 32)
+    dark = plain.render(plain.geometry(name, frame), 32)
+    diff = ImageChops.difference(lit, dark)
+    return [(x, y) for y in range(32) for x in range(32)
+            if max(diff.getpixel((x, y))[:3]) > 22]
+
 
 class MotionTests(unittest.TestCase):
     """用实际五色渲染器验证用户可感知的动效约束。"""
@@ -16,9 +31,7 @@ class MotionTests(unittest.TestCase):
         cuts = set()
         for color in theme['variants']:
             folder = ROOT/'variants'/color
-            spec = importlib.util.spec_from_file_location(color,folder/'tools/build.py')
-            module = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(module)
+            module = load(color)
             renderer = module.renderer
             metadata = json.loads((folder/'theme.json').read_text(encoding='utf-8'))
             self.assertEqual(metadata['gemstone'],renderer.stone.name)
@@ -45,6 +58,52 @@ class MotionTests(unittest.TestCase):
             change = ImageChops.difference(a.convert('L'),b.convert('L'))
             self.assertGreater(change.getextrema()[1],90)
         self.assertEqual(len(cuts),len(theme['variants']))
+
+    def test_dispersion_and_loading_at_32px(self):
+        """Isolate the colour split from the white glints, silhouette and motion."""
+        theme = json.loads((ROOT / 'theme.json').read_text(encoding='utf-8'))
+        for color in theme['variants']:
+            module = load(color)
+            plain = module.core.Renderer(module.ROOT)
+            plain.stone = replace(module.STONE, fire=0)
+            for frame in (0, 34, 48, 62):
+                with self.subTest(color=color, role='normal', frame=frame):
+                    pixels = fire_pixels(module, plain, 'normal', frame)
+                    self.assertGreaterEqual(len(pixels), 6)
+                    # Two separated flashes must survive resampling at each quarter turn.
+                    self.assertGreater(max(math.dist(a, b) for a in pixels for b in pixels), 8)
+            for active, frame in enumerate((4, 16, 28)):
+                with self.subTest(color=color, role='busy', frame=frame):
+                    image = module.render(module.geometry('busy', frame), 32)
+                    areas = []
+                    for x in (8, 16, 24):
+                        bead = image.crop((x - 4, 6, x + 4, 23))
+                        areas.append(sum(bead.getchannel('A').histogram()[166:]))
+                    self.assertGreater(min(areas), 18)
+                    self.assertEqual(areas.index(max(areas)), active)
+                    flashes = fire_pixels(module, plain, 'busy', frame)
+                    self.assertGreaterEqual(len(flashes), 3)
+                    self.assertTrue(all(4 + 8 * active <= x < 12 + 8 * active for x, _ in flashes))
+            for frame in (40, 64, 84, 104):
+                with self.subTest(color=color, role='working', frame=frame):
+                    orbit = module.render(module.geometry('working', frame), 32).crop((20, 6, 31, 17))
+                    pixels = [orbit.getpixel((x, y)) for y in range(11) for x in range(11)]
+                    opaque = [rgb[:3] for rgb in pixels if rgb[3] > 160]
+                    self.assertGreaterEqual(len(opaque), 12)
+                    self.assertGreater(max(max(rgb) - min(rgb) for rgb in opaque), 80)
+
+    def test_indicator_gradients(self):
+        """Composed SVGs need local, unambiguous gradient and mask references."""
+        theme = json.loads((ROOT / 'theme.json').read_text(encoding='utf-8'))
+        for color in theme['variants']:
+            module = load(color)
+            for role, _, _ in module.NAMES:
+                with self.subTest(color=color, role=role):
+                    frame = len(module.ANIMATIONS.get(role, (1,))) // 2
+                    svg = module.svg(module.geometry(role, frame))
+                    ids = re.findall(r'id="([^"]+)"', svg)
+                    self.assertEqual(len(ids), len(set(ids)))
+                    self.assertFalse(set(re.findall(r'url\(#([^)]+)\)', svg)) - set(ids))
 
     def test_approved_unavailable_preview(self):
         """检查失能下垂五色多尺寸与确认稿相同，热点、标识和首尾保持稳定。"""
@@ -137,7 +196,7 @@ class MotionTests(unittest.TestCase):
                         else:
                             # 两圈环绕允许跨圈重复姿态；相邻帧必须变化，禁止中途卡帧。
                             self.assertTrue(all(a.tobytes()!=b.tobytes()
-                                                for a,b in zip(images[40:119],images[41:120])))
+                                                for a,b in pairwise(images[40:120])))
                             self.assertGreaterEqual(len({im.tobytes() for im in images}),150)
                         deltas=[sum(ImageStat.Stat(ImageChops.difference(images[f],images[(f+1)%len(images)])).mean) for f in range(len(images))]
                         self.assertLessEqual(deltas[-1],max(deltas[:-1])*1.4)
@@ -167,7 +226,7 @@ class MotionTests(unittest.TestCase):
                 before=renderer.render(renderer.geometry(name,len(rates)-1),32)
                 start=renderer.render(renderer.geometry(name,0),32)
                 samples=[renderer.render(renderer.geometry(name,f),32) for f in range(len(rates))]
-                deltas=[sum(ImageStat.Stat(ImageChops.difference(a,b)).mean) for a,b in zip(samples,samples[1:])]
+                deltas=[sum(ImageStat.Stat(ImageChops.difference(a,b)).mean) for a,b in pairwise(samples)]
                 self.assertLessEqual(sum(ImageStat.Stat(ImageChops.difference(before,start)).mean),max(deltas)*1.4)
             for name in ('precision','alternate','handwriting'):
                 self.assertEqual(renderer.svg(renderer.geometry(name,0)),renderer.svg(renderer.geometry(name,12)))

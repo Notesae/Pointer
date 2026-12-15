@@ -1,4 +1,4 @@
-# IceGem 4.6 · 琥珀 · 金色锆石
+# IceGem 4.7 · 琥珀 · 金色锆石
 
 完整解压后双击 `Install.cmd` 使用动态版。切换到 **IceGem Amber Static (multi)** 可使用静态版。各配色可在鼠标属性的「指针」页切换。更新时从新目录重新安装。
 

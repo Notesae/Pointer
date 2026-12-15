@@ -1,4 +1,4 @@
-# IceGem 4.6 · 冰蓝 · 海蓝宝
+# IceGem 4.7 · 冰蓝 · 海蓝宝
 
 完整解压后双击 `Install.cmd` 使用动态版。切换到 **IceGem IceBlue Static (multi)** 可使用静态版。各配色可在鼠标属性的「指针」页切换。更新时从新目录重新安装。
 

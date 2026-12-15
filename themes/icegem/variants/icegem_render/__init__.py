@@ -10,9 +10,10 @@ from pathlib import Path
 import cairosvg
 from PIL import Image, ImageDraw, ImageFont
 
-from .gemstones import STONES, coords, mix, stone_svg
+from .gemstones import STONES, coords, miniature_svg, mix, stone_svg
+from .indicators import UNAVAILABLE, badge_svg, link_svg, satellite_svg, waiting_svg
 
-VERSION = "4.6"
+VERSION = "4.7"
 SIZES = (32, 48, 64)
 # 每个角色分别定义 ANI 的 1/60 秒帧时长；静止停留帧避免反复扫光。
 ANIMATIONS = {
@@ -207,40 +208,6 @@ class Renderer:
             + "</svg>"
         )
 
-    def working_crystal_svg(self, frame, transform, prefix, tilt):
-        """为小尺寸重绘大块透光切面，以固定左上光源计算转动中的亮面和窄棱反射。"""
-        # 保持同源晶石轮廓，减少缩小后会互相干扰的细线；中间台面与深侧面表现厚度。
-        turn = math.radians(tilt)
-        spin = frame / 96 * math.tau
-        ridge = 12.3 + 1.1 * math.sin(spin)
-        vertices = [(6, 3), (19, 16.8), (17, 27), (6.7, 19.8), (ridge, 12.8), (15.2, 18.2), (12.4, 21.6)]
-        facets = ((0, 1, 5, 4), (0, 4, 6, 3), (4, 5, 6), (1, 2, 5), (5, 2, 6), (3, 6, 2))
-        normals = (-1.2, -2.8, -0.7, 0.1, 1.2, 2.5)
-        shapes = []
-        for index, indices in enumerate(facets):
-            # 法线随整体转向及自转偏移，反光保持连续，避免随机闪烁。
-            facing = 0.5 + 0.5 * math.cos(turn + normals[index] + 0.35 * math.sin(spin) + 2.35)
-            brightness = 0.22 + 0.64 * facing
-            base = (45, 88, 151) if index in (3, 4, 5) else (77, 142, 190)
-            tint = "#" + "".join(f"{round(c + (245 - c) * brightness):02x}" for c in base)
-            points = " ".join(f"{vertices[i][0]},{vertices[i][1]}" for i in indices)
-            shapes.append(f'<polygon points="{points}" fill="{tint}"/>')
-        # 透射层沿长轴渐变，只覆盖中央台面，保留深色厚度边而不把整颗晶石漂白。
-        sheen = 0.18 + 0.38 * max(0, math.cos(turn + 0.3 * math.sin(spin) + 2.1)) ** 6
-        material = f'''<defs><linearGradient id="{prefix}_transmit" x1="0" y1="0" x2=".8" y2="1">
-          <stop stop-color="#efffff" stop-opacity=".8"/>
-          <stop offset=".48" stop-color="#b5e8ff" stop-opacity=".2"/>
-          <stop offset="1" stop-color="#748cce" stop-opacity=".5"/>
-          </linearGradient></defs>
-          {"".join(shapes)}
-          <path d="M6 3 L{ridge} 12.8 L15.2 18.2 L12.4 21.6 Z" fill="url(#{prefix}_transmit)"/>
-          <path d="M6 3 L19 16.8 L17 27 L6.7 19.8 Z" fill="none" stroke="#426597" stroke-width=".7" stroke-linejoin="round"/>
-          <path d="M6.5 4.4 L{ridge} 12.8 L12.4 21.6 L7.1 19.5 M{ridge} 12.8 L15.2 18.2 L18.5 16.8" fill="none" stroke="#eeffff" stroke-opacity=".72" stroke-width=".6"/>
-          <path d="M6.8 4.5 L{ridge} 12.8 L15.2 18.2" fill="none" stroke="#f3ffff" stroke-opacity="{sheen}" stroke-width="1.1"/>
-          <path d="M15.2 18.2 L17 26.5" stroke="#a0b6ec" stroke-width=".6"/>
-          '''
-        return f'<g transform="{transform}">{self.theme_svg(material)}</g>'
-
     def working_split_svg(self, frame):
         """将分离、就位、双圈环绕、回收串成 6.4 秒闭环，保持主指针原有动画。"""
         frame %= len(ANIMATIONS["working"])
@@ -278,7 +245,9 @@ class Renderer:
             tilt = 24.624 + math.degrees(angle) * travel
             transform = f"translate({x} {y}) rotate({tilt}) scale({scale}) translate(-11.5 -15)"
             # 小晶石沿用主题配色，以专用的大切面材质保持原尺寸下的清晰度。
-            gem = self.working_crystal_svg((source_frame + index * 21) % 96, transform, f"shard{index}", tilt)
+            gem = satellite_svg(
+                self.stone, (source_frame + index * 21) % 96, transform, f"shard{index}", tilt
+            )
             pieces.append(f'<g opacity="{ease(travel / 0.3)}">{gem}</g>')
         document = (
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' + body + "".join(pieces) + "</svg>"
@@ -300,12 +269,7 @@ class Renderer:
         ascent = ascent**3 * (10 - 15 * ascent + 6 * ascent**2)
         drop = descent * (1 - ascent)
         normal = self.geometry("normal", 0)
-        symbol_ops = [
-            ("ellipse", (25.5, 12, 4.4, 4.4), None, "#ec647f", 1.05),
-            ("line", [(22.5, 15), (28.5, 9)], None, "#ec647f", 1.05),
-        ]
         body = re.sub(r"^<svg[^>]*>|</svg>$", "", self.svg([op for op in normal if op[0] != "ellipse"]))
-        ambient = re.sub(r"^<svg[^>]*>|</svg>$", "", self.svg(symbol_ops))
 
         def dim_color(match):
             """保留每个切面的相对明暗及主题色，降低亮度和饱和度而非覆盖一层灰板。"""
@@ -332,7 +296,7 @@ class Renderer:
         document = (
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
             + shadow
-            + ambient
+            + UNAVAILABLE
             + f'<g transform="{transform}">'
             + dim
             + mask
@@ -385,27 +349,14 @@ class Renderer:
 
             return RotationGroup()
 
-        def gem(p, animated=False):
-            # On tiny arrowheads the four dominant planes survive downsampling.
-            a, b, c, d = p
-            q = mix(a, c, 0.57)
-            poly(p, "#459edf", None)
-            poly([a, b, q], "#d7f8ff", None)
-            poly([b, c, q], "#245593", None)
-            poly([c, d, q], "#90edff", None)
-            poly([d, a, q], "#318bcb", None)
-            if self.stone.cut == "step":
-                inner = [mix(v, q, 0.35) for v in p]
-                poly(inner, "#57b8e2", "#e3fbff", 0.2)
-            else:
-                poly([q, b, mix(a, b, 0.49)], "#ffffff", None)
-                poly([q, d, mix(c, d, 0.6)], "#3c6eb5", None)
-            line([a, q, c], "#f7ffff", 0.27)
-            line([d, q, b], "#e3fbff", 0.24)
-            if animated:
-                ops.append(("sweep", p, (a, c, phase, level), None, 0))
-            line(p + [a], "#233e79", 0.65)
-            inset = [mix(v, q, 0.12) for v in p]
+        def gem(p, animated=False, light=0.0):
+            surface = miniature_svg(self.stone, p, light, f"small{len(ops)}_")
+            ops.append(("stone", surface, None, None, 0))
+            if animated and level > 1e-8:
+                ops.append(("sweep", p, (p[0], p[2], phase, level), None, 0))
+            line(p + [p[0]], "#233e79", 0.65)
+            center = mix(p[0], p[2], 0.59)
+            inset = [mix(v, center, 0.12) for v in p]
             line([inset[3], inset[0], inset[1]], "#e7fbff", 0.26)
 
         def orbit(cx, cy, radius, double=False):
@@ -449,7 +400,8 @@ class Renderer:
             with rotated(16, 16, rotation):
                 gem(
                     [tr(outer, 0), tr(inner + 2.7, width), tr(inner, 0), tr(inner + 2.7, -width)],
-                    animated=name in ANIMATIONS and level > 1e-8,
+                    animated=name in ANIMATIONS,
+                    light=phase * math.tau,
                 )
 
         if name in ["normal", "working", "help", "alternate", "location", "person"]:
@@ -457,58 +409,14 @@ class Renderer:
             if name == "working":
                 # 小型单弧与主指针分离，后台工作时仍能辨认点击位置。
                 orbit(25, 11.5, 4.1)
-            if name == "help":
-                curve("M 22 10 C 22 6.3 28.8 6.3 28.8 10 C 28.8 12.1 25.4 12.5 25.4 14.7", w=1.12)
-                ops.append(("ellipse", (25.4, 17.3, 0.68, 0.68), OUTLINE, None, 0))
-            if name == "location":
-                poly([(25, 9), (28, 12), (25, 19), (22, 12)], LIGHT)
-                poly([(25, 11), (26, 12), (25, 13), (24, 12)], MID, None)
-            if name == "person":
-                gem([(25, 8), (27, 10), (25, 12), (23, 10)])
-                line([(21, 18), (22, 15), (25, 14), (28, 15), (29, 18)], w=1)
+            if name in ("help", "location", "person"):
+                ops.append(("stone", badge_svg(self.stone, name, phase), None, None, 0))
         elif name == "link":
             main()
-            # Three detached click rays surround the original gem tip; fixed hotspot.
-            for ray in [[(1.5, 1.5), (3.2, 2.2)], [(11, 2), (16.5, 2)], [(1.6, 11), (3.3, 6.6)]]:
-                line(ray, "#ffffff", 2.8)
-                line(ray, "#244780", 1.85)
-                # 保留原始射线轮廓；仅提高内部高光，保证静态帧和点击定位不变。
-                line(ray, "#91e3ff", 0.72)
-                if level > 1e-8:
-                    line(ray, "#ffffff" + f"{round(210 * level):02x}", 0.5)
+            ops.append(("stone", link_svg(self.stone, phase), None, None, 0))
         elif name == "busy":
-            # 三颗横向晶体按相位依次放大、上浮并亮起，循环首尾保持连续。
-            for index, cx in enumerate((8, 16, 24)):
-                # 在每个帧区间的中点采样，避免三次接力交界都生成完全相同的静止帧。
-                progress = ((((frame % len(rates)) + 0.5) / len(rates)) * 3 - index) % 3
-                if progress < 0.42:
-                    pulse = math.sin(math.pi * 0.5 * progress / 0.42) ** 2
-                elif progress < 1:
-                    pulse = math.cos(math.pi * 0.5 * (progress - 0.42) / 0.58) ** 2
-                else:
-                    pulse = 0
-                scale = 0.78 + 0.34 * pulse
-                cy = 16 - 1.1 * pulse
-                alpha = round(18 + 58 * pulse)
-                ops.append(("ellipse", (cx, cy, 3.8 * scale, 5.8 * scale), f"#9bdcff{alpha:02x}", None, 0))
-                gem(
-                    [
-                        (cx, cy - 5.2 * scale),
-                        (cx + 2.8 * scale, cy),
-                        (cx, cy + 5.2 * scale),
-                        (cx - 2.8 * scale, cy),
-                    ]
-                )
-                poly(
-                    [
-                        (cx, cy - 4.1 * scale),
-                        (cx + 1.7 * scale, cy),
-                        (cx, cy + scale),
-                        (cx - 1.7 * scale, cy),
-                    ],
-                    f"#ffffff{round(22 + 150 * pulse):02x}",
-                    None,
-                )
+            # Half-frame sampling gives the three pulses a continuous loop at 30 fps.
+            ops.append(("stone", waiting_svg(self.stone, phase + 0.5 / len(rates)), None, None, 0))
         elif name in ("precision", "move", "resize-ew", "resize-ns", "resize-nwse", "resize-nesw"):
             angles = {
                 "precision": [0, 90, 180, 270],
@@ -520,12 +428,16 @@ class Renderer:
             }[name]
             for deg in angles:
                 a = math.radians(deg)
-                line([(16, 16), (16 + 4 * math.cos(a), 16 + 4 * math.sin(a))], OUTLINE, 0.8)
+                shaft = [(16, 16), (16 + 4 * math.cos(a), 16 + 4 * math.sin(a))]
+                line(shaft, OUTLINE, 0.92)
+                line(shaft, LIGHT, 0.29)
                 arm(a, 1.2, 9 if name == "precision" else 11, 1.8 if name == "precision" else 2.7)
-            poly([(15.5, 15.5), (16.5, 15.5), (16.5, 16.5), (15.5, 16.5)], LIGHT, w=0.55)
+            poly([(16, 14.92), (17.08, 16), (16, 17.08), (14.92, 16)], LIGHT, w=0.49)
+            poly([(15.3, 16), (16, 16.76), (16.7, 16)], MID, None)
         elif name == "handwriting":
             gem([(7, 26), (13, 9), (18, 6), (17, 13)])
-            line([(7, 26), (9, 23)], OUTLINE, 1)
+            poly([(7, 26), (8.45, 21.95), (9.4, 23)], MID, w=0.48)
+            line([(7, 26), (8.7, 22.6)], LIGHT, 0.25)
         return ops
 
     def render(self, ops, size):

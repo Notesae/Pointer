@@ -1,9 +1,10 @@
 """晶体尾部下垂预览：尖端热点固定，失能后尾部转向垂直，蓄光后恢复倾角。"""
 import importlib.util
-import re
 import math
+import re
 from functools import lru_cache
 from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
 
 # 独立预览输出，不改正式指针、版本或安装包。
@@ -28,11 +29,8 @@ def proposal(renderer, size, frame=0):
     ascent = ascent**3*(10-15*ascent+6*ascent**2)
     drop = descent*(1-ascent)
     normal = renderer.geometry('normal',0)
-    # 固定原红色标识，避免正式不可用角色升级为文档后形成循环依赖。
-    symbol_ops = [('ellipse',(25.5,12,4.4,4.4),None,'#ec647f',1.05),
-                  ('line',[(22.5,15),(28.5,9)],None,'#ec647f',1.05)]
     body = re.sub(r'^<svg[^>]*>|</svg>$','',renderer.svg([op for op in normal if op[0]!='ellipse']))
-    ambient = re.sub(r'^<svg[^>]*>|</svg>$','',renderer.svg(symbol_ops))
+    ambient = renderer.core.UNAVAILABLE
 
     def dim_color(match):
         """保留每个切面的相对明暗及主题色，降低亮度和饱和度而非覆盖一层灰板。"""

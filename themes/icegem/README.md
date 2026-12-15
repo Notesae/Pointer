@@ -1,12 +1,12 @@
 # IceGem · 冰晶宝石光标
 
-[下载 Windows 4.6 五色安装包](dist/IceGem-4.6-Color-Collection.zip?raw=true) · [五色动图](preview/gemstones-4.6.webp) · [Linux 4.4](linux/)
+[下载 Windows 4.7 五色安装包](dist/IceGem-4.7-Color-Collection.zip?raw=true) · [五色动图](preview/gemstones-4.7.webp) · [与 4.6 对照](preview/gemstones-4.6-vs-4.7.png) · [Linux 4.4](linux/)
 
-![五种宝石在深浅背景下的放大图和原尺寸指针](preview/gemstones-4.6.png)
+![五种宝石在深浅背景下的放大图和原尺寸指针](preview/gemstones-4.7.png)
 
 ## 五种宝石
 
-每种配色都保留了 IceGem 的长菱形。转动时，白色高光在腰棱和底尖之间交替出现，彩光落在受光面的边缘。静态版使用动画首帧。
+每种配色都保留了 IceGem 的长菱形。转动时，光点绕着台面的四个角移动，细小的彩光从相邻刻面上依次闪过。静态版使用动画首帧。
 
 | 配色 | 宝石与切面 | Windows 安装入口 |
 | --- | --- | --- |
@@ -17,6 +17,12 @@
 | 琥珀 | 金色锆石，金橙底色和较强的彩色火彩 | `Install-Amber.cmd` |
 
 造型为小尺寸指针做了简化。颜色和光学特征参考 GIA 的[海蓝宝](https://www.gia.edu/aquamarine)、[祖母绿](https://www.gia.edu/emerald-quality-factor)、[紫水晶](https://www.gia.edu/amethyst-quality-factor)、[尖晶石](https://www.gia.edu/spinel)和[锆石](https://www.gia.edu/zircon)资料。
+
+## 指针状态
+
+等待时，三颗宝石从左到右轮流上浮，星芒随之亮起。后台运行时，三枚晶体从指针分离，在右上方环绕两圈后合拢。[等待动图](preview/busy-4.7.webp) · [后台运行动图](preview/working-4.7.webp)
+
+![海蓝宝的 18 种指针状态与浅色背景下的 32 像素预览](preview/states-4.7.png)
 
 ## Windows 安装与恢复
 

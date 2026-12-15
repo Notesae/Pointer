@@ -5,7 +5,7 @@
 | 主题 | Windows | Linux |
 | --- | --- | --- |
 | Lustre · 双棱彩宝 | [下载动态指针（ZIP）](themes/lustre/dist/Lustre-Windows.zip?raw=true) | — |
-| IceGem · 五色冰晶 | [下载 4.6（ZIP）](themes/icegem/dist/IceGem-4.6-Color-Collection.zip?raw=true) | [下载 4.4（TAR.GZ）](themes/icegem/dist/IceGem-4.4-Linux.tar.gz?raw=true) |
+| IceGem · 五色冰晶 | [下载 4.7（ZIP）](themes/icegem/dist/IceGem-4.7-Color-Collection.zip?raw=true) | [下载 4.4（TAR.GZ）](themes/icegem/dist/IceGem-4.4-Linux.tar.gz?raw=true) |
 | Cat Paw · 猫爪 | 暂未提供 | [下载 0.5.1（TAR.GZ）](themes/cat-paw/dist/CatPaw-0.5.1-Linux.tar.gz?raw=true) |
 
 ## Lustre · 双棱彩宝
@@ -20,11 +20,11 @@
 
 ## IceGem · 五色冰晶
 
-Windows 4.6 给五种颜色配了不同的切面。海蓝宝透出水蓝色的长亮面，祖母绿以阶梯切面交替反光，金色锆石在转动时会闪出一线彩光。喜欢静止的指针，可以选择 **Static** 方案。
+Windows 4.7 为五种宝石加了更细的刻面。转动时，彩光沿棱线闪现。等待时，三颗小宝石轮流亮起。后台运行时，三枚晶体从主指针分离，环绕后再合拢。
 
-![IceGem 五种宝石的放大图和 32、48、64 像素实帧](themes/icegem/preview/gemstones-4.6.png)
+![IceGem 五种宝石的放大图和 32、48、64 像素实帧](themes/icegem/preview/gemstones-4.7.png)
 
-[查看五色转动和火彩](themes/icegem/preview/gemstones-4.6.webp)
+[五色火彩](themes/icegem/preview/gemstones-4.7.webp) · [等待动图](themes/icegem/preview/busy-4.7.webp) · [后台运行动图](themes/icegem/preview/working-4.7.webp) · [全部 18 种状态](themes/icegem/preview/states-4.7.png)
 
 ### Windows
 
