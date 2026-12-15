@@ -1,0 +1,831 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="992" height="608" viewBox="0 0 496 304">
+  <title>Lustre · 双棱</title>
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2=".65" y2="1">
+      <stop stop-color="#263462"/><stop offset=".5" stop-color="#394d83"/>
+      <stop offset="1" stop-color="#182657"/>
+    </linearGradient>
+    <linearGradient id="shell" x1=".1" y1="0" x2=".46" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".42" stop-color="#f7fbff"/>
+      <stop offset=".72" stop-color="#d2e5ff"/><stop offset="1" stop-color="#89a9df"/>
+    </linearGradient>
+    <linearGradient id="veil" x1="0" y1="0" x2=".86" y2=".89">
+      <stop stop-color="#f5fcff"/><stop offset=".58" stop-color="#83ddff"/>
+      <stop offset="1" stop-color="#3464f0"/>
+    </linearGradient>
+    <linearGradient id="lake" x1=".25" y1="0" x2=".7" y2="1">
+      <stop stop-color="#2544a9"/><stop offset=".51" stop-color="#3464f0"/>
+      <stop offset="1" stop-color="#91a0ff"/>
+    </linearGradient>
+    <linearGradient id="crown" x1=".73" y1="0" x2=".2" y2="1">
+      <stop stop-color="#e3fcff"/><stop offset=".32" stop-color="#83ddff"/>
+      <stop offset=".73" stop-color="#5294ff"/><stop offset="1" stop-color="#4461e2"/>
+    </linearGradient>
+    <linearGradient id="depth" x1=".25" y1="0" x2=".87" y2="1">
+      <stop stop-color="#142b79"/><stop offset=".54" stop-color="#2544a9"/>
+      <stop offset="1" stop-color="#3464f0"/>
+    </linearGradient>
+    <linearGradient id="opal" x1=".1" y1=".2" x2=".7" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".25" stop-color="#b6f4ff"/>
+      <stop offset=".5" stop-color="#91a0ff"/><stop offset=".77" stop-color="#ffb9e3"/>
+      <stop offset="1" stop-color="#ffe9ae"/>
+    </linearGradient>
+    <linearGradient id="snow" x1=".2" y1=".08" x2=".63" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".6" stop-color="#ffffff" stop-opacity=".93"/>
+      <stop offset="1" stop-color="#b6f4ff" stop-opacity=".66"/>
+    </linearGradient>
+    <linearGradient id="platinum" x1=".05" y1=".1" x2=".68" y2=".96">
+      <stop stop-color="#FFFFFF"/><stop offset=".25" stop-color="#F5FBFF"/>
+      <stop offset=".42" stop-color="#83ddff"/><stop offset=".53" stop-color="#FFFFFF"/>
+      <stop offset=".74" stop-color="#A6BEDA"/><stop offset=".8" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#b6f4ff"/>
+    </linearGradient>
+    <linearGradient id="girdle" x1="0" y1="0" x2=".31" y2="1">
+      <stop stop-color="#182657"/><stop offset=".36" stop-color="#394d83"/>
+      <stop offset=".42" stop-color="#263462"/><stop offset=".67" stop-color="#182657"/>
+      <stop offset=".76" stop-color="#394d83"/><stop offset="1" stop-color="#182657"/>
+    </linearGradient>
+    <radialGradient id="specular">
+      <stop stop-color="white"/><stop offset=".25" stop-color="#FFFFFF" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fire" x1="0" y1="0" x2=".82" y2=".37">
+      <stop stop-color="#63DAFF"/><stop offset=".21" stop-color="#B7FEFA"/>
+      <stop offset=".34" stop-color="white"/><stop offset=".57" stop-color="#FFF5B0"/>
+      <stop offset=".76" stop-color="#FF9977"/><stop offset="1" stop-color="#E577DE"/>
+    </linearGradient>
+    <g id="glint">
+      <circle r="4.4" fill="url(#specular)" opacity=".75"/>
+      <path d="M0 -7 Q.21 -.23 4.8 0 Q.21 .18 0 7 Q-.21 .18 -4.8 0 Q-.21 -.23 0 -7Z" fill="white"/>
+      <circle r=".83" fill="white"/>
+    </g>
+    <g id="catchlight">
+      <animateTransform attributeName="transform" type="scale" values="0;0;.5;1;.42;0;0"
+        keyTimes="0;.26;.325;.365;.41;.49;1" dur="3.2s" repeatCount="indefinite"/>
+      <use xlink:href="#glint" transform="rotate(18)"/>
+    </g>
+    <g id="echo">
+      <animateTransform attributeName="transform" type="scale" values="0;0;.32;.79;.22;0;0"
+        keyTimes="0;.55;.64;.68;.72;.78;1" dur="3.2s" repeatCount="indefinite"/>
+      <use xlink:href="#glint" transform="rotate(-12)"/>
+    </g>
+    <!-- Ruby · rose facets surrounding a saturated floating heart -->
+    <path id="Ruby-top" d="M2.5 2.5 39.8 17.2 Q44 18.9 46.1 22.6 L53 34.8 Q53.8 36.6 51.7 36.4 L31 31Z"/>
+    <path id="Ruby-tail" d="M2.5 2.5 30.7 30.7 Q34 34 31.2 38.4 L18.3 55.4 Q16.9 57.1 16 54.9 L10.1 37.6Z"/>
+    <linearGradient id="silk" x1=".12" y1="1" x2=".65" y2=".05">
+      <stop stop-color="#6F032D"/><stop offset=".42" stop-color="#D4063D"/>
+      <stop offset=".72" stop-color="#FF4160"/><stop offset="1" stop-color="#FFB2BD"/>
+    </linearGradient>
+    <linearGradient id="garnet" x1=".88" y1="0" x2=".19" y2=".89">
+      <stop stop-color="#370A27"/><stop offset=".55" stop-color="#91002D"/>
+      <stop offset=".87" stop-color="#E00A42"/><stop offset="1" stop-color="#FF6367"/>
+    </linearGradient>
+    <radialGradient id="ember" cx=".34" cy=".86" r=".93">
+      <animate attributeName="cx" values=".34;.8;.26;.34" dur="3.2s" repeatCount="indefinite"
+        calcMode="spline" keySplines=".42 0 .39 1;.42 0 .39 1;.42 0 .39 1"/>
+      <stop stop-color="#FF5064"/><stop offset=".24" stop-color="#FF193C"/>
+      <stop offset=".5" stop-color="#D9023B"/><stop offset=".8" stop-color="#900031"/>
+      <stop offset="1" stop-color="#54052B"/>
+    </radialGradient>
+    <linearGradient id="blush" x1="0" y1="0" x2=".46" y2=".89">
+      <stop stop-color="#FFFFF3"/><stop offset=".33" stop-color="#FFB6C6"/>
+      <stop offset=".74" stop-color="#FF496E"/><stop offset="1" stop-color="#CB0042"/>
+    </linearGradient>
+    <g id="Ruby-upper">
+      <path d="M2 2 45 14 56 38 31 31Z" fill="url(#garnet)"/>
+      <path d="M2.5 2.5 40 17 33 20.1Z" fill="url(#blush)"/>
+      <path d="M2.5 2.5 19 13.2 33 20.1 24 19.4Z" fill="#FFEDF0"/>
+      <path d="M2.5 2.5 24 19.4 30.4 27Z" fill="url(#silk)"/>
+      <path d="M2.5 2.5 31 31 30.4 27Z" fill="#640429"/>
+      <path d="M24 19.4 33 20.1 42.2 23.6 43.5 29.3 37.8 31.4 30.4 27Z" fill="url(#ember)"/>
+      <path d="M24 19.4 35.4 25.2 37.8 31.4 30.4 27Z" fill="url(#silk)" opacity=".6"/>
+      <path d="M33 20.1 35.4 25.2 42.2 23.6 43.5 29.3 38 26.8 37.8 31.4Z" fill="url(#blush)" opacity=".5"/>
+      <path d="M24 19.4 35.4 25.2 30.3 23.4Z M35.4 25.2 42.2 23.6 38 25.2Z" fill="#FFC2D3"/>
+      <path d="M33 20.1 40 17 42.2 23.6Z M30.4 27 37.8 31.4 31 31Z" fill="url(#silk)"/>
+      <path d="M40 17 46.4 22.4 42.2 23.6Z M31 31 37.8 31.4 43 34Z" fill="#FFD9D8"/>
+      <path d="M46.4 22.4 42.2 23.6 43.5 29.3 53 36Z" fill="url(#blush)"/>
+      <path d="M43.5 29.3 53 36 37.8 31.4Z" fill="#FA133C"/>
+      <path d="M43.5 29.3 53 36 48.4 34.3Z" fill="#FFCD84"/>
+      <path d="M18.7 9 39.7 17.2 33 20.1Z" fill="#FFFBF3" opacity=".17">
+        <animate attributeName="opacity" values=".17;.2;.94;.05;.17" keyTimes="0;.17;.352;.52;1" dur="3.2s" repeatCount="indefinite"/>
+      </path>
+      <path d="M24 19.4 33 20.1 42.2 23.6 43.5 29.3 37.8 31.4 30.4 27Z M33 20.1 39.8 17.2" fill="none" stroke="#FFB6B8" stroke-width=".32"/>
+      <path d="M5.4 3.8 30.5 14.1 33 16Z M39.8 17.2 46.1 22.6 42.2 20.4Z" fill="#FFF5F3"/>
+    </g>
+    <g id="Ruby-lower">
+      <path d="M2 2 35 30 33 40 17 58 8.5 38Z" fill="url(#garnet)"/>
+      <path d="M2.5 2.5 30.7 30.7 24.7 27.2Z" fill="#FFD4CA"/>
+      <path d="M2.5 2.5 24.7 27.2 18 22.5Z" fill="url(#silk)"/>
+      <path d="M2.5 2.5 18 22.5 12.4 30.5Z" fill="url(#blush)"/>
+      <path d="M2.5 2.5 9.8 24.6 10.1 37.6Z" fill="#FFF0EC"/>
+      <path d="M9.8 24.6 12.4 30.5 10.1 37.6Z" fill="#FF728F"/>
+      <path d="M12.4 30.5 18 22.5 24.7 27.2 28.7 34.6 22.5 41.8 16.1 41Z" fill="url(#ember)"/>
+      <path d="M18 22.5 24.7 27.2 28.7 34.6 21.5 30.5 12.4 30.5Z" fill="url(#garnet)" opacity=".51"/>
+      <path d="M12.4 30.5 20.7 33.7 16.1 41Z M20.7 33.7 24.7 27.2 28.7 34.6Z" fill="url(#silk)" opacity=".91"/>
+      <path d="M16.1 41 20.7 33.7 22.5 41.8 19.5 38.3Z M24.7 27.2 20.7 33.7 21.5 30.5Z" fill="url(#blush)"/>
+      <path d="M12.4 30.5 21.5 30.5 20.7 33.7Z M22.5 41.8 20.7 33.7 28.7 34.6Z" fill="#8E042F" opacity=".58"/>
+      <path d="M16.1 41 20.7 33.7 19.5 38.3Z M20.7 33.7 28.7 34.6 27.4 35.8Z" fill="#FF9780"/>
+      <path d="M12.4 30.5 20.7 33.7 16.1 41Z M20.7 33.7 24.7 27.2 28.7 34.6Z" fill="#FF9FAA" opacity=".1">
+        <animate attributeName="opacity" values=".1;.38;.06;.67;.1" keyTimes="0;.33;.47;.65;1" dur="3.2s" repeatCount="indefinite"/>
+      </path>
+      <path d="M12.4 30.5 18 22.5 24.7 27.2 Q20 25.8 12.4 30.5Z" fill="#FFE8E2" opacity=".56"/>
+      <path d="M24.7 27.2 30.7 30.7 28.7 34.6Z M10.1 37.6 16.1 41 14.6 48.6Z" fill="#FFACBB"/>
+      <path d="M28.7 34.6 30.7 30.7 33.3 34.8Z M10.1 37.6 16.1 41 12.4 30.5Z" fill="url(#silk)"/>
+      <path d="M33.3 34.8 31.2 38.4 28.7 34.6Z M10.1 37.6 11.7 32.6 12.4 30.5Z" fill="white"/>
+      <path d="M28.7 34.6 31.2 38.4 22.5 41.8Z" fill="url(#blush)"/>
+      <path d="M31.2 38.4 17 56.4 22.5 41.8Z" fill="url(#garnet)"/>
+      <path d="M16.1 41 22.5 41.8 17 56.4Z" fill="url(#blush)"/>
+      <path d="M14.6 48.6 16.1 41 17 56.4Z" fill="#FFF1CF"/>
+      <path d="M12.4 30.5 18 22.5 24.7 27.2 28.7 34.6 22.5 41.8 16.1 41Z" fill="none" stroke="#FFADC0" stroke-width=".31"/>
+      <path d="M17 56.4 22.5 41.8 28.7 34.6 22.3 45.8Z" fill="#FF864F" opacity=".8"/>
+      <path d="M2.5 2.5 12.4 30.5 9.8 24.6Z" fill="#FFFFFF" opacity=".7"/>
+      <path d="M16.1 41 22.5 41.8 17 56.4Z M24.7 27.2 30.7 30.7 28.7 34.6Z" fill="#FFF0E1" opacity=".08">
+        <animate attributeName="opacity" values=".08;.03;.84;.06;.08" keyTimes="0;.4;.67;.79;1" dur="3.2s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <use id="Ruby-top-light" xlink:href="#catchlight" transform="translate(39.8 17.2) scale(.9)"/>
+    <use id="Ruby-tail-light" xlink:href="#echo" transform="translate(16.1 41)"/>
+    <g id="Ruby-stone">
+      <path d="M-1 -11 7 -7 10 1 5.7 8 -2 10 -9 4 -9 -5Z" stroke="url(#rim)" stroke-width="2.6" fill="url(#garnet)"/>
+      <path d="M-1 -11 7 -7 4 -4 -6 -2 -9 -5Z M-9 4 -4 3 -2 10Z M7 -7 10 1 6 1Z" fill="url(#blush)"/>
+      <path d="M-6 -2 0 -6 6 -2 5 4 -2 6 -6 3Z" fill="url(#ember)" stroke="#FF98A4" stroke-width=".6"/>
+      <path d="M-9 -5 -1 -11 -4 -5Z M5 4 10 1 5.7 8Z" fill="white"/>
+      <path d="M-1 -11 7 -7 10 1 5.7 8 -2 10 -9 4 -9 -5Z" stroke="url(#platinum)" stroke-width=".82" fill="none"/>
+    </g>
+    <g id="Ruby-crest">
+      <path d="M0 -27.4 9.8 -13 -9.8 -13Z" fill="url(#ember)"/>
+      <path d="M0 -27.4 -5 -18 -1 -20 4 -18Z M-10 -12 -5 -18 -1 -15Z" fill="url(#blush)"/>
+      <path d="M0 -27.4 4 -18 9 -13Z M-5 -18 -1 -15 4 -18Z" fill="url(#garnet)"/>
+      <path d="M0 -27.4 -1 -20 -5 -18Z M4 -18 9 -13 4 -15.3Z" fill="white"/>
+    </g>
+    <!-- Yellow diamond · brilliant cut, alternating fans and spectral edge flashes -->
+    <path id="YellowDiamond-top" d="M2.5 2.5 37.7 14.8 46.7 22.6 55.6 34.5 38.2 33.6 31 31Z"/>
+    <path id="YellowDiamond-tail" d="M2.5 2.5 31 31 31.8 37.3 16.2 57.3 8.8 36.1Z"/>
+    <linearGradient id="fancy" x1=".2" y1="0" x2=".6" y2="1">
+      <stop stop-color="#FFFEF7"/><stop offset=".37" stop-color="#FFF6A5"/>
+      <stop offset=".65" stop-color="#FFD052"/><stop offset=".9" stop-color="#D28B19"/>
+      <stop offset="1" stop-color="#985210"/>
+    </linearGradient>
+    <linearGradient id="honey" x1=".27" y1=".88" x2=".66" y2=".08">
+      <stop stop-color="#FFF6B2"/><stop offset=".32" stop-color="#F8B208"/>
+      <stop offset=".68" stop-color="#B36B00"/><stop offset="1" stop-color="#63330F"/>
+    </linearGradient>
+    <linearGradient id="lemon" x1=".38" y1=".05" x2=".78" y2="1">
+      <stop stop-color="#FFF28A"/><stop offset=".48" stop-color="#FFFEEE"/>
+      <stop offset=".64" stop-color="white"/><stop offset="1" stop-color="#FFD942"/>
+    </linearGradient>
+    <linearGradient id="spectrum" x1=".2" y1="0" x2=".43" y2="1">
+      <stop stop-color="#8672DB"/><stop offset=".29" stop-color="#62DDFB"/>
+      <stop offset=".54" stop-color="#FFFEEB"/><stop offset=".67" stop-color="#FFF28B"/>
+      <stop offset=".83" stop-color="#FFA27D"/><stop offset="1" stop-color="#FF78BE"/>
+    </linearGradient>
+    <g id="YellowDiamond-upper">
+      <path d="M2 2 38 14.5 56.4 34.7 31 34Z" fill="url(#honey)"/>
+      <path d="M2.5 2.5 37.7 14.8 28.1 16Z" fill="url(#lemon)"/>
+      <path d="M2.5 2.5 28.1 16 35.6 23.8Z M35.6 23.8 42.2 27.8 38.2 33.6Z" fill="url(#fancy)"/>
+      <path d="M2.5 2.5 23.6 19.9 31 31Z" fill="url(#lemon)"/>
+      <path d="M2.5 2.5 23.6 19.9 35.6 23.8Z M35.6 23.8 37.7 14.8 41.4 21Z M35.6 23.8 31 31 32 25Z" fill="#FFF"/>
+      <path d="M23.6 19.9 32 25 31 31Z M28.1 16 37.7 14.8 35.6 23.8Z M38.2 33.6 42.2 27.8 55.6 34.5Z" fill="url(#honey)"/>
+      <path d="M23.6 19.9 35.6 23.8 32 25Z M35.6 23.8 42.2 27.8 41.4 21Z M46.7 22.6 55.6 34.5 42.2 27.8Z" fill="url(#lemon)"/>
+      <path d="M37.7 14.8 46.7 22.6 41.4 21Z" fill="url(#spectrum)"/>
+      <path d="M35.6 23.8 38.2 33.6 31 31Z" fill="url(#spectrum)"/>
+      <path d="M46.7 22.6 42.2 27.8 55.6 34.5 47.4 27.4Z" fill="url(#fancy)"/>
+      <path d="M41.4 21 46.7 22.6 42.2 27.8Z M39 33.4 55.6 34.5 45 32.7Z" fill="#FFFFFF"/>
+      <path d="M2.5 2.5 37.7 14.8 35.6 23.8 31 31Z M23.6 19.9 35.6 23.8 41.4 21 42.2 27.8 35.6 23.8 28.1 16" fill="none" stroke="#FFFAE7" stroke-width=".39"/>
+      <path d="M28.1 16 37.7 14.8 35.6 23.8Z M46.7 22.6 55.6 34.5 42.2 27.8Z" fill="white" opacity=".09">
+        <animate attributeName="opacity" values=".09;0;1;.06;.82;.09" keyTimes="0;.23;.34;.43;.68;1" dur="3.2s" repeatCount="indefinite"/>
+      </path>
+      <path fill="url(#fire)" d="M2.5 2.5 28.1 16 20 11.1Z">
+        <animate attributeName="d" values="M2.5 2.5 28.1 16 20 11.1Z;M2.5 2.5 28.1 16 32 13.7Z;M2.5 2.5 28.1 16 20 11.1Z" dur="3.2s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <g id="YellowDiamond-lower">
+      <path d="M2.5 2.5 32 30 32 38 16 58 8 36Z" fill="url(#fancy)"/>
+      <path d="M2.5 2.5 31 31 21 24.6Z M19.5 33.8 24.9 39 16.2 57.3Z" fill="url(#lemon)"/>
+      <path d="M2.5 2.5 13.5 26 8.8 36.1Z M19.5 33.8 21 24.6 26 31Z M8.8 36.1 15.3 41.4 16.2 57.3Z" fill="url(#honey)"/>
+      <path d="M2.5 2.5 19.5 33.8 13.5 26Z M13.5 26 8.8 36.1 19.5 33.8Z M19.5 33.8 31.8 37.3 24.9 39Z" fill="url(#lemon)"/>
+      <path d="M2.5 2.5 21 24.6 19.5 33.8Z" fill="url(#fancy)"/>
+      <path d="M2.5 2.5 17.7 23 19.5 33.8Z M19.5 33.8 26 31 31.8 37.3Z M8.8 36.1 15.3 41.4 19.5 33.8Z" fill="#FFFEF9"/>
+      <path d="M15.3 41.4 19.5 33.8 16.2 57.3Z M31.8 37.3 24.9 39 16.2 57.3Z M21 24.6 31 31 26 31Z" fill="url(#honey)"/>
+      <path d="M26 31 31 31 31.8 37.3Z" fill="url(#spectrum)"/>
+      <path d="M8.8 36.1 13.5 26 12.5 32.6Z" fill="url(#spectrum)"/>
+      <path d="M19.5 33.8 16.2 57.3 19.7 43.7Z" fill="url(#fire)"/>
+      <path d="M31.8 37.3 24.9 39 23.6 42.2Z" fill="url(#fire)"/>
+      <path d="M19.5 33.8 13.5 26 12.5 32.6Z M19.5 33.8 19.7 43.7 24.9 39Z" fill="url(#fancy)"/>
+      <path d="M8.8 36.1 13.5 26 19.5 33.8 21 24.6 26 31 19.5 33.8 24.9 39 16.2 57.3 15.3 41.4 19.5 33.8Z"
+            fill="none" stroke="#FFFDEA" stroke-width=".45"/>
+      <path d="M2.5 2.5 13.5 26 8.8 36.1Z M19.5 33.8 21 24.6 26 31Z M15.3 41.4 19.5 33.8 16.2 57.3Z" fill="#FFFCDF" opacity=".02">
+        <animate attributeName="opacity" values=".02;.06;.89;.05;1;.02" keyTimes="0;.18;.28;.49;.68;1" dur="3.2s" repeatCount="indefinite"/>
+      </path>
+      <path d="M8.8 36.1 15.3 41.4 19.5 33.8Z M24.9 39 16.2 57.3 19.5 33.8Z" fill="#B46300" opacity=".11">
+        <animate attributeName="opacity" values=".11;.65;0;.66;.11" keyTimes="0;.29;.45;.68;1" dur="3.2s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <use id="YellowDiamond-top-light" xlink:href="#catchlight" transform="translate(37.7 14.8) scale(1.15)"/>
+    <use id="YellowDiamond-tail-light" xlink:href="#echo" transform="translate(19.5 33.8) scale(1.44)"/>
+    <g id="YellowDiamond-stone">
+      <path d="M-6 -8.6H6L11 -2 0 11 -11 -2Z" fill="url(#honey)" stroke="url(#rim)" stroke-width="2.6"/>
+      <path d="M-6 -8.6 0 -2 6 -8.6Z M-11 -2 -4 -2 0 11Z M11 -2 4 -2 0 11Z" fill="url(#lemon)"/>
+      <path d="M-6 -8.6 -4 -2 -11 -2Z M6 -8.6 4 -2 11 -2Z" fill="url(#spectrum)"/>
+      <path d="M-4 -2 0 -7 4 -2 0 11Z" fill="url(#fancy)"/>
+      <path d="M-6 -8.6H6L11 -2 0 11 -11 -2Z M-11 -2H11" fill="none" stroke="url(#platinum)" stroke-width=".98"/>
+    </g>
+    <g id="YellowDiamond-crest">
+      <path d="M0 -28 11 -11 -11 -11Z" fill="url(#honey)"/>
+      <path d="M0 -28 0 -18 -6 -18Z M0 -18 10 -12 3 -15Z M0 -18 -3 -14 -10 -12Z" fill="url(#lemon)"/>
+      <path d="M0 -28 6 -18 0 -18Z M-6 -18 0 -18 -3 -14Z" fill="url(#fancy)"/>
+      <path d="M0 -18 6 -18 3 -14Z" fill="url(#spectrum)"/>
+    </g>
+    <!-- Emerald · clipped corners, concentric step cut and alternating mirror steps -->
+    <path id="Emerald-top" d="M2.5 2.5 40.5 16.8 45 20.1 54.5 32.6 52.1 36.1 35.2 32.8 31 31Z"/>
+    <path id="Emerald-tail" d="M2.5 2.5 30.6 30.6 32.2 35.6 20 54.5 15.6 54 9.8 38.3Z"/>
+    <linearGradient id="beryl" x1=".09" y1=".2" x2=".89" y2=".65">
+      <stop stop-color="#091F2C"/><stop offset=".46" stop-color="#004238"/>
+      <stop offset=".8" stop-color="#008B62"/><stop offset="1" stop-color="#00DA8B"/>
+    </linearGradient>
+    <linearGradient id="terrace" x1=".5" y1=".06" x2=".1" y2=".9">
+      <stop stop-color="#EEFFF0"/><stop offset=".22" stop-color="#76FFC9"/>
+      <stop offset=".47" stop-color="#00BE83"/><stop offset=".7" stop-color="#00735D"/>
+      <stop offset="1" stop-color="#052D36"/>
+    </linearGradient>
+    <linearGradient id="mint" x1=".13" y1="0" x2=".47" y2="1">
+      <stop stop-color="#07594D"/><stop offset=".35" stop-color="#06BF85"/>
+      <stop offset=".77" stop-color="#86FFD5"/><stop offset="1" stop-color="#F3FFDF"/>
+    </linearGradient>
+    <g id="Emerald-upper">
+      <path d="M2 2 44 15 56 33 52 38 30 31Z" fill="#023F3E"/>
+      <path d="M2.5 2.5 40.5 16.8 45 20.1 38 20.1Z" fill="url(#mint)"/>
+      <path d="M2.5 2.5 38 20.1 41.3 22.6 49.4 31.7 34.6 28.2 31.7 26.5Z" fill="url(#beryl)"/>
+      <path d="M45 20.1 54.5 32.6 49.4 31.7 41.3 22.6Z" fill="url(#terrace)"/>
+      <path d="M54.5 32.6 52.1 36.1 49.4 31.7Z" fill="#ECFFE8"/>
+      <path d="M52.1 36.1 35.2 32.8 34.6 28.2 49.4 31.7Z" fill="url(#mint)"/>
+      <path d="M2.5 2.5 31.7 26.5 31 31Z" fill="#00926C"/>
+      <path d="M11.8 9 37.6 21.5 40 23.4 45.4 29.3 34.5 26.5 32.1 25.2Z" fill="#00C982"/>
+      <path d="M16.4 12 37.2 22.5 39.3 24.2 42.3 27.8 34.5 25.5 32.1 24.3Z" fill="url(#beryl)"/>
+      <path d="M12 9.1 37.6 21.5 40 23.4 39.3 24.2 37.2 22.5Z M34.6 28.2 49.4 31.7 35 29.7Z" fill="#ACFFDB"/>
+      <path d="M5.1 3.6 40.5 16.8 38 17.15Z M31 31 31.7 26.5 34.6 28.2Z" fill="#FBFFF1"/>
+      <path d="M2.5 2.5 38 20.1 41.3 22.6 49.4 31.7 34.6 28.2 31.7 26.5Z M38 20.1 40.5 16.8 M41.3 22.6 45 20.1"
+            fill="none" stroke="#C1FFE4" stroke-width=".36"/>
+      <path d="M2.5 2.5 40.5 16.8 38 20.1Z M54.5 32.6 45 20.1 41.3 22.6Z" fill="#E6FFF5" opacity=".18">
+        <animate attributeName="opacity" values=".18;.84;.03;.03;.18" keyTimes="0;.29;.46;.83;1" dur="3.2s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <g id="Emerald-lower">
+      <path d="M2.5 2.5 32 30 34 35.6 20 56 15 55 9 38.3Z" fill="url(#beryl)"/>
+      <path d="M2.5 2.5 30.6 30.6 27.4 31.9Z" fill="url(#mint)"/>
+      <path d="M30.6 30.6 32.2 35.6 27.8 34.8 27.4 31.9Z" fill="#003531"/>
+      <path d="M32.2 35.6 20 54.5 18.7 49.2 27.8 34.8Z" fill="url(#terrace)"/>
+      <path d="M20 54.5 15.6 54 17.3 49 18.7 49.2Z" fill="#5BFFD3"/>
+      <path d="M15.6 54 9.8 38.3 13 37.2 17.3 49Z" fill="#046F5E"/>
+      <path d="M9.8 38.3 2.5 2.5 13 37.2Z" fill="url(#mint)"/>
+      <path d="M7.7 12.1 25.9 32.2 26.2 34.5 18.4 46.7 17.3 46.5 14.2 37Z" fill="url(#terrace)"/>
+      <path d="M7.7 12.1 25.9 32.2 23.7 32.8Z M26.2 34.5 18.4 46.7 18.4 42.8 24 34.1Z" fill="#6DFFD3"/>
+      <path d="M9.7 17.3 23.7 32.8 24 34.1 18.4 42.8 15.7 36.4Z" fill="url(#beryl)"/>
+      <path d="M9.7 17.3 16.7 35.3 18.4 42.8 15.7 36.4Z" fill="#004438"/>
+      <path d="M2.5 2.5 27.4 31.9 27.8 34.8 18.7 49.2 17.3 49 13 37.2Z M27.4 31.9 30.6 30.6 M27.8 34.8 32.2 35.6 M13 37.2 9.8 38.3 M17.3 49 15.6 54"
+            fill="none" stroke="#A9FFDB" stroke-width=".4"/>
+      <path d="M3.2 4 10.9 31.4 9.8 38.3Z M13 37.2 17.3 49 12.5 38Z M30.6 30.6 32.2 35.6 30.7 34.3Z" fill="white"/>
+      <path d="M7.7 12.1 14.2 37 17.3 46.5 15.7 36.4Z M24 34.1 26.2 34.5 18.4 46.7 18.4 42.8Z" fill="#DAFFE2" opacity=".12">
+        <animate attributeName="opacity" values=".12;.12;.95;.06;.12" keyTimes="0;.3;.51;.67;1" dur="3.2s" repeatCount="indefinite"/>
+      </path>
+      <path d="M32.2 35.6 20 54.5 18.7 49.2 27.8 34.8Z M15.6 54 9.8 38.3 13 37.2 17.3 49Z" fill="#B6FFDE" opacity="0">
+        <animate attributeName="opacity" values="0;0;.74;0;0" keyTimes="0;.51;.69;.83;1" dur="3.2s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <use id="Emerald-top-light" xlink:href="#catchlight" transform="translate(40.5 16.8) scale(.75)"/>
+    <use id="Emerald-tail-light" xlink:href="#echo" transform="translate(27.8 34.8) scale(.86)"/>
+    <g id="Emerald-stone">
+      <path d="M-6 -10H6L9 -7V7L6 10H-6L-9 7V-7Z" fill="url(#beryl)" stroke="url(#rim)" stroke-width="2.5"/>
+      <path d="M-6 -10H6L4 -7H-4Z M-9 -7 -6 -5V5L-9 7Z M9 7 6 10H-6L-4 7H4Z" fill="url(#mint)"/>
+      <path d="M-4 -7H4L6 -5V5L4 7H-4L-6 5V-5Z" fill="url(#beryl)" stroke="#7BFFCC" stroke-width="1.35"/>
+      <path d="M-6 -10H6L9 -7V7L6 10H-6L-9 7V-7Z" fill="none" stroke="url(#platinum)" stroke-width=".88"/>
+    </g>
+    <g id="Emerald-crest">
+      <path d="M0 -28 11 -12 -11 -12Z" fill="url(#terrace)"/>
+      <path d="M0 -25 6 -15 -6 -15Z" fill="url(#beryl)" stroke="#9DFCD4" stroke-width="1"/>
+      <path d="M0 -27 -9 -13 -6 -15Z M0 -23 3 -16 0 -17Z" fill="#D0FFDF"/>
+    </g>
+    <!-- Paraiba · convex watery table between two narrow brilliant edges -->
+    <path id="Paraiba-top" d="M2.5 2.5 35.3 14.5 C41.2 16.7 50.8 20 52.2 28.2 Q52.9 32.2 54.7 35.8 Q41.5 36.4 31 31Z"/>
+    <path id="Paraiba-tail" d="M2.5 2.5 29 29 C36.5 36.5 28.5 47.4 21.6 50.8 Q18.3 52.5 16 56.9 Q9.8 48 9.2 36.8Z"/>
+    <radialGradient id="lagoon" cx=".57" cy=".59" r=".61">
+      <animate attributeName="cy" dur="3.2s" values=".59;.76;.46;.59" repeatCount="indefinite"
+        calcMode="spline" keySplines=".46 0 .35 1;.46 0 .35 1;.46 0 .35 1"/>
+      <stop stop-color="#E1FFF6"/><stop offset=".29" stop-color="#65FFED"/>
+      <stop offset=".54" stop-color="#15EFE3"/><stop offset=".78" stop-color="#00ABC6"/>
+      <stop offset="1" stop-color="#005282"/>
+    </radialGradient>
+    <linearGradient id="tide" x1=".5" y1="0" x2=".65" y2="1">
+      <stop stop-color="#005674"/><stop offset=".27" stop-color="#03A5BD"/>
+      <stop offset=".6" stop-color="#54F7ED"/><stop offset=".8" stop-color="#A2FFEA"/>
+      <stop offset="1" stop-color="#0D89A6"/>
+    </linearGradient>
+    <linearGradient id="surf" x1=".1" y1=".12" x2=".49" y2=".9">
+      <stop stop-color="#F5FFFF"/><stop offset=".4" stop-color="#AAFFF8"/>
+      <stop offset=".75" stop-color="#15DFE4"/><stop offset="1" stop-color="#008DCD"/>
+    </linearGradient>
+    <linearGradient id="foam" x1=".43" y1="0" x2=".66" y2="1">
+      <stop stop-color="#FFFFFF"/><stop offset=".52" stop-color="#CCFFF7" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#E5FFFF" stop-opacity="0"/>
+    </linearGradient>
+    <g id="Paraiba-upper">
+      <path d="M2.5 2.5 52 13 56 39 31 31Z" fill="url(#tide)"/>
+      <path d="M2.5 2.5 32 16.3 Q48.8 19.6 50.4 31.8 Q42.2 33.1 32.6 27.7Z" fill="url(#lagoon)"/>
+      <path d="M2.5 2.5 35.3 14.5 32 16.3Z" fill="url(#surf)"/>
+      <path d="M32 16.3 35.3 14.5 47.7 19.5 50.4 31.8 Q48.8 19.6 32 16.3Z" fill="url(#foam)"/>
+      <path d="M47.7 19.5 52.2 28.2 54.7 35.8 50.4 31.8Z" fill="url(#surf)"/>
+      <path d="M2.5 2.5 31 31 32.6 27.7Z" fill="#006C89"/>
+      <path d="M31 31 32.6 27.7 42 34Z M50.4 31.8 54.7 35.8 42 34Z" fill="url(#surf)"/>
+      <path d="M2.5 2.5 32 16.3 Q48.8 19.6 50.4 31.8 Q42.2 33.1 32.6 27.7Z" stroke="#C6FFFF" stroke-width=".5" fill="none"/>
+      <path d="M4.8 3.8 32 16.3 Q43 18.4 45.7 23.2 L36.7 21.7Z" fill="url(#foam)"/>
+      <path d="M34.2 18 C40 18.6 50.6 24.7 48.3 30 Q46.6 22.7 34.2 18Z" fill="#F9FFFF" opacity=".95">
+        <animate attributeName="d" values="M34.2 18 C40 18.6 50.6 24.7 48.3 30 Q46.6 22.7 34.2 18Z;M26.2 15 C35 18.6 43 19.7 44.9 27 Q40.2 22.7 26.2 15Z;M34.2 18 C40 18.6 50.6 24.7 48.3 30 Q46.6 22.7 34.2 18Z"
+          dur="3.2s" calcMode="spline" keySplines=".44 0 .39 1;.44 0 .39 1" repeatCount="indefinite"/>
+      </path>
+      <path d="M32.6 27.7 Q43.2 33 50.4 31.8 L44 33Z M6.5 5.6 32.6 27.7 27 24.7Z" fill="#D0FFF3"/>
+      <ellipse cx="48" cy="30.3" rx="1.1" ry=".67" fill="white"/>
+    </g>
+    <g id="Paraiba-lower">
+      <path d="M2.5 2.5 38 33 31 48 16 58 8 46Z" fill="url(#tide)"/>
+      <path d="M2.5 2.5 25.9 29 C32.2 36.4 25.7 44.7 16.9 49.6 L12.4 36.2Z" fill="url(#lagoon)"/>
+      <path d="M2.5 2.5 29 29 25.9 29Z M12.4 36.2 16.9 49.6 16 56.9 9.2 36.8Z" fill="url(#surf)"/>
+      <path d="M25.9 29 29 29 Q35.2 35.2 27.9 44.9 L21.6 50.8 16.9 49.6 C25.7 44.7 32.2 36.4 25.9 29Z" fill="url(#tide)"/>
+      <path d="M2.5 2.5 9.2 36.8 12.4 36.2Z" fill="url(#foam)"/>
+      <path d="M25.9 29 Q19 25.1 12.4 36.2 L2.5 2.5Z" fill="url(#foam)" opacity=".81"/>
+      <path d="M12.4 36.2 16.9 49.6 16 56.9Z M30.7 31.7 28 36.1 25.9 29Z" fill="#007F9C"/>
+      <path d="M2.5 2.5 25.9 29 C32.2 36.4 25.7 44.7 16.9 49.6 L12.4 36.2Z" stroke="#C0FFF1" stroke-width=".48" fill="none"/>
+      <path d="M12.4 36.2 Q13 26 23.6 29.4 Q15.5 29.3 12.4 36.2Z" fill="white">
+        <animate attributeName="d" values="M12.4 36.2 Q13 26 23.6 29.4 Q15.5 29.3 12.4 36.2Z;M11 28.8 Q12 19 20 25.4 Q14.5 22.2 11 28.8Z;M12.4 36.2 Q13 26 23.6 29.4 Q15.5 29.3 12.4 36.2Z"
+          calcMode="spline" keySplines=".44 0 .39 1;.44 0 .39 1" dur="3.2s" repeatCount="indefinite"/>
+      </path>
+      <path d="M16.9 49.6 Q30 41 30.2 35.4 Q30.4 44.8 16.9 49.6Z" fill="#F1FFEA"/>
+      <path d="M9.6 38.1 Q10.1 47.5 16 56.9 L14 49Z M16.9 49.6 21.6 50.8 16 56.9Z" fill="url(#foam)"/>
+      <path d="M4.6 10.2 12.4 36.2 10.4 33Z M25.9 29 29 29 23 23Z" fill="white"/>
+      <ellipse cx="24.2" cy="40.3" rx=".89" ry="1.78" transform="rotate(39 24.2 40.3)" fill="white"/>
+      <circle cx="21.7" cy="43.2" r=".65" fill="#F1FFFB"/>
+    </g>
+    <use id="Paraiba-top-light" xlink:href="#catchlight" transform="translate(48 30.3) scale(.69)"/>
+    <use id="Paraiba-tail-light" xlink:href="#echo" transform="translate(21.7 43.2) scale(.76)"/>
+    <g id="Paraiba-stone">
+      <path d="M0 -12 C2 -7 9 -4 9 2 A9 9 0 1 1 -9 2 C-9 -4 -2 -7 0 -12Z" fill="url(#lagoon)" stroke="url(#rim)" stroke-width="2.6"/>
+      <path d="M-7 3 Q-8 -2 0 -7 Q-3 -1 -7 3Z M2 8 Q6 4 7 0 Q8 6 2 8Z" fill="white"/>
+      <path d="M0 -12 C2 -7 9 -4 9 2 A9 9 0 1 1 -9 2 C-9 -4 -2 -7 0 -12Z" stroke="url(#platinum)" stroke-width=".85" fill="none"/>
+    </g>
+    <g id="Paraiba-crest">
+      <path d="M0 -28 11 -11 -11 -11Z" fill="url(#lagoon)"/>
+      <path d="M0 -27 -9 -13 Q-3 -19 4 -17Z" fill="url(#foam)"/>
+      <path d="M-6 -16 Q0 -23 5 -17 Q0 -21 -6 -16Z" fill="white"/>
+    </g>
+    <!-- Sapphire · a moving six-ray reflection under an ink-blue crown -->
+    <path id="Sapphire-top" d="M2.5 2.5 36 14.5 Q44.6 17.6 48.5 24.5 L53.1 34.1 Q54.4 36.8 51.5 36 L31 31Z"/>
+    <path id="Sapphire-tail" d="M2.5 2.5 30 30 Q35.7 35.7 29 44 L19 55.2 Q16.7 57.3 15.2 54.3 L9.7 40.1 Q8.1 35.4 7.5 31Z"/>
+    <radialGradient id="indigo" cx=".56" cy=".55" r=".56">
+      <stop stop-color="#4C8FFF"/><stop offset=".35" stop-color="#214FC7"/>
+      <stop offset=".74" stop-color="#0C2688"/><stop offset="1" stop-color="#070F42"/>
+    </radialGradient>
+    <linearGradient id="cornflower" x1=".28" y1=".1" x2=".72" y2=".94">
+      <stop stop-color="#C1F5FF"/><stop offset=".32" stop-color="#6AABFF"/>
+      <stop offset=".53" stop-color="#465FED"/><stop offset=".78" stop-color="#22289C"/>
+      <stop offset="1" stop-color="#11124A"/>
+    </linearGradient>
+    <linearGradient id="blue-glass" x1="0" y1="0" x2=".02" y2="1">
+      <stop stop-color="#061740"/><stop offset=".36" stop-color="#103BB6"/>
+      <stop offset=".72" stop-color="#5279FC"/><stop offset="1" stop-color="#94E8FF"/>
+    </linearGradient>
+    <radialGradient id="silvery">
+      <stop stop-color="#FFFFFF"/><stop offset=".14" stop-color="#DAFAFF"/>
+      <stop offset=".47" stop-color="#ACDFFF" stop-opacity=".57"/>
+      <stop offset="1" stop-color="#63A9FF" stop-opacity="0"/>
+    </radialGradient>
+    <g id="ray">
+      <ellipse rx="18" ry="2.4" fill="url(#silvery)" opacity=".68"/>
+      <ellipse rx="17" ry=".64" fill="url(#specular)"/>
+    </g>
+    <g id="asterism">
+      <circle r="9.7" fill="url(#silvery)" opacity=".58"/>
+      <use xlink:href="#ray" transform="rotate(18)"/>
+      <use xlink:href="#ray" transform="rotate(78) scale(1.37 1)"/>
+      <use xlink:href="#ray" transform="rotate(-42)"/>
+      <circle r="1.7" fill="url(#specular)"/>
+    </g>
+    <g id="Sapphire-upper">
+      <path d="M2.5 2.5 43 14 55 37 31 31Z" fill="url(#blue-glass)"/>
+      <path d="M2.5 2.5 36 14.5 44.8 18.6 40 19.9 27 16Z" fill="url(#cornflower)"/>
+      <path d="M2.5 2.5 27 16 40 19.9 Q45.6 23.6 48.1 31.6 L32 27.6Z" fill="url(#indigo)"/>
+      <path d="M2.5 2.5 32 27.6 31 31Z" fill="#0C1B63"/>
+      <path d="M31 31 32 27.6 48.1 31.6 53.6 36.6Z" fill="url(#cornflower)"/>
+      <path d="M40 19.9 44.8 18.6 48.5 24.5 48.1 31.6 Q45.6 23.6 40 19.9Z" fill="url(#blue-glass)"/>
+      <path d="M48.5 24.5 53.6 36.6 48.1 31.6Z M2.5 2.5 27 16 36 14.5Z" fill="#D4E8FF" opacity=".45"/>
+      <path d="M3 3 27 16 40 19.9 Q45.6 23.6 48.1 31.6 L32 27.6Z" fill="none" stroke="#94CCFF" stroke-width=".34"/>
+      <path d="M5 3.7 35.9 14.6 30 14.3Z M32 27.6 48.1 31.6 40 31Z" fill="#F2FDFF"/>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="29 20;39 23.5;29 20" dur="3.2s"
+          calcMode="spline" keySplines=".38 0 .43 1;.42 0 .38 1" repeatCount="indefinite"/>
+        <use xlink:href="#ray" transform="rotate(31) scale(1.55 1.8)"/>
+        <use xlink:href="#ray" transform="rotate(-52) scale(.62 1.14)"/>
+      </g>
+      <path d="M21 12.7 Q32 16.5 40 19.9 Q28 16.8 21 12.7Z" fill="white" opacity=".81"/>
+    </g>
+    <g id="Sapphire-lower">
+      <path d="M2 2 37 33 31 45 16 59 7 39Z" fill="url(#blue-glass)"/>
+      <path d="M2.5 2.5 30 30 26 29.8Z" fill="url(#cornflower)"/>
+      <path d="M2.5 2.5 12.8 27 10.9 36.9 7 33Z" fill="url(#blue-glass)"/>
+      <path d="M2.5 2.5 26 29.8 Q32.2 34.8 26 42.3 L17.9 51 10.9 36.9 12.8 27Z" fill="url(#indigo)"/>
+      <path d="M2.5 2.5 12.8 27 16.8 24.1Z" fill="#3865CA" opacity=".62"/>
+      <path d="M26 29.8 30 30 Q35.7 35.7 29 44 L26 42.3 Q32.2 34.8 26 29.8Z" fill="url(#cornflower)"/>
+      <path d="M29 44 17 57 17.9 51 26 42.3Z" fill="#132172"/>
+      <path d="M7 33 10.9 36.9 17.9 51 17 57Z" fill="url(#cornflower)"/>
+      <path d="M17 57 17.9 51 26 42.3Z M29 44 29.2 36 32.5 35Z" fill="#87BCFF"/>
+      <path d="M2.5 2.5 26 29.8 Q32.2 34.8 26 42.3 L17.9 51 10.9 36.9 12.8 27Z"
+            fill="none" stroke="#93BEFF" stroke-width=".32"/>
+      <path d="M3.5 6.4 9.6 29.5 7.9 31Z M14.6 49.2 17.9 51 17.1 55.4Z" fill="#D1F6FF"/>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="17.6 31.5;23 35.6;18.3 38;17.6 31.5"
+          keyTimes="0;.42;.72;1" calcMode="spline" keySplines=".44 0 .54 1;.37 0 .38 1;.45 0 .43 1" dur="3.2s" repeatCount="indefinite"/>
+        <use xlink:href="#asterism"/>
+      </g>
+      <path d="M13.5 25 Q20.6 24.8 26.7 31 Q22.2 27.8 13.5 25Z" fill="#D8F9FF" opacity=".51"/>
+      <path d="M16 24.3 23.1 27.2 19.4 26.4Z M26 42.3 20 50 17.9 51Z" fill="white"/>
+    </g>
+    <use id="Sapphire-top-light" xlink:href="#catchlight" transform="translate(40 19.9) scale(.56)"/>
+    <use id="Sapphire-tail-light" xlink:href="#echo" transform="translate(17.9 51) scale(.68)"/>
+    <g id="Sapphire-stone">
+      <ellipse rx="9.6" ry="10.6" fill="url(#indigo)" stroke="url(#rim)" stroke-width="2.6"/>
+      <use xlink:href="#asterism" transform="scale(.56 .51)"/>
+      <path d="M-8 -1 Q-5 -11 4 -7 Q-4 -7 -8 -1Z" fill="#E8FCFF"/>
+      <ellipse rx="9.6" ry="10.6" fill="none" stroke="url(#platinum)" stroke-width=".9"/>
+    </g>
+    <g id="Sapphire-crest">
+      <path d="M0 -28 11 -11 -11 -11Z" fill="url(#indigo)"/>
+      <path d="M0 -28 -6 -16 -10 -12Z M0 -28 6 -16 10 -12Z" fill="url(#cornflower)"/>
+      <use xlink:href="#asterism" transform="translate(0 -18.3) scale(.62 .51)"/>
+    </g>
+    <!-- Amethyst · an oblique shield with alternating violet growth planes -->
+    <path id="Amethyst-top" d="M2.5 2.5 41 14.3 48.8 19.5 55 35.1 36.7 32.8 31 31Z"/>
+    <path id="Amethyst-tail" d="M2.5 2.5 31.2 31.2 28.2 44.4 15.3 56.7 8.4 33.6Z"/>
+    <linearGradient id="iris" x1=".12" y1=".98" x2=".62" y2=".16">
+      <stop stop-color="#F1BCFF"/><stop offset=".26" stop-color="#AC56E6"/>
+      <stop offset=".58" stop-color="#6432B8"/><stop offset="1" stop-color="#290A57"/>
+    </linearGradient>
+    <linearGradient id="lavender" x1=".12" y1=".1" x2=".86" y2=".9">
+      <stop stop-color="#FFF3FF"/><stop offset=".35" stop-color="#E8CAFF"/>
+      <stop offset=".61" stop-color="#B08BFF"/><stop offset=".95" stop-color="#6B30D2"/>
+    </linearGradient>
+    <linearGradient id="zoning" x1=".25" y1="0" x2=".76" y2="1">
+      <stop stop-color="#1C124F"/><stop offset=".43" stop-color="#56269D"/>
+      <stop offset=".68" stop-color="#8B37E4"/><stop offset="1" stop-color="#FC9EF6"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#EDD9FF" stop-opacity=".08"/><stop offset=".63" stop-color="#E6CBFF" stop-opacity=".53"/>
+      <stop offset="1" stop-color="#FFF6FF" stop-opacity=".95"/>
+    </linearGradient>
+    <g id="Amethyst-upper">
+      <path d="M2.5 2.5 50 16 56 36 31 31Z" fill="url(#zoning)"/>
+      <path d="M2.5 2.5 41 14.3 37.4 17.8Z" fill="url(#lavender)"/>
+      <path d="M41 14.3 48.8 19.5 37.4 17.8Z M31 31 30 24.5 36.7 32.8Z" fill="#37146A"/>
+      <path d="M2.5 2.5 37.4 17.8 47.2 28.5 30 24.5Z" fill="url(#iris)"/>
+      <path d="M2.5 2.5 30 24.5 31 31Z" fill="url(#lavender)"/>
+      <path d="M37.4 17.8 48.8 19.5 47.2 28.5Z" fill="url(#lavender)"/>
+      <path d="M47.2 28.5 48.8 19.5 55 35.1Z" fill="url(#iris)"/>
+      <path d="M30 24.5 47.2 28.5 36.7 32.8Z" fill="url(#zoning)"/>
+      <path d="M36.7 32.8 47.2 28.5 55 35.1Z" fill="url(#lavender)"/>
+      <path d="M11.7 6.6 33 16 42.8 23.7 32.4 21.2Z" fill="url(#mist)"/>
+      <path d="M19.4 9.9 37.4 17.8 33.9 18.1Z M30 24.5 45.5 28.2 36.7 29Z" fill="#FDC5FF"/>
+      <path d="M37.4 17.8 48.8 19.5 46.2 21Z M2.5 2.5 30 24.5 23.4 20.9Z" fill="#FFF6FF"/>
+      <path d="M2.5 2.5 37.4 17.8 47.2 28.5 30 24.5Z M37.4 17.8 41 14.3 M48.8 19.5 47.2 28.5 55 35.1 M36.7 32.8 47.2 28.5" fill="none" stroke="#F7DBFF" stroke-width=".35"/>
+      <path d="M37.4 17.8 48.8 19.5 47.2 28.5Z M36.7 32.8 47.2 28.5 55 35.1Z" fill="white" opacity=".1">
+        <animate attributeName="opacity" values=".1;.03;.79;.04;.1" keyTimes="0;.09;.373;.62;1" dur="3.2s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <g id="Amethyst-lower">
+      <path d="M2.5 2.5 32 31 29 45 15 57 8 34Z" fill="url(#zoning)"/>
+      <path d="M2.5 2.5 8.4 33.6 12.9 35.8Z M2.5 2.5 31.2 31.2 24.7 32.5Z" fill="url(#lavender)"/>
+      <path d="M2.5 2.5 24.7 32.5 21.6 42.5 12.9 35.8Z" fill="url(#iris)"/>
+      <path d="M31.2 31.2 28.2 44.4 21.6 42.5 24.7 32.5Z" fill="url(#zoning)"/>
+      <path d="M21.6 42.5 28.2 44.4 15.3 56.7Z" fill="url(#lavender)"/>
+      <path d="M12.9 35.8 21.6 42.5 15.3 56.7Z" fill="url(#iris)"/>
+      <path d="M8.4 33.6 12.9 35.8 15.3 56.7Z" fill="url(#lavender)"/>
+      <path d="M5 10.5 17.4 25.5 24.6 24.7 20.6 30.4 9.2 23.9Z" fill="url(#mist)"/>
+      <path d="M10.4 28 21.8 35.1 24.7 32.5 21.6 42.5 12.9 35.8Z" fill="url(#zoning)"/>
+      <path d="M10 26.6 20.4 32.2 28.3 28.3 21.6 36.7 11 29.9Z" fill="url(#mist)">
+        <animate attributeName="d" values="M10 26.6 20.4 32.2 28.3 28.3 21.6 36.7 11 29.9Z;M8.6 22 17.7 28.6 24.8 24.8 19 32 9.4 24.6Z;M10 26.6 20.4 32.2 28.3 28.3 21.6 36.7 11 29.9Z"
+          calcMode="spline" keySplines=".45 0 .36 1;.45 0 .36 1" dur="3.2s" repeatCount="indefinite"/>
+      </path>
+      <path d="M12 32.8 21.7 40.4 24 35 21.6 42.5Z M8.4 33.6 12.9 35.8 12.1 40Z" fill="#FFBFFF"/>
+      <path d="M2.5 2.5 24.7 32.5 21.6 42.5 12.9 35.8Z M31.2 31.2 24.7 32.5 M28.2 44.4 21.6 42.5 15.3 56.7 12.9 35.8 8.4 33.6" fill="none" stroke="#F8DCFF" stroke-width=".37"/>
+      <path d="M5.6 8.8 12.9 35.8 9.4 29.2Z M21.6 42.5 28.2 44.4 18.6 49.1Z M31.2 31.2 24.7 32.5 30 30Z" fill="white"/>
+      <path d="M8.4 33.6 12.9 35.8 15.3 56.7Z M28.2 44.4 24.7 32.5 21.6 42.5Z" fill="#FFDDFE" opacity=".02">
+        <animate attributeName="opacity" values=".02;.09;.83;.11;.02" keyTimes="0;.47;.68;.85;1" dur="3.2s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <use id="Amethyst-top-light" xlink:href="#catchlight" transform="translate(48.8 19.5) scale(.84)"/>
+    <use id="Amethyst-tail-light" xlink:href="#echo" transform="translate(21.6 42.5)"/>
+    <g id="Amethyst-stone">
+      <path d="M-9 -6 3 -11 10 -4 7 6 -2 11 -10 2Z" fill="url(#iris)" stroke="url(#rim)" stroke-width="2.6"/>
+      <path d="M-9 -6 3 -11 10 -4 2 -6Z M-10 2 -2 4 -2 11Z M-2 4 10 -4 7 6Z" fill="url(#lavender)"/>
+      <path d="M-9 -6 -2 -1 10 -4 -2 4Z" fill="url(#mist)"/>
+      <path d="M-9 -6 3 -11 10 -4 7 6 -2 11 -10 2Z" fill="none" stroke="url(#platinum)" stroke-width=".95"/>
+    </g>
+    <g id="Amethyst-crest">
+      <path d="M0 -28 11 -11 -11 -11Z" fill="url(#iris)"/>
+      <path d="M0 -28 0 -17 -5 -20Z M0 -17 6 -19 10 -12Z" fill="url(#lavender)"/>
+      <path d="M-6 -19 0 -18 6 -19 0 -15Z" fill="url(#mist)"/>
+    </g>
+    <g id="jewel" stroke-linejoin="round">
+      <use xlink:href="#Sapphire-stone"/>
+    </g>
+    <clipPath id="clip-top"><use xlink:href="#Sapphire-top"/></clipPath>
+    <clipPath id="clip-tail"><use xlink:href="#Sapphire-tail"/></clipPath>
+    <g id="wings" stroke-linejoin="round" stroke-linecap="round">
+      <g id="upper-wing">
+        <animateTransform attributeName="transform" type="rotate" dur="3.2s"
+          values="0 2.5 2.5; -8.8 2.5 2.5; .8 2.5 2.5; 0 2.5 2.5" keyTimes="0;.435;.79;1"
+          calcMode="spline" keySplines=".46 0 .32 1;.5 0 .27 1;.35 0 .5 1" repeatCount="indefinite"/>
+        <use xlink:href="#Sapphire-top" stroke="url(#girdle)" stroke-width="2.32" fill="url(#depth)"/>
+        <g clip-path="url(#clip-top)"><use xlink:href="#Sapphire-upper"/></g>
+        <use xlink:href="#Sapphire-top" stroke="url(#platinum)" stroke-width=".62" fill="none"/>
+        <use xlink:href="#Sapphire-top-light"/>
+      </g>
+      <g id="lower-wing">
+        <animateTransform attributeName="transform" type="rotate" dur="3.2s"
+          values="0 2.5 2.5; 5.9 2.5 2.5; -.55 2.5 2.5; 0 2.5 2.5" keyTimes="0;.495;.83;1"
+          calcMode="spline" keySplines=".45 0 .42 1;.44 0 .2 1;.35 0 .5 1" repeatCount="indefinite"/>
+        <use xlink:href="#Sapphire-tail" stroke="url(#girdle)" stroke-width="2.56" fill="url(#depth)"/>
+        <g clip-path="url(#clip-tail)"><use xlink:href="#Sapphire-lower"/></g>
+        <use xlink:href="#Sapphire-tail" stroke="url(#platinum)" stroke-width=".68" fill="none"/>
+        <use xlink:href="#Sapphire-tail-light"/>
+      </g>
+    </g>
+    <path id="sweep" d="M-26 2 C-26 -20 -5 -33 13 -22 L18 -15 8 -14 C-7 -21 -21 -14 -26 2Z"/>
+    <clipPath id="sweep-clip"><use xlink:href="#sweep"/></clipPath>
+    <g id="orbit" stroke-linejoin="round">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0;360" dur="1.6s" repeatCount="indefinite"/>
+        <g id="arc">
+          <use xlink:href="#sweep" stroke="url(#girdle)" stroke-width="2.5" fill="url(#lake)"/>
+          <path d="M-25 -2 Q-18 -24 8 -18 L17 -15 8 -14 Q-15 -22 -25 -2Z" fill="url(#crown)"/>
+          <path d="M-25 -2 Q-18 -24 8 -18 L13 -22 Q-11 -33 -25 -2Z" fill="url(#veil)"/>
+          <g clip-path="url(#sweep-clip)">
+            <use xlink:href="#inset" transform="translate(-24 -26) scale(.87 .7)"/>
+          </g>
+          <path d="M8 -18 13 -22 17 -15Z" fill="url(#opal)"/>
+          <path d="M-25 -2 Q-16 -24 8 -18 L17 -15 M8 -18 13 -22" fill="none" stroke="url(#snow)" stroke-width=".74"/>
+          <use xlink:href="#sweep" stroke="url(#platinum)" stroke-width=".68" fill="none"/>
+        </g>
+        <use xlink:href="#arc" transform="rotate(180)"/>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0;-360" dur="3.2s" repeatCount="indefinite"/>
+        <g>
+          <animateTransform attributeName="transform" type="scale" values=".82 .98; .46 .82; .82 .98" dur="1.6s"
+            calcMode="spline" keySplines=".36 0 .6 1;.36 0 .6 1" repeatCount="indefinite"/>
+          <use xlink:href="#jewel"/>
+        </g>
+      </g>
+    </g>
+    <g id="small">
+      <use xlink:href="#wings" transform="translate(.38 .38) scale(.59)"/>
+    </g>
+    <path id="point" d="M0 -27.7 9.8 -16.2 10.4 -12.5 0 -15.4 -10.4 -12.5 -9.8 -16.2Z"/>
+    <clipPath id="point-clip"><use xlink:href="#point"/></clipPath>
+    <g id="north" stroke-linejoin="round">
+      <use xlink:href="#point" fill="url(#depth)" stroke="url(#girdle)" stroke-width="2.6"/>
+      <g clip-path="url(#point-clip)">
+        <use xlink:href="#Sapphire-crest" transform="translate(0 2.8) scale(1.36 1.1)"/>
+        <path d="M0 -27.7 -9.8 -16.2 -9 -14.7Z" fill="url(#snow)"/>
+        <path d="M0 -27.7 9.8 -16.2 9 -14.7Z" fill="url(#depth)" opacity=".69"/>
+        <path d="M-10.4 -12.5 0 -15.4 10.4 -12.5 0 -16.9Z" fill="url(#snow)" opacity=".78"/>
+      </g>
+      <use xlink:href="#point" fill="none" stroke="url(#platinum)" stroke-width=".8"/>
+    </g>
+    <g id="telescoping">
+      <animateTransform attributeName="transform" type="translate" values="0 2.8;0 -1.2;0 2.8" dur="3.2s"
+        calcMode="spline" keySplines=".44 0 .28 1;.4 0 .46 1" repeatCount="indefinite"/>
+      <use xlink:href="#north"/>
+    </g>
+    <g id="bar" stroke-linecap="round">
+      <path d="M0 -16V16" stroke="#263462" stroke-width="6.6"/>
+      <path d="M0 -16V16" stroke="#f5fcff" stroke-width="2.95"/>
+      <path d="M.86 -16V16" stroke="#83ddff" stroke-width="1.2"/>
+    </g>
+    <g id="axis">
+      <use xlink:href="#bar"/>
+      <use xlink:href="#telescoping"/>
+      <use xlink:href="#telescoping" transform="rotate(180)"/>
+    </g>
+    <path id="serif" d="M-11 -26.2 -9.6 -27.6 0 -25.5 9.6 -27.6 11 -26.2 9.3 -22.1 4 -20.9 0 -17.4 -4 -20.9 -9.3 -22.1Z"/>
+    <clipPath id="serif-clip"><use xlink:href="#serif"/></clipPath>
+    <g id="cap" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 2.8;0 0" dur="3.2s"
+        calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" repeatCount="indefinite"/>
+      <use xlink:href="#serif" stroke="url(#girdle)" stroke-width="2.48" fill="url(#lake)"/>
+      <g clip-path="url(#serif-clip)">
+        <use xlink:href="#Sapphire-crest" transform="translate(0 -38.4) scale(1.33 -.75)"/>
+        <path d="M-11 -26.2 0 -25.5 11 -26.2 0 -23.9Z" fill="url(#snow)"/>
+        <path d="M-11 -26.2 0 -17.4 -9.3 -22.1Z" fill="url(#veil)" opacity=".68"/>
+      </g>
+      <use xlink:href="#serif" stroke="url(#platinum)" stroke-width=".82" fill="none"/>
+    </g>
+    <path id="bow" d="M-10.8 -16.4 -7.1 -20.2 0 -22.7 7.1 -20.2 10.8 -16.4 0 -18.4Z"/>
+    <clipPath id="bow-clip"><use xlink:href="#bow"/></clipPath>
+    <g id="sight" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 4;0 0" dur="3.2s"
+        calcMode="spline" keySplines=".5 0 .55 1;.5 0 .55 1" repeatCount="indefinite"/>
+      <path d="M0 -27 V-10" stroke="#263462" stroke-width="5" stroke-linecap="round"/>
+      <path d="M0 -26.8 V-10" stroke="#fff" stroke-width="2.12" stroke-linecap="round"/>
+      <use xlink:href="#bow" stroke="url(#rim)" stroke-width="2.26" fill="url(#lake)"/>
+      <g clip-path="url(#bow-clip)">
+        <use xlink:href="#Sapphire-crest" transform="translate(0 -9) scale(1.26 .5)"/>
+      </g>
+      <use xlink:href="#bow" stroke="url(#platinum)" stroke-width=".65" fill="none"/>
+    </g>
+    <g id="Arrow"><use xlink:href="#wings"/></g>
+    <g id="Wait"><use xlink:href="#orbit" transform="translate(32 32)"/></g>
+    <g id="AppStarting">
+      <use xlink:href="#wings" transform="translate(.38 .38) scale(.69)"/>
+      <use xlink:href="#orbit" transform="translate(44.5 44.5) scale(.606)"/>
+    </g>
+    <g id="SizeNS"><use xlink:href="#axis" transform="translate(32 32)"/></g>
+    <g id="SizeWE"><use xlink:href="#axis" transform="translate(32 32) rotate(90)"/></g>
+    <g id="SizeNWSE"><use xlink:href="#axis" transform="translate(32 32) rotate(-45) scale(1 1.19)"/></g>
+    <g id="SizeNESW"><use xlink:href="#axis" transform="translate(32 32) rotate(45) scale(1 1.19)"/></g>
+    <g id="SizeAll" transform="translate(32 32)">
+      <use xlink:href="#bar"/>
+      <use xlink:href="#bar" transform="rotate(90)"/>
+      <path d="M-1.44 -4 H1.44 V4 H-1.44Z" fill="#f5fcff"/>
+      <use xlink:href="#telescoping" transform="scale(.8 1)"/>
+      <use xlink:href="#telescoping" transform="rotate(90) scale(.8 1)"/>
+      <use xlink:href="#telescoping" transform="rotate(180) scale(.8 1)"/>
+      <use xlink:href="#telescoping" transform="rotate(270) scale(.8 1)"/>
+      <use xlink:href="#jewel" transform="scale(.54)"/>
+    </g>
+    <g id="UpArrow">
+      <rect x="28.1" y="19" width="7.8" height="38" rx="3.9" fill="url(#shell)" stroke="url(#rim)" stroke-width="2.4"/>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="3.2s"
+          calcMode="spline" keySplines=".42 0 .45 1;.42 0 .45 1" repeatCount="indefinite"/>
+        <use xlink:href="#jewel" transform="translate(32 54) scale(.61)"/>
+      </g>
+      <use xlink:href="#north" transform="translate(32 50.5) scale(1.65 1.67)"/>
+    </g>
+    <g id="IBeam" transform="translate(32 32)">
+      <rect x="-2" y="-20" width="4" height="40" fill="url(#shell)" stroke="url(#rim)" stroke-width="2.25"/>
+      <use xlink:href="#cap"/>
+      <use xlink:href="#cap" transform="rotate(180)"/>
+    </g>
+    <g id="Crosshair" transform="translate(32 32)">
+      <use xlink:href="#sight"/>
+      <use xlink:href="#sight" transform="rotate(90)"/>
+      <use xlink:href="#sight" transform="rotate(180)"/>
+      <use xlink:href="#sight" transform="rotate(270)"/>
+      <circle r="3.7" stroke="url(#rim)" stroke-width="1.6" fill="#f5fcff"/>
+      <circle r="1.9" fill="#3464f0"/>
+    </g>
+    <g id="Help" stroke-linecap="round" stroke-linejoin="round">
+      <use xlink:href="#small"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="-3 43 54; 10 43 54; -5 43 54; -3 43 54"
+          keyTimes="0;.46;.83;1" dur="3.2s" repeatCount="indefinite"
+          calcMode="spline" keySplines=".42 0 .5 1;.42 0 .33 1;.5 0 .5 1"/>
+        <path d="M35.5 33.3 C36 23 53.6 22.8 53.6 33.3 C53.6 40.5 44 39.9 44 46"
+              stroke="url(#rim)" stroke-width="9.3" fill="none"/>
+        <path d="M35.5 33.3 C36 23 53.6 22.8 53.6 33.3 C53.6 40.5 44 39.9 44 46"
+              stroke="url(#shell)" stroke-width="5" fill="none"/>
+        <path d="M35 32 C37 24 51.4 24 53.1 32" stroke="white" stroke-width="1.3" fill="none"/>
+      </g>
+      <use xlink:href="#jewel" transform="translate(44 56) scale(.48)"/>
+    </g>
+    <g id="Pin">
+      <use xlink:href="#small"/>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0;0 -1;0 0"
+          dur="3.2s" keyTimes="0;.43;.74;.86;1" repeatCount="indefinite"
+          calcMode="spline" keySplines=".4 0 .4 1;.4 0 .54 1;.28 0 .48 1;.4 0 .4 1"/>
+        <path d="M45 59 Q30.7 45 30.7 36.5 A14.3 14.3 0 0 1 59.3 36.5 Q59.3 45 45 59Z"
+              stroke="url(#rim)" stroke-width="2.8" stroke-linejoin="round" fill="url(#shell)"/>
+        <path d="M35.2 43 45 57 54.8 43 45 47Z" fill="url(#crown)"/>
+        <use xlink:href="#jewel" transform="translate(45 36.5) scale(.795)"/>
+      </g>
+    </g>
+    <clipPath id="lapel">
+      <path d="M33 56 Q36 50 44 49 Q52 50 55 56 L44 58Z"/>
+    </clipPath>
+    <clipPath id="sleeve">
+      <path d="M21.6 48.8 Q34.6 51.5 47.1 48.9 L46.5 55.5 Q46.1 57.4 43.4 57.4 H25.8 Q23.2 57.4 23 54.8Z"/>
+    </clipPath>
+    <clipPath id="inlay">
+      <rect x="-23" y="-3.1" width="46" height="6.2" rx="2.5"/>
+    </clipPath>
+    <clipPath id="pen-body">
+      <path d="M11 39 42 8 55 21 25 52Z"/>
+    </clipPath>
+    <g id="inset">
+      <use xlink:href="#Sapphire-upper" transform="scale(1.72 1.24) translate(-24 -15.8)"/>
+    </g>
+    <g id="Person">
+      <use xlink:href="#small"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 44 53; -8 44 53; 0 44 53"
+          dur="3.2s" calcMode="spline" keySplines=".5 0 .5 1;.5 0 .5 1" repeatCount="indefinite"/>
+        <circle cx="44" cy="32" r="8.5" fill="url(#shell)" stroke="url(#rim)" stroke-width="2.75"/>
+        <path d="M38 30 Q41 24 47 27" stroke="white" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      </g>
+      <path d="M28.5 56 Q30 44 44 44 Q58 44 59.5 56 C60 61 28 61 28.5 56Z"
+            fill="url(#shell)" stroke="url(#rim)" stroke-width="2.8"/>
+      <path d="M33 56 Q36 50 44 49 Q52 50 55 56 L44 58Z" fill="url(#crown)"/>
+      <g clip-path="url(#lapel)">
+        <use xlink:href="#Sapphire-crest" transform="translate(44 68.7) scale(1.38 .74)"/>
+      </g>
+      <path d="M33 56 Q36 50 44 49 Q52 50 55 56 L44 58Z" stroke="url(#platinum)" stroke-width=".72" fill="none"/>
+    </g>
+    <g id="Hand" stroke-linecap="round" stroke-linejoin="round">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" dur="3.2s"
+          values="0 20.5 4.6; -5.5 20.5 4.6; 1.6 20.5 4.6; 0 20.5 4.6"
+          keyTimes="0;.36;.69;1" calcMode="spline" keySplines=".44 0 .44 1;.43 0 .24 1;.4 0 .5 1" repeatCount="indefinite"/>
+        <path d="M15.8 32.4 V9.4 C15.8 2.2 25.2 2.2 25.2 9.4 V22.6
+          C25.2 16.2 34.9 15.9 34.9 23.4 C35.4 18.5 44 19.4 44 25.7
+          C45 20.9 53 22.6 53 29.8 L52.7 37 C52.4 44.2 49.3 46.7 47.4 51.7
+          L47.4 55.2 Q47.4 58.4 43.8 58.4 H25.3 Q22 58.4 22 55.2 V52
+          C20 48.8 16.3 45.3 13.3 42.5 L6.7 35.4 C2.5 30.4 8.1 25.1 12.3 29.2Z"
+          fill="url(#shell)" stroke="url(#rim)" stroke-width="2.58"/>
+        <path d="M18.3 29.5 V9.8 Q18.3 6.1 20.7 6 Q23 6.1 23 9.2 V23.5
+          Q22.8 30 25.6 33 Q19 30.7 16.8 38.3Z" fill="#fff"/>
+        <path d="M25.2 20.7 V28.6 Q25.2 31 29.3 33 L28 19.8Z M34.9 22.3 V29 Q35 31.5 38.4 33.2 L37.7 21.9Z M44 24.5 V31 Q44 33.2 47.7 34 L46.9 24Z"
+              fill="url(#veil)" opacity=".42"/>
+        <path d="M25.2 21.5 V28.6 M34.9 22.3 V29 M44 24.5 V31" fill="none" stroke="url(#rim)" stroke-width="2.1"/>
+        <path d="M7.4 32 Q8.1 28.9 11.3 31.7 L17 37" fill="none" stroke="white" stroke-width="1.5"/>
+        <path d="M20.8 48.2 Q34.6 51.5 47.1 48.7 L45.9 55.5 Q45.7 57 43.4 57 H25.8 Q23.4 57 23.4 54.8Z"
+              fill="url(#lake)"/>
+        <g clip-path="url(#sleeve)">
+          <use xlink:href="#inset" transform="translate(21 48.5) scale(.65 .54)"/>
+        </g>
+        <path d="M21.8 48.8 Q34.6 51.5 47.1 48.9 M23.9 55.8 H44.8" stroke="url(#platinum)" stroke-width="1.1" fill="none"/>
+        <g transform="translate(34.2 50.7)">
+          <g>
+            <animateTransform attributeName="transform" type="scale" dur="3.2s" values=".63 .7;.36 .7;.63 .7"
+              calcMode="spline" keySplines=".44 0 .5 1;.44 0 .5 1" repeatCount="indefinite"/>
+            <use xlink:href="#jewel"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="No" transform="translate(32 32)" stroke-linecap="round">
+      <circle r="22.6" fill="none" stroke="url(#rim)" stroke-width="10.7"/>
+      <circle r="22.6" fill="none" stroke="url(#shell)" stroke-width="5.9"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" dur="3.2s" values="0;360" repeatCount="indefinite"/>
+        <path d="M-22.6 0 A22.6 22.6 0 0 1 2 -22.5 M22.6 0 A22.6 22.6 0 0 1 -2 22.5"
+              stroke="url(#lake)" stroke-width="5.8" fill="none"/>
+        <path d="M-22.6 0 -24.1 -9 -18.4 -10Z M22.6 0 24.1 9 18.4 10Z" fill="url(#opal)"/>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0;-9;5;0;0" keyTimes="0;.2;.38;.58;1"
+          calcMode="spline" keySplines=".4 0 .44 1;.44 0 .47 1;.44 0 .55 1;.5 0 .5 1" dur="3.2s" repeatCount="indefinite"/>
+        <path d="M-16.1 -16.1 16.1 16.1" stroke="url(#rim)" stroke-width="10.4"/>
+        <path d="M-16.1 -16.1 16.1 16.1" stroke="url(#crown)" stroke-width="5.9"/>
+        <g transform="rotate(45)" clip-path="url(#inlay)">
+          <use xlink:href="#inset" transform="translate(-22 -3.9) scale(1.03 .51)"/>
+          <path d="M-22 -2.7 23 -2.7 6 -1.5Z M-22 2.9 23 2.9 0 2Z" fill="url(#snow)"/>
+        </g>
+      </g>
+    </g>
+    <g id="NWPen" stroke-linejoin="round">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" dur="3.2s"
+          values="0 5 59;-4 5 59;1.6 5 59;0 5 59" calcMode="spline" keySplines=".4 0 .45 1;.4 0 .45 1;.4 0 .5 1" repeatCount="indefinite"/>
+        <path d="M5 59 9 39 39.7 8 Q44.6 3 49 6 L56 13 Q60 17 54 23 L25 54Z"
+              fill="url(#shell)" stroke="url(#rim)" stroke-width="2.7"/>
+        <path d="M11 39 42 8 55 21 25 52Z" fill="url(#lake)"/>
+        <g clip-path="url(#pen-body)">
+          <use xlink:href="#inset" transform="translate(11 39) rotate(-45)"/>
+          <path d="M11 39 42 8 46 13 15 43Z" fill="url(#snow)" opacity=".64"/>
+          <path d="M18.5 46.5 51.5 17.5 24.6 51.8Z" fill="url(#depth)" opacity=".46"/>
+        </g>
+        <path d="M11 39 42 8 55 21 25 52Z M14 42 43 13" fill="none" stroke="url(#platinum)" stroke-width=".83"/>
+        <path d="M36.4 13 50.7 27.3" stroke="url(#rim)" stroke-width="5"/>
+        <path d="M36.4 13 50.7 27.3" stroke="white" stroke-width="2"/>
+        <path d="M9.3 39.5 24.8 54" stroke="url(#rim)" stroke-width="2.6"/>
+        <path d="M6 57.8 16 47.8" stroke="url(#rim)" stroke-width="1.6"/>
+        <circle cx="15.5" cy="48.2" r="2.35" fill="url(#rim)"/>
+      </g>
+    </g>
+  </defs>
+  <use xlink:href="#Arrow" transform="translate(20 68) scale(2.7)"/>
+  <use xlink:href="#Hand" transform="translate(195 6)"/>
+  <use xlink:href="#IBeam" transform="translate(271 6)"/>
+  <use xlink:href="#AppStarting" transform="translate(347 6)"/>
+  <use xlink:href="#Wait" transform="translate(423 6)"/>
+  <use xlink:href="#SizeNS" transform="translate(195 82)"/>
+  <use xlink:href="#SizeWE" transform="translate(271 82)"/>
+  <use xlink:href="#SizeNWSE" transform="translate(347 82)"/>
+  <use xlink:href="#SizeNESW" transform="translate(423 82)"/>
+  <use xlink:href="#SizeAll" transform="translate(195 158)"/>
+  <use xlink:href="#Crosshair" transform="translate(271 158)"/>
+  <use xlink:href="#NWPen" transform="translate(347 158)"/>
+  <use xlink:href="#UpArrow" transform="translate(423 158)"/>
+  <use xlink:href="#Help" transform="translate(195 234)"/>
+  <use xlink:href="#Pin" transform="translate(271 234)"/>
+  <use xlink:href="#Person" transform="translate(347 234)"/>
+  <use xlink:href="#No" transform="translate(423 234)"/>
+</svg>

@@ -4,8 +4,19 @@
 
 | 主题 | Windows | Linux |
 | --- | --- | --- |
+| Lustre · 双棱彩宝 | [下载动态指针（ZIP）](themes/lustre/dist/Lustre-Windows.zip?raw=true) | — |
 | IceGem · 五色冰晶 | [下载 4.6（ZIP）](themes/icegem/dist/IceGem-4.6-Color-Collection.zip?raw=true) | [下载 4.4（TAR.GZ）](themes/icegem/dist/IceGem-4.4-Linux.tar.gz?raw=true) |
 | Cat Paw · 猫爪 | 暂未提供 | [下载 0.5.1（TAR.GZ）](themes/cat-paw/dist/CatPaw-0.5.1-Linux.tar.gz?raw=true) |
+
+## Lustre · 双棱彩宝
+
+六款 Windows 指针共用双翼开合动作。红宝石的亮面在棱间交替，黄钻的彩光沿边缘移动，祖母绿逐层反光。帕拉伊巴碧玺有水滴状弧面，蓝宝石的星光在晶面上滑动，紫水晶的斜切面里透出深浅色带。
+
+![六款彩宝的双翼开合及功能指针动画](themes/lustre/preview/Lustre.webp)
+
+[下载 Windows 版](themes/lustre/dist/Lustre-Windows.zip?raw=true) · [灰度和原尺寸对照](themes/lustre/preview/Materials.png) · [17 种指针状态](themes/lustre/preview/States.png) · [动态 SVG 源文件](themes/lustre/dist/Lustre-SVG.zip?raw=true)
+
+完整解压 ZIP，双击 `Install.cmd`。在弹出的「鼠标属性 → 指针 → 方案」中选择喜欢的 Lustre 宝石，点击「应用」。
 
 ## IceGem · 五色冰晶
 
