@@ -5,17 +5,17 @@
 | 主题 | Windows | Linux |
 | --- | --- | --- |
 | Crystal · 切面晶石 | [下载五色动态与静态指针（ZIP）](themes/crystal/dist/Crystal-Windows.zip?raw=true) | — |
-| Lustre · 双棱彩宝 | [下载动态指针（ZIP）](themes/lustre/dist/Lustre-Windows.zip?raw=true) | — |
+| Lustre · 斜切彩宝 | [下载动态指针（ZIP）](themes/lustre/dist/Lustre-Windows.zip?raw=true) | — |
 | IceGem · 五色冰晶 | [下载 4.7（ZIP）](themes/icegem/dist/IceGem-4.7-Color-Collection.zip?raw=true) | [下载 4.4（TAR.GZ）](themes/icegem/dist/IceGem-4.4-Linux.tar.gz?raw=true) |
 | Cat Paw · 猫爪 | 暂未提供 | [下载 0.5.1（TAR.GZ）](themes/cat-paw/dist/CatPaw-0.5.1-Linux.tar.gz?raw=true) |
 
-## Lustre · 双棱彩宝
+## Lustre · 斜切彩宝
 
-六款 Windows 指针共用双翼开合动作。红宝石的亮面在棱间交替，黄钻的彩光沿边缘移动，祖母绿逐层反光。帕拉伊巴碧玺有水滴状弧面，蓝宝石的星光在晶面上滑动，紫水晶的斜切面里透出深浅色带。
+六款宝石随光线轻轻转动，左上角的尖端始终指向点击位置。移到链接上时，尖端旁会展开三片小晶体。等待时，三枚菱形宝石依次升起。每套包含 17 种 Windows 动态指针，支持 32、48 和 64 像素。
 
-![六款彩宝的双翼开合及功能指针动画](themes/lustre/preview/Lustre.webp)
+![红宝石、黄钻、祖母绿、帕拉伊巴碧玺、蓝宝石和紫水晶的动态切面](themes/lustre/preview/Lustre.webp)
 
-[下载 Windows 版](themes/lustre/dist/Lustre-Windows.zip?raw=true) · [灰度和原尺寸对照](themes/lustre/preview/Materials.png) · [17 种指针状态](themes/lustre/preview/States.png) · [动态 SVG 源文件](themes/lustre/dist/Lustre-SVG.zip?raw=true)
+[下载 Windows 版](themes/lustre/dist/Lustre-Windows.zip?raw=true) · [17 种状态动图](themes/lustre/preview/Indicators.webp) · [六款全套对照](themes/lustre/preview/States.png) · [灰度和原尺寸对照](themes/lustre/preview/Materials.png) · [动态 SVG 源文件](themes/lustre/dist/Lustre-SVG.zip?raw=true)
 
 完整解压 ZIP，双击 `Install.cmd`。在弹出的「鼠标属性 → 指针 → 方案」中选择喜欢的 Lustre 宝石，点击「应用」。
 

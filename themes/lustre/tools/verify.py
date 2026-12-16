@@ -10,7 +10,17 @@ from PIL import ImageChops
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from windows_cursor_verify import chunks, native, verify
 
-__all__ = ["chunks", "native", "verify", "verify_materials"]
+__all__ = ["chunks", "native", "verify", "verify_materials", "verify_tip"]
+
+
+def verify_tip(frame, hotspot):
+    """Check the silhouette at desktop size, ignoring the translucent reflection."""
+    mask = frame.getchannel("A").point([0] * 128 + [255] * 128)
+    left, top, right, _ = mask.getbbox()
+    if (left, top) != hotspot or not mask.getpixel(hotspot):
+        raise ValueError("The pointer tip moved away from the click pixel")
+    if right - left > 18:
+        raise ValueError("The main stone exceeds 18 pixels on the 32px canvas")
 
 
 def verify_materials(arrows):

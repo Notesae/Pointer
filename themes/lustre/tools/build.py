@@ -12,7 +12,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from motion import Animation, artwork
 from PIL import Image, ImageDraw, ImageFont
-from verify import verify, verify_materials
+from verify import verify, verify_materials, verify_tip
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from windows_cursor import encode_ani, encode_cur
@@ -39,23 +39,30 @@ FINISHES = {
 # Order in HKCU\Control Panel\Cursors\Schemes. Times are in 1/60 s.
 ROLES = {
     "Arrow": ("正常选择", 96, 2),
-    "Help": ("帮助", 48, 3),
+    "Help": ("帮助", 48, 4),
     "AppStarting": ("后台运行", 96, 2),
     "Wait": ("忙碌", 48, 2),
     "Crosshair": ("精确选择", 48, 4),
     "IBeam": ("文本", 48, 4),
     "NWPen": ("手写", 48, 4),
-    "No": ("不可用", 72, 2),
+    "No": ("不可用", 48, 4),
     "SizeNS": ("垂直调整", 48, 2),
     "SizeWE": ("水平调整", 48, 2),
     "SizeNWSE": ("左斜调整", 48, 2),
     "SizeNESW": ("右斜调整", 48, 2),
     "SizeAll": ("移动", 48, 2),
-    "UpArrow": ("候选", 48, 3),
-    "Hand": ("链接", 48, 2),
-    "Pin": ("位置", 48, 3),
-    "Person": ("人员", 48, 3),
+    "UpArrow": ("替代选择", 48, 4),
+    "Hand": ("链接", 96, 2),
+    "Pin": ("位置", 48, 4),
+    "Person": ("人员", 48, 4),
 }
+
+POINTER_ROLES = {"Arrow", "Hand", "Help", "AppStarting", "No", "Pin", "Person"}
+INDICATORS = (
+    ("Arrow", "Hand", "Help", "AppStarting", "Wait", "No"),
+    ("IBeam", "NWPen", "Pin", "Person", "UpArrow"),
+    ("Crosshair", "SizeWE", "SizeNS", "SizeNWSE", "SizeNESW", "SizeAll"),
+)
 
 DEMO = (
     ("Ruby", "Hand"),
@@ -70,12 +77,11 @@ DEMO = (
 
 
 def hotspot(role, size):
-    if role in {"Arrow", "Help", "AppStarting", "Pin", "Person"}:
-        return (2, 2) if size == 64 else (1, 1)
-    if role == "Hand":
-        return 5 * size // 16, size // 16
+    if role in POINTER_ROLES:
+        # Windows rounds the vertical coordinate at 150% scaling up to 5.
+        return size // 8, (3 * size + 16) // 32
     if role == "NWPen":
-        return {32: (3, 29), 48: (4, 43), 64: (5, 58)}[size]
+        return 3 * size // 16, 13 * size // 16
     if role == "UpArrow":
         return size // 2, size // 16
     return size // 2, size // 2
@@ -85,17 +91,22 @@ def cur(role, images):
     return encode_cur(images, {size: hotspot(role, size) for size in images})
 
 
-def encode(svg, role, hero):
+def encode(svg, role, hero, detail=None):
     _, count, rate = ROLES[role]
     frames = []
     animation = Animation(svg, count * rate / 60)
     for i in range(count):
         supersampled = animation.render(i * rate / 60, 320 if role == "Arrow" else 192)
         if role == "Arrow":
-            hero.append(supersampled.resize((184, 184), Image.Resampling.LANCZOS))
+            hero.append(supersampled.resize((208, 208), Image.Resampling.LANCZOS))
         images = {
             n: supersampled.resize((n, n), Image.Resampling.LANCZOS) for n in SIZES
         }
+        if role == "Arrow":
+            verify_tip(images[32], hotspot(role, 32))
+        if detail is not None and i * rate % 4 == 0:
+            large = supersampled.resize((128, 128), Image.Resampling.LANCZOS)
+            detail.append((large, images[32]))
         frames.append(cur(role, images))
     return encode_ani(frames, rate)
 
@@ -107,11 +118,12 @@ def build_gem(bundle, gem):
     svg_dir = bundle / "SVG" / gem
     svg_dir.mkdir(parents=True)
     hashes, samples, demo, hero = {}, {}, {}, []
+    details = {role: [] for role in ROLES} if gem == "Sapphire" else {}
     for role, (_, count, rate) in ROLES.items():
         svg = artwork(master, gem, role, count * rate / 60)
         (svg_dir / f"{role}.svg").write_text(svg, "utf-8", newline="\n")
         target = directory / f"{role}.ani"
-        data = encode(svg, role, hero)
+        data = encode(svg, role, hero, details.get(role))
         target.write_bytes(data)
         if (gem, role) in DEMO:
             demo[gem, role] = []
@@ -120,7 +132,7 @@ def build_gem(bundle, gem):
         )
         hashes[f"{gem}/{role}.ani"] = hashlib.sha256(data).hexdigest()
     print(f"{gem} verified", flush=True)
-    return hashes, samples, demo, hero
+    return hashes, samples, demo, hero, details
 
 
 def materials(folder, heroes, samples, title, label):
@@ -136,19 +148,60 @@ def materials(folder, heroes, samples, title, label):
         x = 162 + j * 156
         draw.text((x, 26), name, fill="#1d2539", font=title, anchor="mm")
         icon = heroes[gem][0].resize((142, 142), Image.Resampling.LANCZOS)
-        sheet.paste(icon, (x - 62, 49), icon)
-        sheet.paste(icon.convert("L"), (x - 62, 198), icon)
+        sheet.paste(icon, (x - 53, 49), icon)
+        sheet.paste(icon.convert("L"), (x - 53, 198), icon)
         for size, y in rows.items():
             frame = samples[gem, "Arrow"][size]
-            sheet.paste(frame, (x - round(size * 0.44), y - size // 2), frame)
+            sheet.paste(frame, (x - round(size * 0.37), y - size // 2), frame)
     sheet.save(folder / "Materials.png")
 
 
-def previews(folder, heroes, samples, demo):
+def animated_preview(path, pages, rate):
+    ticks = [round(i * rate * 1000 / 60) for i in range(len(pages) + 1)]
+    pages[0].save(
+        path,
+        save_all=True,
+        append_images=pages[1:],
+        loop=0,
+        quality=94,
+        method=4,
+        duration=[b - a for a, b in itertools.pairwise(ticks)],
+    )
+
+
+def indicators(folder, details, label):
+    base = Image.new("RGB", (984, 558), "#101725")
+    draw = ImageDraw.Draw(base)
+    cells = {}
+    for row, roles in enumerate(INDICATORS):
+        top = row * 186
+        draw.rectangle((0, top + 136, base.width, top + 185), fill="#f4f6fb")
+        for col, role in enumerate(roles):
+            x = round((col + 0.5) * base.width / len(roles))
+            caption = ROLES[role][0]
+            draw.text(
+                (x + 20, top + 160), caption, fill="#1b2941", font=label, anchor="mm"
+            )
+            dx = 15 if role in {"Arrow", "Hand", "NWPen"} else 0
+            left = x - round(draw.textlength(caption, font=label) / 2) - 20
+            cells[role] = ((x - 64 + dx, top + 4), (left, top + 144))
+    pages = []
+    for index in range(len(details["Arrow"])):
+        page = base.copy()
+        for role, positions in cells.items():
+            clip = details[role]
+            for frame, pos in zip(clip[index % len(clip)], positions, strict=True):
+                page.paste(frame, pos, frame)
+        pages.append(page)
+    animated_preview(folder / "Indicators.webp", pages, 4)
+
+
+def previews(folder, heroes, samples, demo, details):
     font_path = Path(os.environ["WINDIR"]) / "Fonts/msyh.ttc"
     title = ImageFont.truetype(str(font_path), 18)
     label = ImageFont.truetype(str(font_path), 14)
     materials(folder, heroes, samples, title, label)
+    indicators(folder, details, label)
     base = Image.new("RGB", (864, 634), "#10131e")
     text = ImageDraw.Draw(base)
     for j, (gem, name) in enumerate(GEMS.items()):
@@ -166,22 +219,13 @@ def previews(folder, heroes, samples, demo):
         page = base.copy()
         for j, gem in enumerate(GEMS):
             icon = heroes[gem][(k + 9 * j + 4) % count]
-            page.paste(icon, (65 + j % 3 * 288, 17 + j // 3 * 249), icon)
+            page.paste(icon, (67 + j % 3 * 288, 3 + j // 3 * 249), icon)
         for j, key in enumerate(DEMO):
             _, frames, delay = ROLES[key[1]]
             icon = demo[key][k * rate // delay % frames]
             page.paste(icon, (22 + j * 108, 531), icon)
         pages.append(page)
-    ticks = [round(i * rate * 1000 / 60) for i in range(count + 1)]
-    pages[0].save(
-        folder / "Lustre.webp",
-        save_all=True,
-        append_images=pages[1:],
-        loop=0,
-        quality=93,
-        method=4,
-        duration=[b - a for a, b in itertools.pairwise(ticks)],
-    )
+    animated_preview(folder / "Lustre.webp", pages, rate)
 
     sheet = Image.new("RGB", (1394, 890), "#f7f8fc")
     draw = ImageDraw.Draw(sheet)
@@ -206,14 +250,15 @@ def previews(folder, heroes, samples, demo):
 def package(work):
     bundle = work / "Lustre"
     bundle.mkdir()
-    samples, hashes, demo, heroes = {}, {}, {}, {}
+    samples, hashes, demo, heroes, details = {}, {}, {}, {}, {}
     with ProcessPoolExecutor(max_workers=len(GEMS)) as pool:
         jobs = {gem: pool.submit(build_gem, bundle, gem) for gem in GEMS}
         for gem, job in jobs.items():
-            digests, images, clips, heroes[gem] = job.result()
+            digests, images, clips, heroes[gem], enlarged = job.result()
             hashes.update(digests)
             samples.update(images)
             demo.update(clips)
+            details.update(enlarged)
     verify_materials({gem: samples[gem, "Arrow"] for gem in GEMS})
     manifest = {"gems": GEMS, "roles": list(ROLES), "files": hashes}
     (bundle / "Lustre.json").write_text(
@@ -223,7 +268,7 @@ def package(work):
         (bundle / script).write_text(
             (ROOT / "tools" / script).read_text("ascii"), "ascii", newline="\r\n"
         )
-    previews(bundle, heroes, samples, demo)
+    previews(bundle, heroes, samples, demo, details)
     vectors = work / "Lustre-SVG.zip"
     with ZipFile(vectors, "w", ZIP_DEFLATED) as out:
         for file in sorted((bundle / "SVG").rglob("*.svg")):
@@ -245,7 +290,7 @@ def package(work):
                         raise ValueError(f"SVG mismatch for {name}")
     for directory in ("dist", "preview"):
         (ROOT / directory).mkdir(exist_ok=True)
-    for name in ("Lustre.webp", "Materials.png", "States.png"):
+    for name in ("Lustre.webp", "Materials.png", "States.png", "Indicators.webp"):
         (bundle / name).replace(ROOT / "preview" / name)
     vectors.replace(ROOT / "dist" / vectors.name)
     archive.replace(ROOT / "dist" / archive.name)
