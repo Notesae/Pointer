@@ -1,16 +1,20 @@
 """Check the approved Crystal outline and the separate functional cursor studies."""
 
+import math
+import re
 import subprocess
 import sys
 import unittest
 from collections import Counter
+from unittest.mock import patch
 from xml.etree import ElementTree
 
 import preview_motion
 import preview_roles
 import static_trace
 from components import CURSORS, POINTERS, hotspot
-from gemstones import GEMS, Cut, pavilion
+from gemstones import CULET, GEMS, GIRDLE, Cut, pavilion
+from optics import double_cut
 from PIL import Image, ImageChops, ImageSequence, ImageStat
 from raster import render
 
@@ -87,11 +91,42 @@ preview_motion.document(0, 0)
             self.assertLessEqual(box[3] - box[1], 7)
             self.assertGreaterEqual(box[2] - box[0], 20)
 
+    def test_polished_silhouette(self):
+        # Compare the rendered edge against the compact 1.2 design, including its bowed sides.
+        outline = static_trace.polished_outline(
+            points=GIRDLE, center=CULET, trims=((42, 46), (42, 48), (36, 44), (70, 87))
+        )
+        reference = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+            <path d="{outline}" stroke="black" stroke-width="14"
+              transform="translate(11 11) rotate(51) scale(.065 .05915) rotate(-36.27) translate(-54 -45)"/>
+            </svg>"""
+        expected = render(reference, 512).getchannel("A")
+        actual = render(preview_motion.document("Arrow", 0), 512).getchannel("A")
+        difference = ImageChops.difference(expected, actual)
+        self.assertLess(sum(difference.tobytes()), 0.02 * sum(expected.tobytes()))
+
+    def test_original_rocking_motion(self):
+        # The pointer rocks about its tip, with a shorter return stroke and a pause.
+        angles, rolls = [], []
+        with patch("optics.double_cut", return_value="") as cut:
+            for frame in range(CURSORS["Arrow"].frames):
+                svg = preview_motion.document("Arrow", frame)
+                angles.append(float(re.search(r"rotate\(([-.\d]+)\)", svg)[1]))
+                rolls.append(math.degrees(cut.call_args.args[1]))
+
+        for values, high, low in ((angles, 59, 46), (rolls, 48, -28)):
+            self.assertEqual(values.index(max(values)), 31)
+            self.assertEqual(values.index(min(values)), 57)
+            self.assertAlmostEqual(max(values), high, delta=0.1)
+            self.assertAlmostEqual(min(values), low, delta=0.1)
+            self.assertNotEqual(values[87], values[0])
+            self.assertEqual(values[88:], [values[0]] * 8)
+
     def test_matching_cuts_on_both_faces(self):
         # Compare actual projected vertices in the stone's local coordinates.
         # At 90 and 270 degrees, the waist passes through y=0.
-        def facets(color, frame, sign):
-            doc = ElementTree.fromstring(preview_motion.document("Arrow", frame, color))
+        def facets(color, degrees, sign):
+            doc = ElementTree.fromstring(f"<svg>{double_cut(GEMS[color], math.radians(degrees))}</svg>")
             body = doc.find('.//{*}g[@clip-path="url(#bodyClip)"]')
             planes = Counter()
             for face in body.findall("./{*}polygon"):
@@ -99,29 +134,36 @@ preview_motion.document(0, 0)
                 planes[tuple((float(x), sign * float(y)) for x, y in points)] += 1
             return planes
 
+        def span(planes):
+            ys = [y for plane in planes for x, y in plane]
+            return max(ys) - min(ys)
+
         for color in GEMS:
-            for front, back in ((0, 44), (11, 33), (22, 22), (55, 77), (66, 66)):
-                with self.subTest(color=color, frame=front):
+            for front, back in ((0, 180), (45, 135), (90, 90), (225, 315), (270, 270)):
+                with self.subTest(color=color, degrees=front):
                     actual = facets(color, front, 1)
                     self.assertTrue(actual)
                     self.assertEqual(actual, facets(color, back, -1))
+            thickness = span(facets(color, 90, 1)) / span(facets(color, 0, 1))
+            self.assertAlmostEqual(thickness, 0.61, delta=0.04)
 
     def test_volume_at_both_roll_extremes(self):
         for color in GEMS:
             frames = [
                 render(preview_motion.document("Arrow", frame, color), 384).getchannel("A")
-                for frame in (0, 22, 66, 31, 57)
+                for frame in (0, 31, 57, 22, 66)
             ]
             for size in preview_motion.SIZES:
                 with self.subTest(color=color, size=size):
-                    rest, right, left, oblique, reverse = [
+                    rest, right, left, outward, returning = [
                         alpha.resize((size, size), Image.Resampling.LANCZOS) for alpha in frames
                     ]
                     area = sum(rest.tobytes())
-                    for turned in (right, left, oblique, reverse):
-                        self.assertGreater(sum(turned.tobytes()), 0.89 * area)
-                        self.assertLess(sum(turned.tobytes()), 1.12 * area)
+                    for turned in (right, left, outward, returning):
+                        self.assertGreater(sum(turned.tobytes()), 0.78 * area)
+                        self.assertLess(sum(turned.tobytes()), area)
                         self.assertGreaterEqual(turned.getpixel(hotspot("Arrow", size)), 128)
+                    self.assertLess(sum(right.tobytes()), 0.86 * area)
                     delta = ImageChops.difference(right, left)
                     self.assertGreater(sum(delta.tobytes()), 0.2 * area)
 

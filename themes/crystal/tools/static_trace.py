@@ -14,7 +14,7 @@ TA, TB, TC, TD = (260,170), (604,252), (733,518), (347,391)
 CORNER_TRIMS = ((54,58), (64,72), (88,122), (104,126))
 
 
-def polished_outline(inset=0, table=False, *, points=None, center=(490,365), trims=None):
+def polished_curves(inset=0, table=False, *, points=None, center=(490,365), trims=None):
     """以相切二次圆角连接轻微弯曲的长边；内侧亮棱复用同一几何，避免拐角断开。"""
     # 尖端处内缩量降为肩部的 18%，厚边沿长边渐收，避免形成厚重包头。
     vertices=[]
@@ -40,13 +40,13 @@ def polished_outline(inset=0, table=False, *, points=None, center=(490,365), tri
         bow=((1,1.5,2,1.5) if table else (6,12,19,14))[i]
         nx,ny=dy/length*bow,-dx/length*bow
         edge_controls.append(((sx+dx/3+nx,sy+dy/3+ny),(sx+dx*2/3+nx,sy+dy*2/3+ny)))
-    path=[f'M {entry[0][0]} {entry[0][1]}']
+    curves = []
     for i in range(4):
         x,y=vertices[i]
         sx,sy=exit_points[i]
         ex,ey=entry[(i+1)%4]
         if table:
-            path.append(f'Q {x} {y} {sx} {sy}')
+            curves.append((entry[i], (x, y), (sx, sy)))
         else:
             # 两端控制柄沿相邻长边的切线，圆角弧度和边缘反射连续转向。
             px,py=entry[i]
@@ -56,10 +56,22 @@ def polished_outline(inset=0, table=False, *, points=None, center=(490,365), tri
             vx,vy=outgoing[0]-sx,outgoing[1]-sy
             ilen,olen=math.hypot(ux,uy),math.hypot(vx,vy)
             h1,h2=trims[i][0]*.62,trims[i][1]*.62
-            path.append(f'C {px+ux/ilen*h1} {py+uy/ilen*h1} {sx-vx/olen*h2} {sy-vy/olen*h2} {sx} {sy}')
+            first = (px + ux / ilen * h1, py + uy / ilen * h1)
+            last = (sx - vx / olen * h2, sy - vy / olen * h2)
+            curves.append((entry[i], first, last, (sx, sy)))
         c1,c2=edge_controls[i]
-        path.append(f'C {c1[0]} {c1[1]} {c2[0]} {c2[1]} {ex} {ey}')
-    return ' '.join(path)+' Z'
+        curves.append(((sx, sy), c1, c2, (ex, ey)))
+    return curves
+
+
+def polished_outline(inset=0, table=False, *, points=None, center=(490,365), trims=None):
+    curves = polished_curves(inset, table, points=points, center=center, trims=trims)
+    x, y = curves[0][0]
+    path = [f"M {x} {y}"]
+    for curve in curves:
+        path.append("Q" if len(curve) == 3 else "C")
+        path.extend(f"{x} {y}" for x, y in curve[1:])
+    return " ".join(path) + " Z"
 
 
 OUTLINE = polished_outline()

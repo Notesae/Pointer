@@ -44,6 +44,8 @@ class IconInfo(ct.Structure):
 if sys.platform == "win32":
     user = ct.WinDLL("user32", use_last_error=True)
     gdi = ct.WinDLL("gdi32", use_last_error=True)
+    set_cursor_scaling = getattr(user, "SetThreadCursorCreationScaling", None)
+    CURSOR_CREATION_SCALING_NONE = 1
     user.LoadImageW.argtypes = [
         wt.HINSTANCE,
         wt.LPCWSTR,
@@ -92,7 +94,14 @@ def checked(result):
 def native(path, size, count, hotspot):
     if sys.platform != "win32":
         return
-    cursor = checked(user.LoadImageW(None, str(path), 2, size, size, 0x10))
+    # Load the requested embedded size even when Windows magnifies the desktop cursor.
+    if set_cursor_scaling:
+        previous_scaling = checked(set_cursor_scaling(CURSOR_CREATION_SCALING_NONE))
+    try:
+        cursor = checked(user.LoadImageW(None, str(path), 2, size, size, 0x10))
+    finally:
+        if set_cursor_scaling:
+            set_cursor_scaling(previous_scaling)
     info = IconInfo()
     dc = bitmap = previous = None
     try:

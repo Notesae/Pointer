@@ -7,6 +7,7 @@ from functools import cache
 from components import CURSORS, POINTERS, component, roll_phase
 from gemstones import (
     CROWN,
+    CROWN_RATIO,
     CULET,
     GEMS,
     GIRDLE,
@@ -19,6 +20,7 @@ from gemstones import (
     pavilion,
     shade,
 )
+from static_trace import polished_curves
 
 PREVIEW_ROLES = ("Arrow", "Hand", "AppStarting", "Wait")
 PERIODS = [CURSORS[name].frames for name in PREVIEW_ROLES]
@@ -157,9 +159,17 @@ def scintillation(gem: Gem, light: Light, highlights) -> str:
 # in the same units as the outline, on either side of the shared girdle.
 AXIS = math.atan2(GIRDLE[2][1] - GIRDLE[0][1], GIRDLE[2][0] - GIRDLE[0][0])
 AX, AY = math.cos(AXIS), math.sin(AXIS)
-CENTER_X = AX * (CULET[0] - 54) + AY * (CULET[1] - 45)
-CROWN_HEIGHT = 130
-SUMMIT_HEIGHT = 172
+CROWN_HEIGHT = 112
+SUMMIT_HEIGHT = 130
+TRIMS = ((42, 46), (60, 68), (48, 62), (86, 104))
+
+
+def axial(point: Point) -> Point:
+    x, y = point[0] - 54, point[1] - 45
+    return AX * x + AY * y, AX * y - AY * x
+
+
+CENTER_X, CENTER_Y = axial(CULET)
 
 
 @dataclass(frozen=True)
@@ -178,8 +188,8 @@ def visible_panels(cut: Cut, roll: float) -> tuple[Panel, ...]:
     cos, sin = math.cos(roll), math.sin(roll)
 
     def project(p: Point, height: float) -> Point:
-        x, y = p[0] - 54, p[1] - 45
-        return AX * x + AY * y, (AX * y - AY * x) * cos + height * sin
+        x, y = axial(p)
+        return x, y * cos + height * sin
 
     girdle = tuple(project(p, 0) for p in GIRDLE)
     panels = []
@@ -198,9 +208,38 @@ def visible_panels(cut: Cut, roll: float) -> tuple[Panel, ...]:
     return tuple(panels)
 
 
-def outline(panels: tuple[Panel, ...]) -> str:
-    # The silhouette changes from the girdle to the crowns at grazing angles.
-    points = sorted({p for panel in panels for p in panel.corners})
+@cache
+def polished_ring(inset: int) -> tuple[Point, ...]:
+    # Sample the master's tangent-continuous curves before projecting either face.
+    curves = polished_curves(inset, points=GIRDLE, center=CULET, trims=TRIMS)
+    ring = []
+    for start, first, last, end in curves:
+        for step in range(12):
+            t = step / 12
+            a = between(start, first, t)
+            b = between(first, last, t)
+            c = between(last, end, t)
+            ring.append(axial(between(between(a, b, t), between(b, c, t), t)))
+    return tuple(ring)
+
+
+def closed_path(points) -> str:
+    return "M" + " ".join(f"{x:.2f},{y:.2f}" for x, y in points) + "Z"
+
+
+@cache
+def outline(roll: float, inset: int = 0) -> str:
+    # At oblique angles either crown can extend past the polished waist.
+    cos, sin = math.cos(roll), math.sin(roll)
+    ring = polished_ring(inset)
+    points = [(x, y * cos) for x, y in ring]
+    for side in (1, -1):
+        depth = side * sin * (1 - inset / 500)
+        for p in ring:
+            x, y = between((CENTER_X, CENTER_Y), p, CROWN_RATIO)
+            points.append((x, y * cos + CROWN_HEIGHT * depth))
+        points.append((CENTER_X, CENTER_Y * cos + SUMMIT_HEIGHT * depth))
+    points.sort()
     hull = []
     for chain in (points, reversed(points)):
         half = []
@@ -210,14 +249,22 @@ def outline(panels: tuple[Panel, ...]) -> str:
             half.append(p)
         hull.extend(half[:-1])
 
-    pieces = []
+    # Seen edge-on, the curved rings collapse to straight spans. Round the
+    # junctions of those spans while retaining the sampled curves elsewhere.
+    path = []
     for i, p in enumerate(hull):
         a, b = hull[i - 1], hull[(i + 1) % len(hull)]
-        trim = 40 if p in (points[0], points[-1]) else 32
-        x, y = between(p, a, min(0.4, trim / math.dist(a, p)))
-        u, v = between(p, b, min(0.4, trim / math.dist(b, p)))
-        pieces.append(f"{'L' if i else 'M'}{x:.2f} {y:.2f} Q{p[0]:.2f} {p[1]:.2f} {u:.2f} {v:.2f}")
-    return " ".join(pieces) + "Z"
+        incoming, outgoing = math.dist(a, p), math.dist(b, p)
+        radius = 38 if p in (points[0], points[-1]) else 66
+        trim = min(radius, max(0, min(incoming, outgoing) - radius))
+        command = "M" if i == 0 else "L"
+        if trim:
+            x, y = between(p, a, trim / incoming)
+            u, v = between(p, b, trim / outgoing)
+            path.append(f"{command}{x:.2f},{y:.2f} Q{p[0]:.2f},{p[1]:.2f} {u:.2f},{v:.2f}")
+        else:
+            path.append(f"{command}{p[0]:.2f},{p[1]:.2f}")
+    return "".join(path) + "Z"
 
 
 def segment(a: Point, b: Point) -> str:
@@ -225,23 +272,23 @@ def segment(a: Point, b: Point) -> str:
 
 
 @cache
-def double_cut(gem: Gem, roll: float) -> str:
-    light = Light(0.5 + roll / math.tau, 0.65 + 0.42 * abs(math.sin(roll)))
+def double_cut(gem: Gem, roll: float, light: Light | None = None) -> str:
+    if light is None:
+        light = Light(0.5 + roll / math.tau, 0.65 + 0.42 * abs(math.sin(roll)))
     panels = visible_panels(gem.cut, roll)
-    body = outline(panels)
+    body, bevel, rim = (outline(roll, inset) for inset in (0, 29, 54))
     pieces = [
         polish(gem),
         f'<clipPath id="bodyClip"><path d="{body}"/></clipPath>',
         f'<path d="{body}" fill="url(#side)" stroke="#{gem.tones[0]}" stroke-width="16"/>',
         '<g clip-path="url(#bodyClip)">',
     ]
-    seams, shoulders, core, highlights = {}, [], [], []
+    shoulders, core, highlights = [], [], []
     for panel in panels:
         corners = panel.corners
         outer = len(corners) == 4
         if outer:
             a, b, q, p = corners
-            seams[panel.edge] = segment(a, b)
             shoulders.append(segment(p, q))
             visibility = min(1, abs(facing(a, b, p)) / 22000)
             highlights.append((panel.edge, p, panel.side, visibility))
@@ -262,7 +309,7 @@ def double_cut(gem: Gem, roll: float) -> str:
     center = 387 + 360 * math.sin(math.tau * light.angle)
     core_path = " ".join(core)
     shoulder_path = " ".join(shoulders)
-    girdle_path = " ".join(seams.values())
+    girdle_path = closed_path((x, y * math.cos(roll)) for x, y in polished_ring(0))
     pieces.append(f"""<clipPath id="tableClip"><path d="{core_path}" fill-rule="evenodd"/></clipPath>
         <g clip-path="url(#tableClip)">
         <linearGradient id="beam" gradientUnits="userSpaceOnUse"
@@ -277,8 +324,9 @@ def double_cut(gem: Gem, roll: float) -> str:
         <path d="{shoulder_path}" stroke="url(#rim)" stroke-width="5" fill="none"/>
         <path d="{girdle_path}" stroke="#{gem.tones[0]}" stroke-width="10" opacity=".55" fill="none"/>
         <path d="{girdle_path}" stroke="url(#girdle)" stroke-width="6" fill="none"/>
-        <path d="{body}" stroke="url(#side)" stroke-width="32" fill="none"/>
-        <path d="{body}" stroke="url(#rim)" stroke-width="19" fill="none"/>
+        <path d="{body} {bevel}" fill="url(#side)" fill-rule="evenodd"/>
+        <path d="{bevel} {rim}" fill="url(#rim)" fill-rule="evenodd"/>
+        <path d="{rim}" stroke="white" stroke-width="3" opacity=".85" fill="none"/>
         {scintillation(gem, Light(1 - light.angle, light.energy), highlights)}
         <path d="{body}" stroke="#{gem.tones[0]}" stroke-width="6" fill="none"/>
         </g>""")
@@ -286,10 +334,13 @@ def double_cut(gem: Gem, roll: float) -> str:
 
 
 def stone(gem: Gem, phase: float, role: str) -> str:
-    roll = math.tau * roll_phase(phase)
-    arc = math.sin(roll)
+    travel = roll_phase(phase)
+    arc = math.sin(math.tau * travel)
+    roll = math.radians(arc * (38 + 10 * arc))
+    foreshortening = 1 - 0.046 * min(0, arc) ** 2
+    light = Light(0.5 + travel, 0.65 + 0.42 * math.sin(math.pi * travel))
     x, y = CURSORS[role].anchor
-    angle = 51 + 6 * arc
+    angle = 51 + arc * (6.5 + 1.5 * arc)
     scale = 0.065
     width = 0.91
     if role == "UpArrow":
@@ -301,8 +352,11 @@ def stone(gem: Gem, phase: float, role: str) -> str:
         angle += 16 * math.sin(math.pi * phase) ** 2
     elif role not in ("Arrow", "Hand"):
         angle += 4
-    pivot = f"translate({x} {y:.3f}) rotate({angle:.4f}) scale({scale} {width * scale:.6f})"
-    return f'<g transform="{pivot}">{double_cut(gem, roll)}</g>'
+    pivot = (
+        f"translate({x} {y:.3f}) rotate({angle:.4f}) "
+        f"scale({scale * foreshortening:.7g} {width * scale:.6f})"
+    )
+    return f'<g transform="{pivot}">{double_cut(gem, roll, light)}</g>'
 
 
 def document(role: str | int, frame: int, color: str = "IceBlue") -> str:

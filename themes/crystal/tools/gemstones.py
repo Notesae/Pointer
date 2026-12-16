@@ -89,7 +89,8 @@ def between(a: Point, b: Point, t=0.5) -> Point:
 
 
 # Parallel corresponding edges keep each cut plane flat during rotation.
-CROWN = tuple(between(CULET, corner, 0.55) for corner in GIRDLE)
+CROWN_RATIO = 0.55
+CROWN = tuple(between(CULET, corner, CROWN_RATIO) for corner in GIRDLE)
 
 
 @dataclass(frozen=True)
