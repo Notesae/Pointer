@@ -4,18 +4,21 @@ import math
 from dataclasses import dataclass
 from functools import cache
 
-from components import CURSORS, POINTERS, component
+from components import CURSORS, POINTERS, component, roll_phase
 from gemstones import (
     CROWN,
     CULET,
     GEMS,
     GIRDLE,
+    Cut,
     Facet,
     Gem,
+    Point,
     between,
     crown,
     pavilion,
     shade,
+    steps,
 )
 from static_trace import polished_outline
 
@@ -145,9 +148,9 @@ def scintillation(gem: Gem, light: Light) -> str:
     return "".join(pieces)
 
 
-def girdle(inset=0):
+def girdle(inset=0, points=GIRDLE):
     return polished_outline(
-        inset, points=GIRDLE, center=CULET, trims=((42, 46), (42, 48), (36, 44), (70, 87))
+        inset, points=points, center=CULET, trims=((42, 46), (42, 48), (36, 44), (70, 87))
     )
 
 
@@ -157,21 +160,84 @@ SIDE = girdle(54)
 BEVEL = girdle(29)
 
 
+def roll_offset(height: float, slope: float, inset: float = 0) -> Point:
+    # The enclosing transform scales the transverse axis by cos(roll),
+    # so a vertex at height z moves by z * sin(roll) on screen.
+    offset = height * slope + math.copysign(inset, slope)
+    return -0.592 * offset, 0.806 * offset
+
+
+def shifted(point: Point, offset: Point) -> Point:
+    return point[0] + offset[0], point[1] + offset[1]
+
+
+def flank(gem: Gem, light: Light, slope: float, first_id: int) -> str:
+    if not slope:
+        return ""
+
+    # Both points stay on the roll axis. The pavilion below the waist
+    # stays hidden until its projected depth exceeds the inward bevel.
+    index = 1 if slope > 0 else 3
+    shoulder = GIRDLE[index]
+    waist = shifted(shoulder, roll_offset(-56, slope))
+    depth, inset = 123, 28
+    exposed = abs(slope) * depth > inset
+    lower = shifted(waist, roll_offset(-depth, slope, inset)) if exposed else waist
+    points = list(GIRDLE)
+    points[index] = lower
+    outline = girdle(points=points)
+    girdle_faces, lower_faces = [], []
+    for i in (0, 2):
+        end = GIRDLE[i]
+        angle = (index + i) / 4
+        girdle_faces.append(Facet((end, shoulder, waist), 4.1, 1.7, angle + 0.45))
+        if gem.cut == Cut.STEP:
+            if exposed:
+                lower_faces.extend(
+                    steps(end, waist, lower, end, angle, ((0.28, 3.8, 1.6), (1, 0.5, 3.4)))
+                )
+            continue
+        ridge = between(end, waist, 0.63)
+        girdle_faces.append(
+            Facet((between(end, shoulder, 0.45), shoulder, ridge), 0.9, 3.8, angle + 0.12)
+        )
+        if exposed:
+            split = between(end, lower, 0.47)
+            knee = between(end, lower, 0.75)
+            lower_faces.extend(
+                (
+                    Facet((end, ridge, split), 3.1, 0.7, angle + 0.33),
+                    Facet((split, ridge, knee), 3.6, 1.1, angle + 0.05),
+                    Facet((ridge, waist, knee), 3.65, 1.1, angle + 0.18),
+                    Facet((waist, lower, knee), 0.95, 4.1, angle - 0.21),
+                )
+            )
+    side_light = Light(light.angle, 0.58 * light.energy)
+    facets = "".join(
+        paint_face(face, gem, side_light, i)
+        for i, face in enumerate(girdle_faces + lower_faces, first_id)
+    )
+    return f"""<clipPath id="flankClip"><path d="{outline}"/></clipPath>
+        <path d="{outline}" fill="url(#side)" stroke="#{gem.tones[0]}" stroke-width="14"/>
+        <g clip-path="url(#flankClip)">{facets}
+        <path d="{outline}" stroke="url(#rim)" stroke-width="12" fill="none"/></g>"""
+
+
 def stone(gem: Gem, phase: float, role: str) -> str:
     # Orthographic roll around the long axis through the tip. The raised
     # table and the recessed culet travel in opposite directions.
-    t = min(phase / 0.91, 1)
-    travel = t - 0.78 * math.sin(math.tau * t) / math.tau if t < 1 else 0
+    travel = roll_phase(phase)
     arc = math.sin(math.tau * travel)
     swing = arc * (6.5 + 1.5 * arc)
     roll = math.radians(arc * (38 + 10 * arc))
     foreshortening = 1 - 0.046 * min(0, arc) ** 2
     light = Light(0.5 + travel, 0.65 + 0.42 * math.sin(math.pi * travel))
-    normal = 41 * math.tan(roll)
-    dx, dy = -0.592 * normal, 0.806 * normal
-    table = tuple((x + dx, y + dy) for x, y in CROWN)
+    slope = math.tan(roll)
+    table_offset = roll_offset(41, slope)
+    dx, dy = table_offset
+    table = tuple(shifted(p, table_offset) for p in CROWN)
     faces = crown(gem.cut, table)
-    reflections = pavilion(gem.cut, (CULET[0] - 1.75 * dx, CULET[1] - 1.75 * dy))
+    reflections = pavilion(gem.cut, shifted(CULET, roll_offset(-71.75, slope)))
     x, y = CURSORS[role].anchor
     angle = 51 + swing
     scale = 0.065
@@ -192,6 +258,7 @@ def stone(gem: Gem, phase: float, role: str) -> str:
             f'<g transform="{pivot} '
             f'scale({foreshortening:.5f} {width * math.cos(roll):.5f}) rotate(-36.27) translate(-54 -45)">'
         ),
+        flank(gem, light, slope, len(faces) + len(reflections)),
         f'<path d="{OUTLINE}" fill="none" stroke="#{gem.tones[0]}" stroke-width="14"/>',
         '<g clip-path="url(#bodyClip)">',
         f'<path d="{OUTLINE}" fill="url(#side)"/>',

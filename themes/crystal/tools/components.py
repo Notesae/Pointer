@@ -51,6 +51,11 @@ def hotspot(role: str, size: int) -> tuple[int, int]:
     return x * size // 64, y * size // 64
 
 
+def roll_phase(phase: float) -> float:
+    t = min(phase / 0.91, 1)
+    return t - 0.78 * math.sin(math.tau * t) / math.tau if t < 1 else 0
+
+
 def pulse(phase):
     return (1 - math.cos(math.tau * phase)) / 2
 
@@ -171,25 +176,60 @@ def center_point(gem, phase):
     return crystal(gem, phase, 5.25, 5.25, 0.5)
 
 
-def text_select():
-    # Thin transparent shaft and two planes of a chamfered glass foot.
-    foot = "M-9 0 -5 -2 H5 L9 0 V2.7 L5 4.6 H-5 L-9 2.7Z"
-    base = (
-        path(foot, CUT, INK, 0.86)
-        + path("M-9 0 -5 -2 H5 L9 0 5 1.6 H-5Z", PALE)
-        + path("M-9 0 -5 1.6 -5 4.6 -9 2.7Z", DARK)
-        + path("M-5 1.6 5 1.6 5 4.6Z", FLASH)
-        + path("M5 1.6 9 0 9 2.7 5 4.6Z", CUT)
-        + path("M-9 0 -5 1.6 H5 L9 0 M-5 4.6 H5", "none", "white", 0.5)
+def pedestal(gem: Gem, tilt: float) -> str:
+    # The table catches the stone's reflection as it turns above the column.
+    reflected = shade(gem.tones, 3.1 + 2.3 * tilt)
+    opposite = shade(gem.tones, 2.4 - 1.65 * tilt)
+    foot = (
+        path("M-9.4 54 -6.2 51.8 -3.2 51 H3.2 L6.2 51.8 9.4 54 8.9 56 5 58 H-5 L-8.9 56Z", DARK, INK, 1)
+        + path("M-9.4 54 -6.2 51.8 -3.2 51 H3.2 L6.2 51.8 9.4 54 5 55.8 H-5Z", PALE)
+        + path("M-9.4 54 -4.3 52.5 0 54.6 -5 55.8Z", CUT)
+        + path("M9.4 54 4.3 52.5 0 54.6 5 55.8Z", reflected)
+        + path("M-9.4 54 -4.3 52.5 -5 55.8Z", opposite)
+        + path("M9.4 54 4.3 52.5 5 55.8Z", PALE)
+        + path("M-9.4 54 -5 55.8 -5 58 -8.9 56Z M5 55.8 9.4 54 8.9 56 5 58Z", CUT)
+        + path("M-5 55.8 H5 L-1.8 58 H-5Z", opposite)
+        + path("M-5 55.8 H2.3 L-1.8 58Z", FLASH)
+        + path("M5 55.8 V58 H-1.8Z", reflected)
+        + path("M-9.4 54 -5 55.8 H5 L9.4 54 M-8.7 56 -5 58 H5 L8.7 56", "none", PALE, 0.47)
     )
-    column = path("M-1.5 28 H1.5 L1.73 53 0 54 -1.73 53Z", "url(#stem)", INK, 0.64)
-    column += path("M-.62 28 V53", "none", "white", 0.4)
+    collar = (
+        path(
+            "M-1.55 47 -2.3 49.5 -5.8 52.6 -2.3 53.8 0 54.2 2.3 53.8 5.8 52.6 2.3 49.5 1.55 47Z",
+            CUT,
+            INK,
+            0.78,
+        )
+        + path("M-1.55 47 -2.3 49.5 -5.8 52.6 -2.3 53.8Z", PALE)
+        + path("M1.55 47 2.3 49.5 5.8 52.6 2.3 53.8Z", DARK)
+        + path("M0 48.8 -2.3 53.8 0 54.2Z", reflected)
+        + path("M0 48.8 2.3 53.8 0 54.2Z", FLASH)
+        + path("M-5.8 52.6 -2.3 53.8 0 54.2 2.3 53.8 5.8 52.6", "none", "white", 0.45)
+    )
+    return foot + collar + glint(tilt * 5, 55.85, 2.7, 0.58 + 0.3 * tilt)
+
+
+def text_select(gem: Gem, phase: float) -> str:
+    tilt = math.sin(math.tau * roll_phase(phase))
+    lift = pulse(phase)
+    column = (
+        path("M-1.65 29 -1.3 40 -1.55 48.3 0 49.2 1.55 48.3 1.3 40 1.65 29Z", "url(#stem)", INK, 0.8)
+        + path("M-1.55 29 0 30.8 -1.3 40Z M1.3 40 1.55 48.3 0 49.2Z", CUT)
+        + path("M-.57 29 -.27 40 -.58 48.6", "none", "white", 0.35)
+        + path("M-1.55 48.3 0 49.2 1.55 48.3", "none", FLASH, 0.42)
+    )
+    # The moving stone's point is reflected just inside the raised lip.
     cradle = (
-        path("M-5 26.8 0 25.6 5 26.8 3 29 0 30 -3 29Z", CUT, INK, 1)
-        + path("M-5 26.8 0 25.6 5 26.8 0 28Z", PALE)
-        + path("M-4 27.3 0 28.6 4 27.3", "none", "white", 0.55)
+        path("M-5.8 26.3 -2.2 25.25 H2.2 L5.8 26.3 4 28.8 0 31.2 -4 28.8Z", CUT, INK, 0.96)
+        + path("M-5.8 26.3 -2.2 25.25 H2.2 L5.8 26.3 2.6 27.65 H-2.6Z", PALE)
+        + path("M-4.4 26.4 -1.9 25.85 H1.9 L4.4 26.4 2.2 27.15 H-2.2Z", DARK)
+        + path("M-5.8 26.3 -2.6 27.65 0 31.2 -4 28.8Z", DARK)
+        + path("M5.8 26.3 2.6 27.65 0 31.2 4 28.8Z", FLASH)
+        + path("M-2.6 27.65 0 28.9 2.6 27.65 0 31.2Z", PALE)
+        + path("M-5.8 26.3 -2.6 27.65 H2.6 L5.8 26.3", "none", "white", 0.48)
+        + glint(-1.4 * tilt, 26.6, 2.7 - lift, 0.95 - 0.6 * lift)
     )
-    return group("translate(32 0)", group("translate(0 53) scale(.92 1)", base) + column + cradle)
+    return group("translate(32 0)", pedestal(gem, tilt) + column + cradle)
 
 
 def compass(gem, role, phase):
@@ -323,7 +363,7 @@ def component(gem: Gem, role: str, phase: float) -> str:
     if role in AXES or role in ("Crosshair", "SizeAll"):
         body = compass(gem, role, phase)
     elif role == "IBeam":
-        body = text_select()
+        body = text_select(gem, phase)
     elif role == "NWPen":
         body = pen(gem, phase)
     elif role == "Wait":
