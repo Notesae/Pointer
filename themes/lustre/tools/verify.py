@@ -5,7 +5,7 @@ from itertools import combinations, groupby, pairwise
 from pathlib import Path
 from statistics import correlation, mean
 
-from PIL import ImageChops, ImageFilter
+from PIL import Image, ImageChops, ImageFilter
 from projection import SVG, vertices
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -16,6 +16,7 @@ __all__ = [
     "native",
     "verify",
     "verify_cut_motion",
+    "verify_desktop_swing",
     "verify_materials",
     "verify_reflections",
     "verify_text_cursor",
@@ -34,12 +35,13 @@ def verify_cut_motion(animation):
     table = animation.root.find(f".//*[@id='{gem}-face']")[0]
     tracks = {t.node: t for t in animation.tracks if t.attr == "d"}
     transforms = {
-        (t.node.get("id"), t.transform)
+        (t.node.get("id"), t.transform): t
         for t in animation.tracks
         if t.attr == "transform"
     }
     allowed = {(cut.attrib["id"], "rotate"), (f"{gem}-star", "translate")}
-    if not transforms <= allowed:
+    turn = transforms.get((cut.attrib["id"], "rotate"))
+    if not turn or not transforms.keys() <= allowed:
         raise ValueError("The cut cannot stretch or move its facets separately")
 
     # A vertex shared by the table, its clip and its neighbours must coincide
@@ -49,6 +51,8 @@ def verify_cut_motion(animation):
         track = tracks.get(path)
         if not track or track.points[0] != track.points[-1]:
             raise ValueError("Every facet must follow a closed path")
+        if track.times != tracks[rim].times or track.duration != turn.duration:
+            raise ValueError("Every facet must use the same motion clock")
         for i, vertex in enumerate(vertices(path)):
             positions = [frame[2 * i : 2 * i + 2] for frame in track.points]
             if shared.setdefault(vertex, positions) != positions:
@@ -66,8 +70,26 @@ def verify_cut_motion(animation):
             (mean(inner[::2]) - mean(outer[::2]), mean(inner[1::2]) - mean(outer[1::2]))
         )
     area = abs(sum(x * v - y * u for (x, y), (u, v) in pairwise(offsets))) / 2
-    if area < 3 or min(widths) < 0.93 * max(widths):
+    if area < 0.35 or min(widths) < 0.93 * max(widths):
         raise ValueError("Expected a two-axis turn with less than 7% foreshortening")
+
+    # Positive SVG rotation moves the tail to the left. Keep parallax in
+    # phase with that movement and below one pixel at the 32px desktop size.
+    bank = [turn.interpolate(t)[0] for t in tracks[rim].times]
+    lateral = [x for x, _ in offsets]
+    if max(lateral) - min(lateral) > 2 or correlation(bank, lateral) > -0.98:
+        raise ValueError("The table must follow the body without sliding across it")
+
+
+def verify_desktop_swing(frames):
+    """Measure motion of the 32px silhouette independently of facet brightness."""
+    centers = []
+    for frame in frames:
+        alpha = frame.getchannel("A")
+        columns = alpha.resize((frame.width, 1), Image.Resampling.BOX).tobytes()
+        centers.append(sum(x * a for x, a in enumerate(columns)) / sum(columns))
+    if max(centers) - min(centers) < 2:
+        raise ValueError("The 32px stone must turn visibly as a whole")
 
 
 def verify_text_cursor(frame):
@@ -105,7 +127,10 @@ def verify_tip(frame, hotspot):
     """Check the silhouette and click pixel at desktop size."""
     mask = frame.getchannel("A").point([0] * 128 + [255] * 128)
     left, top, right, _ = mask.getbbox()
-    if (left, top) != hotspot or not mask.getpixel(hotspot):
+    # During the turn a shoulder may extend left of the tip. The leading
+    # pixel of the top row is the actual contact point.
+    tip = mask.crop((0, top, frame.width, top + 1)).getbbox()[0]
+    if (tip, top) != hotspot or left < tip - 1:
         raise ValueError("The pointer tip moved away from the click pixel")
     if right - left > 18:
         raise ValueError("The main stone exceeds 18 pixels on the 32px canvas")

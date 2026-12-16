@@ -10,16 +10,12 @@ SVG = "http://www.w3.org/2000/svg"
 NUMBER = re.compile(r"[-+]?(?:\d*\.\d+|\d+)")
 
 
-def pose(phase):
-    # Lead the small in-plane turn in the SVG by 1/20 cycle.
-    angle = math.tau * (phase + 0.05)
-    roll = math.radians(17.6 * math.sin(angle))
-    pitch = math.radians(5 + 12.5 * math.cos(angle))
+def pose(phase, bank):
+    # The raised table turns with the silhouette. Pitch peaks as the stone
+    # passes through the middle of the stroke, then eases back to level.
+    roll = math.radians(-2.4 * bank)
+    pitch = math.radians(16 * math.sin(math.pi * phase) ** 4)
     return math.cos(roll), math.sin(roll), math.cos(pitch), math.sin(pitch)
-
-
-# One sample per 15 fps frame. The 30 fps roles interpolate halfway between poses.
-POSES = tuple(pose(i / 48) for i in range(48))
 
 
 def vertices(path):
@@ -53,8 +49,10 @@ def animate(node, attribute, samples, transform=None):
         track.set("type", transform)
 
 
-def project_cut(groups, gem):
+def project_cut(groups, gem, turn):
     cut = groups[f"{gem}-cut"]
+    phases = (i / 48 for i in range(48))
+    poses = [pose(t, turn.interpolate(t)[0]) for t in phases]
     rise = float(cut.attrib["data-crown-height"])
     rim = groups[f"{gem}-shape"][0]
     face = groups[f"{gem}-face"][0]
@@ -72,7 +70,7 @@ def project_cut(groups, gem):
         # Orthographic projection after turning about Y, then X, with the tip at (0,0,0).
         return [
             (x * cy + z * sy, y * cx + (x * sy - z * cy) * sx)
-            for cy, sy, cx, sx in POSES
+            for cy, sy, cx, sx in poses
         ]
 
     def project_path(path, points):
@@ -111,7 +109,7 @@ def project_cut(groups, gem):
     band = ET.Element(f"{{{SVG}}}g")
     cut.insert(list(cut).index(base), band)
     front = [(x, y, 0) for x, y in outline]
-    back = [(x, y, -3.45 if y else 0) for x, y in outline]
+    back = [(x, y, -1.55 if y else 0) for x, y in outline]
     for ring in (back, front):
         path = ET.SubElement(band, base.tag, base.attrib)
         project_path(path, ring)

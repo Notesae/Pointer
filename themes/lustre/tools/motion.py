@@ -50,7 +50,9 @@ def artwork(master, gem, role, period):
 
     collect(groups[role])
     if f"{gem}-cut" in needed and "data-crown-height" in groups[f"{gem}-cut"].attrib:
-        project_cut(groups, gem)
+        cut = groups[f"{gem}-cut"]
+        turn = Track(cut, cut.find(f"{{{SVG}}}animateTransform"))
+        project_cut(groups, gem, turn)
     root = ET.Element(f"{{{SVG}}}svg", width="64", height="64", viewBox="0 0 64 64")
     ET.SubElement(root, f"{{{SVG}}}title").text = f"Lustre · {gem} · {role}"
     defs = ET.SubElement(root, f"{{{SVG}}}defs")
@@ -101,16 +103,19 @@ class Track:
         elif motion.get("calcMode", "linear") != "linear":
             raise ValueError("Unsupported SVG interpolation")
 
-    def sample(self, seconds):
-        phase = (seconds / self.duration) % 1
+    def interpolate(self, phase):
+        if phase == 1:
+            return self.points[-1]
         i = bisect_right(self.times, phase) - 1
         t = (phase - self.times[i]) / (self.times[i + 1] - self.times[i])
         if self.curves:
             t = ease(t, *self.curves[i])
         start, end = self.points[i], self.points[i + 1]
-        value = self.pattern.format(
-            *(f"{a + (b - a) * t:.4f}" for a, b in zip(start, end, strict=True))
-        )
+        return tuple(a + (b - a) * t for a, b in zip(start, end, strict=True))
+
+    def sample(self, seconds):
+        numbers = self.interpolate((seconds / self.duration) % 1)
+        value = self.pattern.format(*(f"{number:.4f}" for number in numbers))
         if self.transform:
             value = f"{self.transform}({value})"
         self.node.set(self.attr, value)

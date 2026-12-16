@@ -15,6 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 from verify import (
     verify,
     verify_cut_motion,
+    verify_desktop_swing,
     verify_materials,
     verify_reflections,
     verify_text_cursor,
@@ -111,6 +112,7 @@ def cur(role, images):
 def encode(svg, role, hero, detail=None):
     _, count, rate = ROLES[role]
     frames = []
+    desktop = []
     animation = Animation(svg, count * rate / 60)
     if role == "Arrow":
         verify_cut_motion(animation)
@@ -127,10 +129,13 @@ def encode(svg, role, hero, detail=None):
                 verify_text_cursor(image)
         if role == "Arrow":
             verify_tip(images[32], hotspot(role, 32))
+            desktop.append(images[32])
         if detail is not None and i * rate % 4 == 0:
             large = supersampled.resize((128, 128), Image.Resampling.LANCZOS)
             detail.append((large, images[32]))
         frames.append(cur(role, images))
+    if role == "Arrow":
+        verify_desktop_swing(desktop)
     return encode_ani(frames, rate)
 
 
