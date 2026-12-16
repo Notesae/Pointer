@@ -12,7 +12,13 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from motion import Animation, artwork
 from PIL import Image, ImageDraw, ImageFont
-from verify import verify, verify_materials, verify_reflections, verify_tip
+from verify import (
+    verify,
+    verify_cut_motion,
+    verify_materials,
+    verify_reflections,
+    verify_tip,
+)
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from windows_cursor import encode_ani, encode_cur
@@ -105,6 +111,8 @@ def encode(svg, role, hero, detail=None):
     _, count, rate = ROLES[role]
     frames = []
     animation = Animation(svg, count * rate / 60)
+    if role == "Arrow":
+        verify_cut_motion(animation)
     for i in range(count):
         supersampled = animation.render(i * rate / 60, 320 if role == "Arrow" else 192)
         if role == "Arrow":

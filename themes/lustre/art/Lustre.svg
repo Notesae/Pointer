@@ -110,8 +110,8 @@
       <stop offset=".87" stop-color="#E00A42"/><stop offset="1" stop-color="#FF6367"/>
     </linearGradient>
     <radialGradient id="ember" cx=".34" cy=".86" r=".93">
-      <animate attributeName="cx" values=".34;.8;.26;.34" dur="3.2s" repeatCount="indefinite"
-        calcMode="spline" keySplines=".42 0 .39 1;.42 0 .39 1;.42 0 .39 1"/>
+      <animate attributeName="cx" values=".34;.51;.245;.34" dur="3.2s" repeatCount="indefinite"
+        keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop stop-color="#FF5064"/><stop offset=".24" stop-color="#FF193C"/>
       <stop offset=".5" stop-color="#D9023B"/><stop offset=".8" stop-color="#900031"/>
       <stop offset="1" stop-color="#54052B"/>
@@ -130,22 +130,22 @@
     <!-- Ruby · Rose cut -->
     <linearGradient id="Ruby-return" x1="0.12" y1="0.05" x2="0.82" y2="0.92">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;.157 .184;-.04 -.119;-.19 -.137;-.07 .02;0 0" keyTimes="0;.29;.42;.65;.81;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;.085 .096;-.062 -.063;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#FFB6C2"/><stop offset="0.25" stop-color="#FC1D4B"/><stop offset="0.54" stop-color="#C41043"/><stop offset="0.56" stop-color="#950630"/><stop offset="1" stop-color="#5D0427"/>
     </linearGradient>
     <linearGradient id="Ruby-mirror" x1="0.32" y1="0.96" x2="0.6" y2="0.06">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;.11 -.245;.09 .074;-.1 .218;-.055 -.128;0 0" keyTimes="0;.19;.39;.68;.87;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;.068 -.124;-.043 .073;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#441126"/><stop offset="0.2" stop-color="#5D0427"/><stop offset="0.34" stop-color="#950630"/><stop offset="0.36" stop-color="#FC1D4B"/><stop offset="0.8" stop-color="#FFB6C2"/><stop offset="1" stop-color="#FFF7E8"/>
     </linearGradient>
     <linearGradient id="Ruby-window" x1="0.13" y1="0.03" x2="0.88" y2="0.86">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;-.158 -.273;-.12 .04;.11 .227;.07 -.1;0 0" keyTimes="0;.24;.43;.61;.79;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;-.11 -.155;.061 .092;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#5D0427"/><stop offset="0.25" stop-color="#950630"/><stop offset="0.5" stop-color="#C41043"/><stop offset="0.75" stop-color="#FF637B"/><stop offset="1" stop-color="#FFF7E8"/>
     </linearGradient>
     <linearGradient id="Ruby-edge" x1="0.1" y1="0.96" x2="0.91" y2="0.02">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;-.14 .135;.151 -.137;.073 -.11;-.095 .19;0 0" keyTimes="0;.14;.33;.51;.81;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;-.073 .086;.053 -.045;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#FC1D4B"/><stop offset="0.25" stop-color="#FFF7E8"/><stop offset="0.46" stop-color="#FFB6C2"/><stop offset="0.49" stop-color="#FF637B"/><stop offset="1" stop-color="#C41043"/>
     </linearGradient>
     <linearGradient id="Ruby-shade" x1="0" y1="0.15" x2="0.73" y2="0.89"><stop offset="0" stop-color="#C41043"/><stop offset="0.5" stop-color="#441126"/><stop offset="1" stop-color="#950630"/></linearGradient>
@@ -190,6 +190,7 @@
     <clipPath id="Ruby-shape"><path d="M0 0 10.9 23.3 12.45 34.7 9.3 45.3 2.9 50.8 -6.4 48 -11.9 40 -11.7 30 -9.4 21.36Z"/></clipPath>
     <clipPath id="Ruby-face"><path d="M0 10.15 7.14 26.13 8.15 33.95 6.09 41.23 1.9 45 -4.19 43.08 -7.79 37.59 -7.66 30.73 -6.16 24.8Z"/></clipPath>
     <g id="Ruby-cut" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="scale" values="1 1;.905 1;1.04 1;1 1" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1" dur="3.2s" repeatCount="indefinite"/>
       <path d="M0 0 10.9 23.3 12.45 34.7 9.3 45.3 2.9 50.8 -6.4 48 -11.9 40 -11.7 30 -9.4 21.36Z" fill="#C41043" stroke="url(#Ruby-ribbon)" stroke-width="2.56"/>
       <g clip-path="url(#Ruby-shape)">
         <path d="M0 0 10.9 23.3 7.14 26.13 0 10.15Z" fill="url(#Ruby-mirror)"/>
@@ -293,8 +294,7 @@
         <path d="M-9.4 21.36 -6.16 24.8" fill="none" stroke="#FFF7E8" stroke-width="0.22" stroke-opacity="0.81"/>
         <path d="M0 10.15 7.14 26.13 8.15 33.95 6.09 41.23 1.9 45 -4.19 43.08 -7.79 37.59 -7.66 30.73 -6.16 24.8Z" fill="url(#Ruby-shade)"/>
         <g clip-path="url(#Ruby-face)">
-          <g>
-              <animateTransform attributeName="transform" type="translate" values="0 0;1.66 .28;-1.42 -.41;0 0" keyTimes="0;.34;.74;1" calcMode="spline" keySplines=".42 0 .46 1;.39 0 .43 1;.46 0 .44 1" dur="3.2s" repeatCount="indefinite"/>
+          <g id="Ruby-pavilion">
             <path d="M0 10.15 4.28 19.74 0.6 34.1Z" fill="url(#Ruby-window)"/>
             <path d="M4.28 19.74 7.14 26.13 0.6 34.1Z" fill="url(#Ruby-shade)"/>
             <path d="M0.23 19.25 2.66 26.06 4.59 29.24 0.6 34.1Z" fill="url(#Ruby-return)" opacity="0.67"/>
@@ -579,7 +579,30 @@
             </g>
           </g>
         </g>
-        <path d="M0 10.15 7.14 26.13 8.15 33.95 6.09 41.23 1.9 45 -4.19 43.08 -7.79 37.59 -7.66 30.73 -6.16 24.8Z" fill="none" stroke="#FFF7E8" stroke-width="0.29" stroke-opacity="0.73"/>
+        <path d="M7.14 26.13 4.44 15.13 3.88 21.32Z" fill="url(#Ruby-window)" opacity="0.55"/>
+        <path d="M0 10.15 4.44 15.13 3.88 21.32Z" fill="url(#Ruby-edge)" opacity="0.29"/>
+        <path d="M4.44 15.13 4.77 18.92 3.88 21.32Z" fill="#FFF7E8" opacity="0.56"/>
+        <path d="M7.14 26.13 9.43 29.07 6.49 30.43Z" fill="url(#Ruby-mirror)" opacity="0.73"/>
+        <path d="M9.43 29.07 8.17 28.92 6.49 30.43Z" fill="#FFB6C2" opacity="0.56"/>
+        <path d="M6.09 41.23 8.85 38.69 5.72 37.52Z" fill="url(#Ruby-return)" opacity="0.73"/>
+        <path d="M8.15 33.95 8.85 38.69 5.72 37.52Z" fill="url(#Ruby-edge)" opacity="0.39"/>
+        <path d="M6.09 41.23 8.85 38.69 8.19 38.44Z" fill="#FFF7E8" opacity="0.6"/>
+        <path d="M6.09 41.23 5.24 45.15 3.2 40.57Z" fill="url(#Ruby-window)" opacity="0.73"/>
+        <path d="M1.9 45 5.24 45.15 3.2 40.57Z" fill="url(#Ruby-shade)" opacity="0.39"/>
+        <path d="M5.24 45.15 4.81 43.12 3.2 40.57Z" fill="#FFB6C2" opacity="0.56"/>
+        <path d="M-4.19 43.08 -1.43 46.51 -1.4 42.38Z" fill="url(#Ruby-mirror)" opacity="0.73"/>
+        <path d="M-1.43 46.51 -1.93 44.7 -1.4 42.38Z" fill="#FFF7E8" opacity="0.56"/>
+        <path d="M-4.19 43.08 -7.21 42.37 -4.62 39.33Z" fill="url(#Ruby-return)" opacity="0.73"/>
+        <path d="M-7.79 37.59 -7.21 42.37 -4.62 39.33Z" fill="url(#Ruby-shade)" opacity="0.39"/>
+        <path d="M-4.19 43.08 -7.21 42.37 -6.66 41.73Z" fill="#FFF7E8" opacity="0.6"/>
+        <path d="M-7.66 30.73 -9.6 34.56 -6.22 33.59Z" fill="url(#Ruby-window)" opacity="0.73"/>
+        <path d="M-7.79 37.59 -9.6 34.56 -6.22 33.59Z" fill="url(#Ruby-edge)" opacity="0.39"/>
+        <path d="M-9.6 34.56 -8.28 33.58 -6.22 33.59Z" fill="#FFF7E8" opacity="0.56"/>
+        <path d="M-7.66 30.73 -8.68 27.18 -5.76 28.98Z" fill="url(#Ruby-mirror)" opacity="0.73"/>
+        <path d="M-8.68 27.18 -7.66 28.35 -5.76 28.98Z" fill="#FFB6C2" opacity="0.56"/>
+        <path d="M0 10.15 -3.82 14.37 -2.1 18.18Z" fill="url(#Ruby-return)" opacity="0.55"/>
+        <path d="M-6.16 24.8 -3.82 14.37 -2.1 18.18Z" fill="url(#Ruby-edge)" opacity="0.29"/>
+        <path d="M0 10.15 -3.82 14.37 -3.46 15.17Z" fill="#FFF7E8" opacity="0.6"/>
         <g id="Ruby-fire-7-facets">
           <path d="M-7.66 30.73 -7.79 37.59 -9.6 34.56Z" fill="#FFF7E8" opacity="0">
             <animate attributeName="opacity" values="0;0;0.3034;0.7052;0.2296;0;0;0" keyTimes="0;0.263;0.2887;0.3165;0.3369;0.364;0.395;1" dur="3.2s" repeatCount="indefinite"/>
@@ -806,22 +829,22 @@
     <!-- YellowDiamond · Brilliant -->
     <linearGradient id="YellowDiamond-return" x1="0.12" y1="0.05" x2="0.82" y2="0.92">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;.157 .184;-.04 -.119;-.19 -.137;-.07 .02;0 0" keyTimes="0;.29;.42;.65;.81;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;.085 .096;-.062 -.063;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#FFF5BB"/><stop offset="0.25" stop-color="#FFBE19"/><stop offset="0.54" stop-color="#DA9012"/><stop offset="0.56" stop-color="#A16300"/><stop offset="1" stop-color="#673900"/>
     </linearGradient>
     <linearGradient id="YellowDiamond-mirror" x1="0.32" y1="0.96" x2="0.6" y2="0.06">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;.11 -.245;.09 .074;-.1 .218;-.055 -.128;0 0" keyTimes="0;.19;.39;.68;.87;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;.068 -.124;-.043 .073;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#492814"/><stop offset="0.2" stop-color="#673900"/><stop offset="0.34" stop-color="#A16300"/><stop offset="0.36" stop-color="#FFBE19"/><stop offset="0.8" stop-color="#FFF5BB"/><stop offset="1" stop-color="#FFFFFA"/>
     </linearGradient>
     <linearGradient id="YellowDiamond-window" x1="0.13" y1="0.03" x2="0.88" y2="0.86">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;-.158 -.273;-.12 .04;.11 .227;.07 -.1;0 0" keyTimes="0;.24;.43;.61;.79;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;-.11 -.155;.061 .092;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#673900"/><stop offset="0.25" stop-color="#A16300"/><stop offset="0.5" stop-color="#DA9012"/><stop offset="0.75" stop-color="#FFE878"/><stop offset="1" stop-color="#FFFFFA"/>
     </linearGradient>
     <linearGradient id="YellowDiamond-edge" x1="0.1" y1="0.96" x2="0.91" y2="0.02">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;-.14 .135;.151 -.137;.073 -.11;-.095 .19;0 0" keyTimes="0;.14;.33;.51;.81;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;-.073 .086;.053 -.045;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#FFBE19"/><stop offset="0.25" stop-color="#FFFFFA"/><stop offset="0.46" stop-color="#FFF5BB"/><stop offset="0.49" stop-color="#FFE878"/><stop offset="1" stop-color="#DA9012"/>
     </linearGradient>
     <linearGradient id="YellowDiamond-shade" x1="0" y1="0.15" x2="0.73" y2="0.89"><stop offset="0" stop-color="#DA9012"/><stop offset="0.5" stop-color="#492814"/><stop offset="1" stop-color="#A16300"/></linearGradient>
@@ -881,6 +904,7 @@
     <clipPath id="YellowDiamond-shape"><path d="M0 0 13 28.3 10.2 42.6 1.5 52 -9.9 43.8 -11.8 30.8 -8.6 19.5Z"/></clipPath>
     <clipPath id="YellowDiamond-face"><path d="M0 10.15 8.52 29.56 6.68 39.37 0.98 45.82 -6.48 40.2 -7.73 31.28 -5.63 23.53Z"/></clipPath>
     <g id="YellowDiamond-cut" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="scale" values="1 1;.905 1;1.04 1;1 1" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1" dur="3.2s" repeatCount="indefinite"/>
       <path d="M0 0 13 28.3 10.2 42.6 1.5 52 -9.9 43.8 -11.8 30.8 -8.6 19.5Z" fill="#DA9012" stroke="url(#YellowDiamond-ribbon)" stroke-width="2.56"/>
       <g clip-path="url(#YellowDiamond-shape)">
         <path d="M0 0 13 28.3 8.52 29.56 0 10.15Z" fill="url(#YellowDiamond-mirror)"/>
@@ -962,8 +986,7 @@
         <path d="M-8.6 19.5 -5.63 23.53" fill="none" stroke="#FFFFFA" stroke-width="0.22" stroke-opacity="0.81"/>
         <path d="M0 10.15 8.52 29.56 6.68 39.37 0.98 45.82 -6.48 40.2 -7.73 31.28 -5.63 23.53Z" fill="url(#YellowDiamond-shade)"/>
         <g clip-path="url(#YellowDiamond-face)">
-          <g>
-              <animateTransform attributeName="transform" type="translate" values="0 0;1.66 .28;-1.42 -.41;0 0" keyTimes="0;.34;.74;1" calcMode="spline" keySplines=".42 0 .46 1;.39 0 .43 1;.46 0 .44 1" dur="3.2s" repeatCount="indefinite"/>
+          <g id="YellowDiamond-pavilion">
             <path d="M0 10.15 5.11 21.8 -0.2 32.2Z" fill="url(#YellowDiamond-window)"/>
             <path d="M5.11 21.8 8.52 29.56 -0.2 32.2Z" fill="url(#YellowDiamond-shade)"/>
             <path d="M5.11 21.8 7.05 26.22 -0.2 32.2Z" fill="#673900" opacity="0.87"/>
@@ -1310,7 +1333,25 @@
             </g>
           </g>
         </g>
-        <path d="M0 10.15 8.52 29.56 6.68 39.37 0.98 45.82 -6.48 40.2 -7.73 31.28 -5.63 23.53Z" fill="none" stroke="#FFFFFA" stroke-width="0.29" stroke-opacity="0.73"/>
+        <path d="M8.52 29.56 5.29 17.2 4.53 22.94Z" fill="url(#YellowDiamond-window)" opacity="0.55"/>
+        <path d="M0 10.15 5.29 17.2 4.53 22.94Z" fill="url(#YellowDiamond-edge)" opacity="0.29"/>
+        <path d="M5.29 17.2 5.66 21.11 4.53 22.94Z" fill="#FFFFFA" opacity="0.56"/>
+        <path d="M8.52 29.56 9.56 34.3 6.25 33.74Z" fill="url(#YellowDiamond-mirror)" opacity="0.73"/>
+        <path d="M9.56 34.3 8.42 33.27 6.25 33.74Z" fill="#FFF5BB" opacity="0.56"/>
+        <path d="M0.98 45.82 4.76 44.75 2.33 40.26Z" fill="url(#YellowDiamond-return)" opacity="0.73"/>
+        <path d="M6.68 39.37 4.76 44.75 2.33 40.26Z" fill="url(#YellowDiamond-edge)" opacity="0.39"/>
+        <path d="M0.98 45.82 4.76 44.75 4.25 43.81Z" fill="#FFFFFA" opacity="0.6"/>
+        <path d="M0.98 45.82 -2.92 45.61 -1.96 40.81Z" fill="url(#YellowDiamond-window)" opacity="0.73"/>
+        <path d="M-6.48 40.2 -2.92 45.61 -1.96 40.81Z" fill="url(#YellowDiamond-shade)" opacity="0.39"/>
+        <path d="M-2.92 45.61 -1.93 44.27 -1.96 40.81Z" fill="#FFF5BB" opacity="0.56"/>
+        <path d="M-7.73 31.28 -8.83 36.47 -5.4 34.16Z" fill="url(#YellowDiamond-mirror)" opacity="0.73"/>
+        <path d="M-8.83 36.47 -7.65 34.86 -5.4 34.16Z" fill="#FFFFFA" opacity="0.56"/>
+        <path d="M-7.73 31.28 -8.44 26.85 -5.98 28.25Z" fill="url(#YellowDiamond-return)" opacity="0.73"/>
+        <path d="M-5.63 23.53 -8.44 26.85 -5.98 28.25Z" fill="url(#YellowDiamond-shade)" opacity="0.39"/>
+        <path d="M-7.73 31.28 -8.44 26.85 -7.92 27.15Z" fill="#FFFFFA" opacity="0.6"/>
+        <path d="M0 10.15 -3.5 13.6 -1.97 17.84Z" fill="url(#YellowDiamond-window)" opacity="0.55"/>
+        <path d="M-5.63 23.53 -3.5 13.6 -1.97 17.84Z" fill="url(#YellowDiamond-edge)" opacity="0.29"/>
+        <path d="M-3.5 13.6 -2.42 14.18 -1.97 17.84Z" fill="#FFFFFA" opacity="0.56"/>
         <g id="YellowDiamond-fire-10-facets">
           <path d="M0.98 45.82 -6.48 40.2 -2.92 45.61Z" fill="#FFFFFA" opacity="0">
             <animate attributeName="opacity" values="0;0;0.2701;0.6278;0.2044;0;0;0" keyTimes="0;0.052;0.0731;0.0957;0.1125;0.1346;0.16;1" dur="3.2s" repeatCount="indefinite"/>
@@ -1595,22 +1636,22 @@
     <!-- Emerald · Step cut -->
     <linearGradient id="Emerald-return" x1="0.12" y1="0.05" x2="0.82" y2="0.92">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;.157 .184;-.04 -.119;-.19 -.137;-.07 .02;0 0" keyTimes="0;.29;.42;.65;.81;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;.085 .096;-.062 -.063;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#A3FFDA"/><stop offset="0.25" stop-color="#06B883"/><stop offset="0.54" stop-color="#00845F"/><stop offset="0.56" stop-color="#005142"/><stop offset="1" stop-color="#003234"/>
     </linearGradient>
     <linearGradient id="Emerald-mirror" x1="0.32" y1="0.96" x2="0.6" y2="0.06">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;.11 -.245;.09 .074;-.1 .218;-.055 -.128;0 0" keyTimes="0;.19;.39;.68;.87;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;.068 -.124;-.043 .073;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#00272C"/><stop offset="0.2" stop-color="#003234"/><stop offset="0.34" stop-color="#005142"/><stop offset="0.36" stop-color="#06B883"/><stop offset="0.8" stop-color="#A3FFDA"/><stop offset="1" stop-color="#F1FFF4"/>
     </linearGradient>
     <linearGradient id="Emerald-window" x1="0.13" y1="0.03" x2="0.88" y2="0.86">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;-.158 -.273;-.12 .04;.11 .227;.07 -.1;0 0" keyTimes="0;.24;.43;.61;.79;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;-.11 -.155;.061 .092;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#003234"/><stop offset="0.25" stop-color="#005142"/><stop offset="0.5" stop-color="#00845F"/><stop offset="0.75" stop-color="#29E7AB"/><stop offset="1" stop-color="#F1FFF4"/>
     </linearGradient>
     <linearGradient id="Emerald-edge" x1="0.1" y1="0.96" x2="0.91" y2="0.02">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;-.14 .135;.151 -.137;.073 -.11;-.095 .19;0 0" keyTimes="0;.14;.33;.51;.81;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;-.073 .086;.053 -.045;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#06B883"/><stop offset="0.25" stop-color="#F1FFF4"/><stop offset="0.46" stop-color="#A3FFDA"/><stop offset="0.49" stop-color="#29E7AB"/><stop offset="1" stop-color="#00845F"/>
     </linearGradient>
     <linearGradient id="Emerald-shade" x1="0" y1="0.15" x2="0.73" y2="0.89"><stop offset="0" stop-color="#00845F"/><stop offset="0.5" stop-color="#00272C"/><stop offset="1" stop-color="#005142"/></linearGradient>
@@ -1649,6 +1690,7 @@
     <clipPath id="Emerald-shape"><path d="M0 0 11.3 22.7 11.3 40 6.2 48.3 -5.6 48.3 -11.4 43.1 -11.4 25.2Z"/></clipPath>
     <clipPath id="Emerald-face"><path d="M0 10.15 7.4 25.72 7.4 37.59 4.06 43.28 -3.67 43.28 -7.47 39.72 -7.47 27.44Z"/></clipPath>
     <g id="Emerald-cut" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="scale" values="1 1;.905 1;1.04 1;1 1" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1" dur="3.2s" repeatCount="indefinite"/>
       <path d="M0 0 11.3 22.7 11.3 40 6.2 48.3 -5.6 48.3 -11.4 43.1 -11.4 25.2Z" fill="#00845F" stroke="url(#Emerald-ribbon)" stroke-width="2.56"/>
       <g clip-path="url(#Emerald-shape)">
         <path d="M0 0 11.3 22.7 10.09 23.64 0 3.15Z" fill="url(#Emerald-shade)"/>
@@ -1901,7 +1943,6 @@
             </path>
           </g>
         </g>
-        <path d="M0 10.15 7.4 25.72 7.4 37.59 4.06 43.28 -3.67 43.28 -7.47 39.72 -7.47 27.44Z" fill="none" stroke="#F1FFF4" stroke-width="0.29" stroke-opacity="0.73"/>
         <g id="Emerald-fire-7-facets">
           <path d="M9.09 40.9 7.58 46.06 6.68 44.87Z" fill="#F1FFF4" opacity="0">
             <animate attributeName="opacity" values="0;0;0.333;0.774;0.252;0;0;0" keyTimes="0;0.607;0.6398;0.675;0.7011;0.7355;0.775;1" dur="3.2s" repeatCount="indefinite"/>
@@ -2001,8 +2042,8 @@
       <path d="M0 0 11.3 22.7 11.3 40 6.2 48.3 -5.6 48.3 -11.4 43.1 -11.4 25.2Z" fill="none" stroke="url(#Emerald-silver)" stroke-width="0.48" stroke-opacity="0.97"/>
     </g>
     <radialGradient id="lagoon" cx=".57" cy=".59" r=".61">
-      <animate attributeName="cy" dur="3.2s" values=".59;.76;.46;.59" repeatCount="indefinite"
-        calcMode="spline" keySplines=".46 0 .35 1;.46 0 .35 1;.46 0 .35 1"/>
+      <animate attributeName="cy" values=".59;.646;.552;.59" dur="3.2s" repeatCount="indefinite"
+        keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop stop-color="#E1FFF6"/><stop offset=".29" stop-color="#65FFED"/>
       <stop offset=".54" stop-color="#15EFE3"/><stop offset=".78" stop-color="#00ABC6"/>
       <stop offset="1" stop-color="#005282"/>
@@ -2028,22 +2069,22 @@
     <!-- Paraiba · Water reflections -->
     <linearGradient id="Paraiba-return" x1="0.12" y1="0.05" x2="0.82" y2="0.92">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;.157 .184;-.04 -.119;-.19 -.137;-.07 .02;0 0" keyTimes="0;.29;.42;.65;.81;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;.085 .096;-.062 -.063;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#B4FFED"/><stop offset="0.25" stop-color="#0FE5E0"/><stop offset="0.54" stop-color="#00AFBC"/><stop offset="0.56" stop-color="#006F8F"/><stop offset="1" stop-color="#05486A"/>
     </linearGradient>
     <linearGradient id="Paraiba-mirror" x1="0.32" y1="0.96" x2="0.6" y2="0.06">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;.11 -.245;.09 .074;-.1 .218;-.055 -.128;0 0" keyTimes="0;.19;.39;.68;.87;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;.068 -.124;-.043 .073;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#053352"/><stop offset="0.2" stop-color="#05486A"/><stop offset="0.34" stop-color="#006F8F"/><stop offset="0.36" stop-color="#0FE5E0"/><stop offset="0.8" stop-color="#B4FFED"/><stop offset="1" stop-color="#F7FFFF"/>
     </linearGradient>
     <linearGradient id="Paraiba-window" x1="0.13" y1="0.03" x2="0.88" y2="0.86">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;-.158 -.273;-.12 .04;.11 .227;.07 -.1;0 0" keyTimes="0;.24;.43;.61;.79;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;-.11 -.155;.061 .092;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#05486A"/><stop offset="0.25" stop-color="#006F8F"/><stop offset="0.5" stop-color="#00AFBC"/><stop offset="0.75" stop-color="#68FFF4"/><stop offset="1" stop-color="#F7FFFF"/>
     </linearGradient>
     <linearGradient id="Paraiba-edge" x1="0.1" y1="0.96" x2="0.91" y2="0.02">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;-.14 .135;.151 -.137;.073 -.11;-.095 .19;0 0" keyTimes="0;.14;.33;.51;.81;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;-.073 .086;.053 -.045;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#0FE5E0"/><stop offset="0.25" stop-color="#F7FFFF"/><stop offset="0.46" stop-color="#B4FFED"/><stop offset="0.49" stop-color="#68FFF4"/><stop offset="1" stop-color="#00AFBC"/>
     </linearGradient>
     <linearGradient id="Paraiba-shade" x1="0" y1="0.15" x2="0.73" y2="0.89"><stop offset="0" stop-color="#00AFBC"/><stop offset="0.5" stop-color="#053352"/><stop offset="1" stop-color="#006F8F"/></linearGradient>
@@ -2082,6 +2123,7 @@
     <clipPath id="Paraiba-shape"><path d="M0 0 9.5 19.6 12.4 30.5 12.1 40.1 7.7 47.6 1.1 50.5 -7.1 47.3 -11.3 41.4 -12.2 30.4 -9.1 20.7Z"/></clipPath>
     <clipPath id="Paraiba-face"><path d="M0 8.5 7.6 23.9 9 32.4 8.15 39.7 5.2 44.6 0.8 46.3 -4.65 44.4 -7.7 40.1 -8.3 32.6 -7.3 24.1Z"/></clipPath>
     <g id="Paraiba-cut" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="scale" values="1 1;.905 1;1.04 1;1 1" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1" dur="3.2s" repeatCount="indefinite"/>
       <path d="M0 0 9.5 19.6 12.4 30.5 12.1 40.1 7.7 47.6 1.1 50.5 -7.1 47.3 -11.3 41.4 -12.2 30.4 -9.1 20.7Z" fill="#00AFBC" stroke="url(#Paraiba-ribbon)" stroke-width="2.56"/>
       <g clip-path="url(#Paraiba-shape)">
         <path d="M0 0 9.5 19.6 7.6 23.9 0 8.5Z" fill="url(#Paraiba-mirror)"/>
@@ -2202,7 +2244,7 @@
           <path d="M-7.7 40.1 -2.9 33.4 .8 46.3Z M9 32.4 5.2 44.6 .8 46.3Z" fill="url(#surf)" opacity="0.74"/>
           <path d="M-7 27.4 Q-1.1 19.8 7.4 25.7 L5.5 20.7 -2.8 18Z" fill="url(#foam)" opacity="0.81"/>
           <path d="M-7 34 Q-6.1 22.4 4.2 25.1 Q-5.1 24.8 -7 34Z" fill="#F7FFFF" opacity="0.79">
-            <animate attributeName="d" values="M-7 34 Q-6.1 22.4 4.2 25.1 Q-5.1 24.8 -7 34Z;M-5.4 27 Q-4.8 15.5 3.8 21.3 Q-3.5 17.6 -5.4 27Z;M-7 34 Q-6.1 22.4 4.2 25.1 Q-5.1 24.8 -7 34Z" dur="3.2s" calcMode="spline" keySplines=".44 0 .43 1;.44 0 .43 1" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values=".79;.49;.96;.79" keyTimes="0;.36;.8;1" dur="3.2s" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1" repeatCount="indefinite"/>
           </path>
           <path d="M-3.6 44 Q7.9 42.5 8.3 31 Q8.61 40 2.1 44.5Z" fill="url(#foam)" opacity="0.92"/>
           <path d="M1.2 42.9 Q6.1 42.1 6.4 36.25 Q4.9 40.9 1.2 42.9Z" fill="#F7FFFF"/>
@@ -2303,7 +2345,23 @@
             </path>
           </g>
         </g>
-        <path d="M0 8.5 7.6 23.9 9 32.4 8.15 39.7 5.2 44.6 0.8 46.3 -4.65 44.4 -7.7 40.1 -8.3 32.6 -7.3 24.1Z" fill="none" stroke="#F7FFFF" stroke-width="0.29" stroke-opacity="0.73"/>
+        <path d="M7.6 23.9 4.17 13.14 4.23 18.75Z" fill="url(#Paraiba-window)" opacity="0.43"/>
+        <path d="M0 8.5 4.17 13.14 4.23 18.75Z" fill="url(#Paraiba-edge)" opacity="0.22"/>
+        <path d="M4.17 13.14 4.82 16.72 4.23 18.75Z" fill="#F7FFFF" opacity="0.46"/>
+        <path d="M8.15 39.7 10.3 35.66 7.01 36Z" fill="url(#Paraiba-return)" opacity="0.57"/>
+        <path d="M9 32.4 10.3 35.66 7.01 36Z" fill="url(#Paraiba-edge)" opacity="0.29"/>
+        <path d="M8.15 39.7 10.3 35.66 9.61 35.73Z" fill="#F7FFFF" opacity="0.6"/>
+        <path d="M8.15 39.7 8.35 42.61 5.81 40.59Z" fill="url(#Paraiba-window)" opacity="0.57"/>
+        <path d="M5.2 44.6 8.35 42.61 5.81 40.59Z" fill="url(#Paraiba-shade)" opacity="0.29"/>
+        <path d="M8.35 42.61 7.59 41.49 5.81 40.59Z" fill="#B4FFED" opacity="0.46"/>
+        <path d="M0.8 46.3 -2.06 47.12 -1.38 42.52Z" fill="url(#Paraiba-return)" opacity="0.57"/>
+        <path d="M-4.65 44.4 -2.06 47.12 -1.38 42.52Z" fill="url(#Paraiba-shade)" opacity="0.29"/>
+        <path d="M0.8 46.3 -2.06 47.12 -1.92 46.16Z" fill="#F7FFFF" opacity="0.6"/>
+        <path d="M-7.7 40.1 -9.69 36.62 -6.27 35.67Z" fill="url(#Paraiba-mirror)" opacity="0.57"/>
+        <path d="M-9.69 36.62 -8.34 36.99 -6.27 35.67Z" fill="#B4FFED" opacity="0.46"/>
+        <path d="M-7.3 24.1 -4.45 14.44 -3.64 18.15Z" fill="url(#Paraiba-window)" opacity="0.43"/>
+        <path d="M0 8.5 -4.45 14.44 -3.64 18.15Z" fill="url(#Paraiba-shade)" opacity="0.22"/>
+        <path d="M-4.45 14.44 -4.74 17.27 -3.64 18.15Z" fill="#B4FFED" opacity="0.46"/>
         <g id="Paraiba-fire-4-facets">
           <path d="M8.15 39.7 5.2 44.6 8.35 42.61Z" fill="#F7FFFF" opacity="0">
             <animate attributeName="opacity" values="0;0;0.2997;0.6966;0.2268;0;0;0" keyTimes="0;0.289;0.3159;0.3449;0.3663;0.3946;0.427;1" dur="3.2s" repeatCount="indefinite"/>
@@ -2555,7 +2613,6 @@
       <path d="M-9.5 0 0 -.2 8.7 0 0 .19Z" fill="url(#silk-blue)"/>
     </g>
     <g id="asterism">
-      <animateTransform attributeName="transform" type="rotate" values="0;8;-6;0" keyTimes="0;.34;.74;1" dur="3.2s" calcMode="spline" keySplines=".42 0 .46 1;.39 0 .43 1;.46 0 .44 1" repeatCount="indefinite"/>
       <use xlink:href="#ray"/>
       <use xlink:href="#ray" transform="rotate(60)"/>
       <use xlink:href="#ray" transform="rotate(-60)"/>
@@ -2567,25 +2624,25 @@
       <path d="M-8 -1 Q-5 -11 4 -7 Q-4 -7 -8 -1Z" fill="#E8FCFF"/>
       <ellipse rx="9.6" ry="10.6" fill="none" stroke="url(#platinum)" stroke-width=".9"/>
     </g>
-    <!-- Sapphire · Moving asterism -->
+    <!-- Sapphire · Six-ray asterism -->
     <linearGradient id="Sapphire-return" x1="0.12" y1="0.05" x2="0.82" y2="0.92">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;.157 .184;-.04 -.119;-.19 -.137;-.07 .02;0 0" keyTimes="0;.29;.42;.65;.81;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;.085 .096;-.062 -.063;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#B4F4FF"/><stop offset="0.25" stop-color="#497EFF"/><stop offset="0.54" stop-color="#1C52CF"/><stop offset="0.56" stop-color="#163898"/><stop offset="1" stop-color="#0B1F65"/>
     </linearGradient>
     <linearGradient id="Sapphire-mirror" x1="0.32" y1="0.96" x2="0.6" y2="0.06">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;.11 -.245;.09 .074;-.1 .218;-.055 -.128;0 0" keyTimes="0;.19;.39;.68;.87;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;.068 -.124;-.043 .073;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#0F1740"/><stop offset="0.2" stop-color="#0B1F65"/><stop offset="0.34" stop-color="#163898"/><stop offset="0.36" stop-color="#497EFF"/><stop offset="0.8" stop-color="#B4F4FF"/><stop offset="1" stop-color="#FFFFFF"/>
     </linearGradient>
     <linearGradient id="Sapphire-window" x1="0.13" y1="0.03" x2="0.88" y2="0.86">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;-.158 -.273;-.12 .04;.11 .227;.07 -.1;0 0" keyTimes="0;.24;.43;.61;.79;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;-.11 -.155;.061 .092;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#0B1F65"/><stop offset="0.25" stop-color="#163898"/><stop offset="0.5" stop-color="#1C52CF"/><stop offset="0.75" stop-color="#6BB7FF"/><stop offset="1" stop-color="#FFFFFF"/>
     </linearGradient>
     <linearGradient id="Sapphire-edge" x1="0.1" y1="0.96" x2="0.91" y2="0.02">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;-.14 .135;.151 -.137;.073 -.11;-.095 .19;0 0" keyTimes="0;.14;.33;.51;.81;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;-.073 .086;.053 -.045;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#497EFF"/><stop offset="0.25" stop-color="#FFFFFF"/><stop offset="0.46" stop-color="#B4F4FF"/><stop offset="0.49" stop-color="#6BB7FF"/><stop offset="1" stop-color="#1C52CF"/>
     </linearGradient>
     <linearGradient id="Sapphire-shade" x1="0" y1="0.15" x2="0.73" y2="0.89"><stop offset="0" stop-color="#1C52CF"/><stop offset="0.5" stop-color="#0F1740"/><stop offset="1" stop-color="#163898"/></linearGradient>
@@ -2630,6 +2687,7 @@
     <clipPath id="Sapphire-shape"><path d="M0 0 12.3 26.5 11.4 39.3 3.7 50.5 -8 46.2 -11.6 39.2 -10.4 21.8Z"/></clipPath>
     <clipPath id="Sapphire-face"><path d="M0 10.15 8.06 28.33 7.47 37.11 2.42 44.79 -5.24 41.84 -7.6 37.04 -6.81 25.1Z"/></clipPath>
     <g id="Sapphire-cut" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="scale" values="1 1;.905 1;1.04 1;1 1" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1" dur="3.2s" repeatCount="indefinite"/>
       <path d="M0 0 12.3 26.5 11.4 39.3 3.7 50.5 -8 46.2 -11.6 39.2 -10.4 21.8Z" fill="#1C52CF" stroke="url(#Sapphire-ribbon)" stroke-width="2.56"/>
       <g clip-path="url(#Sapphire-shape)">
         <path d="M0 0 12.3 26.5 8.06 28.33 0 10.15Z" fill="url(#Sapphire-mirror)"/>
@@ -2711,8 +2769,7 @@
         <path d="M-10.4 21.8 -6.81 25.1" fill="none" stroke="#FFFFFF" stroke-width="0.22" stroke-opacity="0.81"/>
         <path d="M0 10.15 8.06 28.33 7.47 37.11 2.42 44.79 -5.24 41.84 -7.6 37.04 -6.81 25.1Z" fill="url(#Sapphire-shade)"/>
         <g clip-path="url(#Sapphire-face)">
-          <g>
-              <animateTransform attributeName="transform" type="translate" values="0 0;1.66 .28;-1.42 -.41;0 0" keyTimes="0;.34;.74;1" calcMode="spline" keySplines=".42 0 .46 1;.39 0 .43 1;.46 0 .44 1" dur="3.2s" repeatCount="indefinite"/>
+          <g id="Sapphire-pavilion">
             <path d="M0 10.15 4.83 21.06 -0.2 32.2Z" fill="url(#Sapphire-window)"/>
             <path d="M4.83 21.06 8.06 28.33 -0.2 32.2Z" fill="url(#Sapphire-shade)"/>
             <path d="M4.83 21.06 6.67 25.2 -0.2 32.2Z" fill="#0B1F65" opacity="0.38"/>
@@ -2954,7 +3011,25 @@
             </g>
           </g>
         </g>
-        <path d="M0 10.15 8.06 28.33 7.47 37.11 2.42 44.79 -5.24 41.84 -7.6 37.04 -6.81 25.1Z" fill="none" stroke="#FFFFFF" stroke-width="0.29" stroke-opacity="0.73"/>
+        <path d="M8.06 28.33 5.01 16.45 4.31 22.23Z" fill="url(#Sapphire-window)" opacity="0.55"/>
+        <path d="M0 10.15 5.01 16.45 4.31 22.23Z" fill="url(#Sapphire-edge)" opacity="0.29"/>
+        <path d="M5.01 16.45 5.37 20.29 4.31 22.23Z" fill="#FFFFFF" opacity="0.56"/>
+        <path d="M8.06 28.33 9.68 32.25 6.03 32.33Z" fill="url(#Sapphire-mirror)" opacity="0.73"/>
+        <path d="M9.68 32.25 8.34 31.55 6.03 32.33Z" fill="#B4F4FF" opacity="0.56"/>
+        <path d="M2.42 44.79 6.14 42.75 3.7 40.2Z" fill="url(#Sapphire-return)" opacity="0.73"/>
+        <path d="M7.47 37.11 6.14 42.75 3.7 40.2Z" fill="url(#Sapphire-edge)" opacity="0.39"/>
+        <path d="M2.42 44.79 6.14 42.75 5.63 42.22Z" fill="#FFFFFF" opacity="0.6"/>
+        <path d="M2.42 44.79 -1.24 45.82 -0.86 40.4Z" fill="url(#Sapphire-window)" opacity="0.73"/>
+        <path d="M-5.24 41.84 -1.24 45.82 -0.86 40.4Z" fill="url(#Sapphire-shade)" opacity="0.39"/>
+        <path d="M-1.24 45.82 -0.46 44.08 -0.86 40.4Z" fill="#B4F4FF" opacity="0.56"/>
+        <path d="M-7.6 37.04 -7.98 40.95 -5.17 37.41Z" fill="url(#Sapphire-mirror)" opacity="0.73"/>
+        <path d="M-7.98 40.95 -7.1 39.22 -5.17 37.41Z" fill="#FFFFFF" opacity="0.56"/>
+        <path d="M-7.6 37.04 -9 31.56 -6.25 31.64Z" fill="url(#Sapphire-return)" opacity="0.73"/>
+        <path d="M-6.81 25.1 -9 31.56 -6.25 31.64Z" fill="url(#Sapphire-shade)" opacity="0.39"/>
+        <path d="M-7.6 37.04 -9 31.56 -8.43 31.58Z" fill="#FFFFFF" opacity="0.6"/>
+        <path d="M0 10.15 -4.23 14.56 -2.5 17.58Z" fill="url(#Sapphire-window)" opacity="0.55"/>
+        <path d="M-6.81 25.1 -4.23 14.56 -2.5 17.58Z" fill="url(#Sapphire-edge)" opacity="0.29"/>
+        <path d="M-4.23 14.56 -2.96 14.62 -2.5 17.58Z" fill="#FFFFFF" opacity="0.56"/>
         <g id="Sapphire-fire-7-facets">
           <path d="M-7.6 37.04 -6.81 25.1 -9 31.56Z" fill="#FFFFFF" opacity="0">
             <animate attributeName="opacity" values="0;0;0.2627;0.6106;0.1988;0;0;0" keyTimes="0;0.717;0.7431;0.7713;0.792;0.8195;0.851;1" dur="3.2s" repeatCount="indefinite"/>
@@ -3178,22 +3253,22 @@
     <!-- Amethyst · Chevron zoning -->
     <linearGradient id="Amethyst-return" x1="0.12" y1="0.05" x2="0.82" y2="0.92">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;.157 .184;-.04 -.119;-.19 -.137;-.07 .02;0 0" keyTimes="0;.29;.42;.65;.81;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;.085 .096;-.062 -.063;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#F0BCFF"/><stop offset="0.25" stop-color="#9C59F5"/><stop offset="0.54" stop-color="#8142D0"/><stop offset="0.56" stop-color="#582290"/><stop offset="1" stop-color="#321059"/>
     </linearGradient>
     <linearGradient id="Amethyst-mirror" x1="0.32" y1="0.96" x2="0.6" y2="0.06">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;.11 -.245;.09 .074;-.1 .218;-.055 -.128;0 0" keyTimes="0;.19;.39;.68;.87;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;.068 -.124;-.043 .073;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#211034"/><stop offset="0.2" stop-color="#321059"/><stop offset="0.34" stop-color="#582290"/><stop offset="0.36" stop-color="#9C59F5"/><stop offset="0.8" stop-color="#F0BCFF"/><stop offset="1" stop-color="#FFF2FC"/>
     </linearGradient>
     <linearGradient id="Amethyst-window" x1="0.13" y1="0.03" x2="0.88" y2="0.86">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;-.158 -.273;-.12 .04;.11 .227;.07 -.1;0 0" keyTimes="0;.24;.43;.61;.79;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;-.11 -.155;.061 .092;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#321059"/><stop offset="0.25" stop-color="#582290"/><stop offset="0.5" stop-color="#8142D0"/><stop offset="0.75" stop-color="#CA8CFC"/><stop offset="1" stop-color="#FFF2FC"/>
     </linearGradient>
     <linearGradient id="Amethyst-edge" x1="0.1" y1="0.96" x2="0.91" y2="0.02">
       <animateTransform attributeName="gradientTransform" type="translate" dur="3.2s" repeatCount="indefinite"
-        values="0 0;-.14 .135;.151 -.137;.073 -.11;-.095 .19;0 0" keyTimes="0;.14;.33;.51;.81;1" calcMode="spline" keySplines=".4 0 .42 1;.43 0 .48 1;.38 0 .44 1;.4 0 .51 1;.47 0 .5 1"/>
+        values="0 0;-.073 .086;.053 -.045;0 0" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1"/>
       <stop offset="0" stop-color="#9C59F5"/><stop offset="0.25" stop-color="#FFF2FC"/><stop offset="0.46" stop-color="#F0BCFF"/><stop offset="0.49" stop-color="#CA8CFC"/><stop offset="1" stop-color="#8142D0"/>
     </linearGradient>
     <linearGradient id="Amethyst-shade" x1="0" y1="0.15" x2="0.73" y2="0.89"><stop offset="0" stop-color="#8142D0"/><stop offset="0.5" stop-color="#211034"/><stop offset="1" stop-color="#582290"/></linearGradient>
@@ -3235,6 +3310,7 @@
     <clipPath id="Amethyst-shape"><path d="M0 0 12.9 26.5 12.5 38.4 1.6 51.7 -10.85 42.7 -11.7 25.4Z"/></clipPath>
     <clipPath id="Amethyst-face"><path d="M0 10.2 8.4 28.9 8 37.1 1.4 45.2 -7.6 40.65 -7.4 28.4Z"/></clipPath>
     <g id="Amethyst-cut" stroke-linejoin="round">
+      <animateTransform attributeName="transform" type="scale" values="1 1;.905 1;1.04 1;1 1" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1" dur="3.2s" repeatCount="indefinite"/>
       <path d="M0 0 12.9 26.5 12.5 38.4 1.6 51.7 -10.85 42.7 -11.7 25.4Z" fill="#8142D0" stroke="url(#Amethyst-ribbon)" stroke-width="2.56"/>
       <g clip-path="url(#Amethyst-shape)">
         <path d="M0 0 12.9 26.5 8.4 28.9 0 10.2Z" fill="url(#Amethyst-mirror)"/>
@@ -3305,8 +3381,7 @@
         <path d="M-11.7 25.4 -7.4 28.4" fill="none" stroke="#FFF2FC" stroke-width="0.22" stroke-opacity="0.81"/>
         <path d="M0 10.2 8.4 28.9 8 37.1 1.4 45.2 -7.6 40.65 -7.4 28.4Z" fill="url(#Amethyst-shade)"/>
         <g clip-path="url(#Amethyst-face)">
-          <g>
-              <animateTransform attributeName="transform" type="translate" values="0 0;1.66 .28;-1.42 -.41;0 0" keyTimes="0;.34;.74;1" calcMode="spline" keySplines=".42 0 .46 1;.39 0 .43 1;.46 0 .44 1" dur="3.2s" repeatCount="indefinite"/>
+          <g id="Amethyst-pavilion">
             <path d="M0 10.2 8.4 28.9 8 37.1 1.4 45.2 -7.6 40.65 -7.4 28.4Z" fill="url(#iris)"/>
             <path d="M0 10.2 -4.7 21.76 -0.1 23.5 0 10.2Z" fill="url(#zoning)"/>
             <path d="M0 10.2 5.2 21.7 -0.1 23.5 0 10.2Z" fill="url(#lavender)"/>
@@ -3499,7 +3574,22 @@
             </g>
           </g>
         </g>
-        <path d="M0 10.2 8.4 28.9 8 37.1 1.4 45.2 -7.6 40.65 -7.4 28.4Z" fill="none" stroke="#FFF2FC" stroke-width="0.29" stroke-opacity="0.73"/>
+        <path d="M8.4 28.9 5.24 16.6 3.93 22.13Z" fill="url(#Amethyst-window)" opacity="0.43"/>
+        <path d="M0 10.2 5.24 16.6 3.93 22.13Z" fill="url(#Amethyst-edge)" opacity="0.22"/>
+        <path d="M5.24 16.6 5.44 20.44 3.93 22.13Z" fill="#FFF2FC" opacity="0.46"/>
+        <path d="M8.4 28.9 10.29 32.23 6.04 34.81Z" fill="url(#Amethyst-mirror)" opacity="0.57"/>
+        <path d="M10.29 32.23 8.72 32.36 6.04 34.81Z" fill="#F0BCFF" opacity="0.46"/>
+        <path d="M1.4 45.2 5.75 42.98 0.96 42.46Z" fill="url(#Amethyst-return)" opacity="0.57"/>
+        <path d="M8 37.1 5.75 42.98 0.96 42.46Z" fill="url(#Amethyst-edge)" opacity="0.29"/>
+        <path d="M1.4 45.2 5.75 42.98 4.74 42.87Z" fill="#FFF2FC" opacity="0.6"/>
+        <path d="M1.4 45.2 -3.27 45.3 -5.57 39.91Z" fill="url(#Amethyst-window)" opacity="0.57"/>
+        <path d="M-7.6 40.65 -3.27 45.3 -5.57 39.91Z" fill="url(#Amethyst-shade)" opacity="0.29"/>
+        <path d="M-3.27 45.3 -3.07 43.73 -5.57 39.91Z" fill="#F0BCFF" opacity="0.46"/>
+        <path d="M-7.4 28.4 -9.27 34.34 -6.07 34.88Z" fill="url(#Amethyst-mirror)" opacity="0.57"/>
+        <path d="M-9.27 34.34 -8.01 33.41 -6.07 34.88Z" fill="#FFF2FC" opacity="0.46"/>
+        <path d="M-7.4 28.4 -5.2 17.35 -3.41 22.25Z" fill="url(#Amethyst-return)" opacity="0.43"/>
+        <path d="M0 10.2 -5.2 17.35 -3.41 22.25Z" fill="url(#Amethyst-shade)" opacity="0.22"/>
+        <path d="M-7.4 28.4 -5.2 17.35 -4.83 18.38Z" fill="#FFF2FC" opacity="0.6"/>
         <g id="Amethyst-fire-6-facets">
           <path d="M8.4 28.9 8 37.1 10.29 32.23Z" fill="#FFF2FC" opacity="0">
             <animate attributeName="opacity" values="0;0;0.3034;0.7052;0.2296;0;0;0" keyTimes="0;0.176;0.2025;0.2311;0.2522;0.28;0.312;1" dur="3.2s" repeatCount="indefinite"/>
@@ -3699,10 +3789,7 @@
       <path d="M0 0 12.9 26.5 12.5 38.4 1.6 51.7 -10.85 42.7 -11.7 25.4Z" fill="none" stroke="url(#Amethyst-silver)" stroke-width="0.48" stroke-opacity="0.97"/>
     </g>
     <g id="body" transform="translate(8.6 6.6) rotate(-27.5)">
-      <g>
-        <animateTransform attributeName="transform" type="scale" values="1 1;.905 1;1.04 1;1 1" keyTimes="0;.36;.8;1" calcMode="spline" keySplines=".42 0 .44 1;.45 0 .37 1;.38 0 .55 1" dur="3.2s" repeatCount="indefinite"/>
-        <use xlink:href="#Sapphire-cut"/>
-      </g>
+      <use xlink:href="#Sapphire-cut"/>
     </g>
     <g id="Arrow">
       <use xlink:href="#body"/>

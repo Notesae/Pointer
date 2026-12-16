@@ -14,10 +14,26 @@ __all__ = [
     "chunks",
     "native",
     "verify",
+    "verify_cut_motion",
     "verify_materials",
     "verify_reflections",
     "verify_tip",
 ]
+
+
+def verify_cut_motion(animation):
+    """The main stone has one shared pose. Only its lighting varies locally."""
+    geometry = [
+        track
+        for track in animation.tracks
+        if track.attr in {"transform", "d", "points", "x", "y"}
+    ]
+    if (
+        len(geometry) != 1
+        or geometry[0].attr != "transform"
+        or not geometry[0].node.get("id", "").endswith("-cut")
+    ):
+        raise ValueError("The table and crown must move together as a single cut")
 
 
 def verify_reflections(frame):
