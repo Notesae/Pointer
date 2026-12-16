@@ -79,6 +79,42 @@ def verify_cut_motion(animation):
     lateral = [x for x, _ in offsets]
     if max(lateral) - min(lateral) > 2 or correlation(bank, lateral) > -0.98:
         raise ValueError("The table must follow the body without sliding across it")
+    verify_fire(animation, cut, tracks[rim], bank, offsets)
+
+
+def verify_fire(animation, cut, rim, bank, offsets):
+    """Compare the visible fire against the actual motion of the exported cut."""
+    opacity = {}
+    for track in animation.tracks:
+        if track.attr in {"d", "transform"}:
+            continue
+        if track.times != rim.times or track.duration != rim.duration:
+            raise ValueError("Light and geometry must use the same poses")
+        if track.points[0] != track.points[-1]:
+            raise ValueError("The reflection must close at the loop seam")
+        if track.attr == "opacity":
+            opacity[track.node] = track.points
+
+    # Use local facet positions so a moving silhouette with a fixed highlight
+    # cannot pass. Ignore the dark intervals between specular returns.
+    facets = []
+    for group in cut.findall(".//*[@data-bearing]"):
+        for path in group:
+            xs, ys = zip(*vertices(path), strict=True)
+            facets.append((mean(xs), mean(ys), opacity[path]))
+    visible = []
+    for i, rotation in enumerate(bank[:-1]):
+        total = sum(values[i][0] for _, _, values in facets)
+        if total < 0.75:
+            continue
+        x = sum(u * values[i][0] for u, _, values in facets) / total
+        y = sum(v * values[i][0] for _, v, values in facets) / total
+        visible.append((rotation, -offsets[i][1], x, y))
+    if len(visible) < (len(bank) - 1) / 2:
+        raise ValueError("Too few illuminated facets to follow the turn")
+    roll, pitch, x, y = zip(*visible, strict=True)
+    if correlation(roll, x) < 0.85 or correlation(pitch, y) < 0.85:
+        raise ValueError("The fire must follow both axes of the stone's turn")
 
 
 def verify_desktop_swing(frames):

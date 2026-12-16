@@ -46,12 +46,12 @@ FINISHES = {
 
 # Begin the preview at a distinct facet reflection in each stone's 96-frame loop.
 PREVIEW_START = {
-    "Ruby": 30,
-    "YellowDiamond": 44,
-    "Emerald": 65,
-    "Paraiba": 33,
-    "Sapphire": 77,
-    "Amethyst": 22,
+    "Ruby": 10,
+    "YellowDiamond": 32,
+    "Emerald": 64,
+    "Paraiba": 66,
+    "Sapphire": 44,
+    "Amethyst": 82,
 }
 
 # Order in HKCU\Control Panel\Cursors\Schemes. Times are in 1/60 s.

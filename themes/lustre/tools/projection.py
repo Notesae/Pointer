@@ -5,17 +5,35 @@ import re
 import xml.etree.ElementTree as ET
 from functools import cache
 from itertools import pairwise
+from statistics import mean
 
 SVG = "http://www.w3.org/2000/svg"
 NUMBER = re.compile(r"[-+]?(?:\d*\.\d+|\d+)")
 
 
 def pose(phase, bank):
-    # The raised table turns with the silhouette. Pitch peaks as the stone
-    # passes through the middle of the stroke, then eases back to level.
+    # Match the eased bank in the SVG. Pitch continues through each bank
+    # reversal so the two sides of the stroke present different facets.
     roll = math.radians(-2.4 * bank)
-    pitch = math.radians(16 * math.sin(math.pi * phase) ** 4)
+    angle = math.tau * phase
+    pitch = math.radians(8 * (1 - math.cos(angle - 0.38 * math.sin(angle))))
     return math.cos(roll), math.sin(roll), math.cos(pitch), math.sin(pitch)
+
+
+def local_light(bank, orientation):
+    """Transform a fixed light/view half-vector into the stone's tangent plane."""
+    # The source is 16 degrees towards the tip at rest. Undo the SVG bank,
+    # then the projected pitch and roll in reverse order.
+    cy, sy, cx, sx = orientation
+    angle = math.radians(bank)
+    tilt = math.radians(8)
+    x = -math.sin(tilt) * math.sin(angle)
+    y = -math.sin(tilt) * math.cos(angle)
+    z = math.cos(tilt)
+    y, z = cx * y + sx * z, cx * z - sx * y
+    x = cy * x - sy * z
+    # The elongated cut has steeper facets across its width than along it.
+    return x / math.sin(math.radians(15)), y / math.sin(tilt)
 
 
 def vertices(path):
@@ -49,10 +67,61 @@ def animate(node, attribute, samples, transform=None):
         track.set("type", transform)
 
 
+def reflect_facets(cut, lights):
+    """Sample each facet's angular response and the travel of its spectrum."""
+    aperture = math.sin(math.radians(float(cut.attrib["data-spread"])))
+    sweeps = {}
+    for group in cut.findall(".//*[@data-bearing]"):
+        angle = math.radians(float(group.attrib["data-bearing"]))
+        nx, ny = math.cos(angle), math.sin(angle)
+        samples = []
+        for x, y in lights:
+            # Along the normal the return peaks at alignment. Across it the
+            # same signed offset selects both the flash and the spectral split.
+            facing = x * nx + y * ny
+            strength = math.exp(-5 * (facing - 1) ** 2) if facing > 0 else 0
+            offset = max(-1, min(1, (y * nx - x * ny) / aperture))
+            samples.append((offset, strength))
+        name = group.attrib["id"].removesuffix("-facets")
+        sweeps[name] = [0.625 * offset for offset, _ in samples]
+        for path in group:
+            # Four interior samples between the two dark limits of the facet.
+            response = path.attrib.pop("data-response")
+            profile = [0, *map(float, response.split()), 0]
+            values = []
+            for offset, strength in samples:
+                position = (offset + 1) * (len(profile) - 1) / 2
+                i = min(int(position), len(profile) - 2)
+                value = profile[i] + (profile[i + 1] - profile[i]) * (position - i)
+                values.append(f"{strength * value:.3f}" if value and strength else "0")
+            animate(path, "opacity", values)
+
+    for node in cut.findall(".//*[@data-polish]"):
+        unlit = float(node.attrib["opacity"])
+        lit = float(node.attrib.pop("data-polish"))
+        focus = float(node.attrib.pop("data-focus", "9"))
+        if node.tag == f"{{{SVG}}}path":
+            xs, ys = zip(*vertices(node), strict=True)
+            angle = math.atan2(0.62 * (mean(ys) - 32), mean(xs))
+            nx, ny = math.cos(angle), math.sin(angle)
+        else:
+            # The sapphire's six-rayed star appears as the table tips forward.
+            nx, ny = 0, 1
+        values = []
+        for x, y in lights:
+            gloss = math.exp(-focus * ((x - nx) ** 2 + (y - ny) ** 2))
+            values.append(f"{unlit + (lit - unlit) * gloss:.3f}")
+        animate(node, "opacity", values)
+    return sweeps
+
+
 def project_cut(groups, gem, turn):
     cut = groups[f"{gem}-cut"]
-    phases = (i / 48 for i in range(48))
-    poses = [pose(t, turn.interpolate(t)[0]) for t in phases]
+    phases = [i / 48 for i in range(48)]
+    banks = [turn.interpolate(t)[0] for t in phases]
+    poses = [pose(t, bank) for t, bank in zip(phases, banks, strict=True)]
+    lights = [local_light(bank, p) for bank, p in zip(banks, poses, strict=True)]
+    sweeps = reflect_facets(cut, lights)
     rise = float(cut.attrib["data-crown-height"])
     rim = groups[f"{gem}-shape"][0]
     face = groups[f"{gem}-face"][0]
@@ -94,15 +163,29 @@ def project_cut(groups, gem, turn):
         animate(star, "transform", positions, "translate")
 
     for name, gradient in groups.items():
-        if not name.startswith(f"{gem}-fire-"):
+        if not name.startswith(f"{gem}-") or "data-travel" not in gradient.attrib:
             continue
-        # Carry the gradient with the facet while its own dispersion track plays.
+        dx, dy = map(float, gradient.attrib.pop("data-travel").split())
+        shifts = [f"{x * dx:.4f} {y * dy:.4f}" for x, y in lights]
+        animate(gradient, "gradientTransform", shifts, "translate")
+
+    for name, offsets in sweeps.items():
+        gradient = groups[name]
         x1, y1, x2, y2 = (float(gradient.attrib[k]) for k in ("x1", "y1", "x2", "y2"))
         z = height((x1 + x2) / 2, (y1 + y2) / 2)
-        for end, x, y in ((1, x1, y1), (2, x2, y2)):
-            points = trajectory(x, y, z)
-            animate(gradient, f"x{end}", [f"{u:.3f}" for u, _ in points])
-            animate(gradient, f"y{end}", [f"{v:.3f}" for _, v in points])
+        start, end = trajectory(x1, y1, z), trajectory(x2, y2, z)
+        # Disperse along the projected facet, never along a fixed screen axis.
+        for i, axis in enumerate("xy"):
+            shifts = [
+                (b[i] - a[i]) * offset
+                for a, b, offset in zip(start, end, offsets, strict=True)
+            ]
+            for n, points in enumerate((start, end), 1):
+                values = [
+                    f"{p[i] + shift:.3f}"
+                    for p, shift in zip(points, shifts, strict=True)
+                ]
+                animate(gradient, f"{axis}{n}", values)
 
     # A thin band below the girdle exposes the side facets as the stone tips.
     base = cut.find(f"{{{SVG}}}path")
