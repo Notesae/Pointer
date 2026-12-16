@@ -1,11 +1,10 @@
 """Compare Lustre materials and expose the shared Windows cursor checks."""
 
 import sys
-from itertools import combinations
+from itertools import combinations, groupby
 from pathlib import Path
 from statistics import correlation
 
-from motion import XLINK
 from PIL import ImageChops, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -18,34 +17,52 @@ __all__ = [
     "verify_cut_motion",
     "verify_materials",
     "verify_reflections",
-    "verify_text_stem",
+    "verify_text_cursor",
     "verify_tip",
 ]
 
 
 def verify_cut_motion(animation):
-    """The tip pivots a single cut containing both the crown and the table."""
+    """Roll the entire stone about its long axis with a fixed tip and length."""
     geometry = [
         track
         for track in animation.tracks
         if track.attr in {"transform", "d", "points", "x", "y"}
     ]
-    if [track.transform for track in geometry] != ["rotate", "scale"]:
+    if len(geometry) != 1 or geometry[0].transform != "scale":
         raise ValueError("The table and crown must move together as a single cut")
-    pivot, facets = geometry
+    roll = geometry[0]
+    cut = roll.node.get("id", "")
+    gem = cut.removesuffix("-cut")
+    clips = {node.get("clip-path") for node in roll.node.iter()}
+    required = {f"url(#{gem}-shape)", f"url(#{gem}-face)"}
+    if not cut.endswith("-cut") or not required <= clips:
+        raise ValueError("The moving cut must contain both the crown and the table")
     if (
-        not pivot.node.get("id", "").endswith("-cut")
-        or len(pivot.node) != 1
-        or pivot.node[0].get(f"{{{XLINK}}}href") != f"#{facets.node.get('id')}"
+        not roll.curves
+        or roll.points[0] != roll.points[-1]
+        or any(width <= 0 or length != 1 for width, length in roll.points)
     ):
-        raise ValueError("The pointer pivot must carry the complete facet group")
+        raise ValueError("The stone must ease through a closed roll at constant length")
 
 
-def verify_text_stem(frame):
-    """Keep the 32px I-beam on the same two columns through the text line."""
-    stem = frame.getchannel("A").crop((0, 10, 32, 22))
-    mask = stem.point([0] * 128 + [255] * 128)
-    if mask.getbbox() != (15, 0, 17, 12) or mask.histogram()[255] != 24:
+def verify_text_cursor(frame):
+    """Keep the crystal clear of its socket and the stem on the insertion point."""
+    mask = frame.getchannel("A").point([0] * 128 + [255] * 128)
+    size = frame.width
+    center = size // 2
+    axis = (
+        bool(mask.getpixel((center - 1, y)) or mask.getpixel((center, y)))
+        for y in range(center)
+    )
+    # Top margin, crystal, air gap, then a continuous seat and stem.
+    if [solid for solid, _ in groupby(axis)] != [False, True, False, True]:
+        raise ValueError(f"The crystal needs space above its seat at {size}px")
+
+    stem = mask.crop((0, center, size, center + 3 * size // 16))
+    half = 1 if size == 32 else 2
+    bounds = (center - half, 0, center + half, stem.height)
+    if stem.getbbox() != bounds or stem.histogram()[255] != 2 * half * stem.height:
         raise ValueError("The text stem moved or obscured the surrounding letters")
 
 
