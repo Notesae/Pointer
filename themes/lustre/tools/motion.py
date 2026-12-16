@@ -9,12 +9,11 @@ from itertools import pairwise
 
 import resvg_py
 from PIL import Image
+from projection import NUMBER, SVG, project_cut
 
-SVG = "http://www.w3.org/2000/svg"
 XLINK = "http://www.w3.org/1999/xlink"
 ET.register_namespace("", SVG)
 ET.register_namespace("xlink", XLINK)
-NUMBER = re.compile(r"[-+]?(?:\d*\.\d+|\d+)")
 REFERENCE = re.compile(r"(?:url\(#|href=\"#)([\w-]+)")
 
 # Shared edges and functional glyphs use the master's blue palette.
@@ -50,6 +49,8 @@ def artwork(master, gem, role, period):
                 collect(groups[ref])
 
     collect(groups[role])
+    if f"{gem}-cut" in needed and "data-crown-height" in groups[f"{gem}-cut"].attrib:
+        project_cut(groups, gem)
     root = ET.Element(f"{{{SVG}}}svg", width="64", height="64", viewBox="0 0 64 64")
     ET.SubElement(root, f"{{{SVG}}}title").text = f"Lustre · {gem} · {role}"
     defs = ET.SubElement(root, f"{{{SVG}}}defs")

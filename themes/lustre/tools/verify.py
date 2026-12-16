@@ -1,11 +1,12 @@
 """Compare Lustre materials and expose the shared Windows cursor checks."""
 
 import sys
-from itertools import combinations, groupby
+from itertools import combinations, groupby, pairwise
 from pathlib import Path
-from statistics import correlation
+from statistics import correlation, mean
 
 from PIL import ImageChops, ImageFilter
+from projection import SVG, vertices
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from windows_cursor_verify import chunks, native, verify
@@ -23,27 +24,50 @@ __all__ = [
 
 
 def verify_cut_motion(animation):
-    """Roll the entire stone about its long axis with a fixed tip and length."""
-    geometry = [
-        track
-        for track in animation.tracks
-        if track.attr in {"transform", "d", "points", "x", "y"}
-    ]
-    if len(geometry) != 1 or geometry[0].transform != "scale":
-        raise ValueError("The table and crown must move together as a single cut")
-    roll = geometry[0]
-    cut = roll.node.get("id", "")
-    gem = cut.removesuffix("-cut")
-    clips = {node.get("clip-path") for node in roll.node.iter()}
-    required = {f"url(#{gem}-shape)", f"url(#{gem}-face)"}
-    if not cut.endswith("-cut") or not required <= clips:
-        raise ValueError("The moving cut must contain both the crown and the table")
-    if (
-        not roll.curves
-        or roll.points[0] != roll.points[-1]
-        or any(width <= 0 or length != 1 for width, length in roll.points)
-    ):
-        raise ValueError("The stone must ease through a closed roll at constant length")
+    """Check the projected cut for fixed contact, shared edges and a two-axis turn."""
+    cut = animation.root.find(".//*[@data-crown-height]")
+    if cut is None:
+        raise ValueError("The stone needs a raised table")
+    gem = cut.attrib["id"].removesuffix("-cut")
+    crown = cut.find(f".//*[@clip-path='url(#{gem}-shape)']")
+    rim = animation.root.find(f".//*[@id='{gem}-shape']")[0]
+    table = animation.root.find(f".//*[@id='{gem}-face']")[0]
+    tracks = {t.node: t for t in animation.tracks if t.attr == "d"}
+    transforms = {
+        (t.node.get("id"), t.transform)
+        for t in animation.tracks
+        if t.attr == "transform"
+    }
+    allowed = {(cut.attrib["id"], "rotate"), (f"{gem}-star", "translate")}
+    if not transforms <= allowed:
+        raise ValueError("The cut cannot stretch or move its facets separately")
+
+    # A vertex shared by the table, its clip and its neighbours must coincide
+    # at every pose, including the seam between loops.
+    shared = {}
+    for path in [rim, table, *crown.iter(f"{{{SVG}}}path")]:
+        track = tracks.get(path)
+        if not track or track.points[0] != track.points[-1]:
+            raise ValueError("Every facet must follow a closed path")
+        for i, vertex in enumerate(vertices(path)):
+            positions = [frame[2 * i : 2 * i + 2] for frame in track.points]
+            if shared.setdefault(vertex, positions) != positions:
+                raise ValueError(f"Detached facet at {vertex}")
+
+    # The table's centre relative to the girdle sweeps out an area. A width
+    # pulse or a single-axis slide traces a line with zero enclosed area.
+    offsets = []
+    widths = []
+    for outer, inner in zip(tracks[rim].points, tracks[table].points, strict=True):
+        if outer[:2] != (0, 0):
+            raise ValueError("The tip must stay at the origin")
+        widths.append(max(outer[::2]) - min(outer[::2]))
+        offsets.append(
+            (mean(inner[::2]) - mean(outer[::2]), mean(inner[1::2]) - mean(outer[1::2]))
+        )
+    area = abs(sum(x * v - y * u for (x, y), (u, v) in pairwise(offsets))) / 2
+    if area < 3 or min(widths) < 0.93 * max(widths):
+        raise ValueError("Expected a two-axis turn with less than 7% foreshortening")
 
 
 def verify_text_cursor(frame):

@@ -189,10 +189,10 @@
     </linearGradient>
     <clipPath id="Ruby-shape"><path d="M0 0 10.9 23.3 12.45 34.7 9.3 45.3 2.9 50.8 -6.4 48 -11.9 40 -11.7 30 -9.4 21.36Z"/></clipPath>
     <clipPath id="Ruby-face"><path d="M0 10.15 7.14 26.13 8.15 33.95 6.09 41.23 1.9 45 -4.19 43.08 -7.79 37.59 -7.66 30.73 -6.16 24.8Z"/></clipPath>
-    <g id="Ruby-cut" stroke-linejoin="round">
-      <animateTransform attributeName="transform" type="scale" values="1 1;.936 1;.836 1;.936 1;1.036 1;1 1"
-        keyTimes="0;.11;.36;.61;.86;1" calcMode="spline" dur="3.2s" repeatCount="indefinite"
-        keySplines=".333 .278 .667 .64;.333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .374"/>
+    <g id="Ruby-cut" stroke-linejoin="round" data-crown-height="6.7">
+      <animateTransform attributeName="transform" type="rotate" values="0;-1.35;0;1.35;0"
+        dur="3.2s" calcMode="spline" repeatCount="indefinite"
+        keySplines=".333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .476"/>
       <path d="M0 0 10.9 23.3 12.45 34.7 9.3 45.3 2.9 50.8 -6.4 48 -11.9 40 -11.7 30 -9.4 21.36Z" fill="#C41043" stroke="url(#Ruby-ribbon)" stroke-width="2.56"/>
       <g clip-path="url(#Ruby-shape)">
         <path d="M0 0 10.9 23.3 7.14 26.13 0 10.15Z" fill="url(#Ruby-mirror)"/>
@@ -605,14 +605,6 @@
         <path d="M0 10.15 -3.82 14.37 -2.1 18.18Z" fill="url(#Ruby-return)" opacity="0.55"/>
         <path d="M-6.16 24.8 -3.82 14.37 -2.1 18.18Z" fill="url(#Ruby-edge)" opacity="0.29"/>
         <path d="M0 10.15 -3.82 14.37 -3.46 15.17Z" fill="#FFF7E8" opacity="0.6"/>
-        <g opacity=".168">
-          <animate attributeName="opacity" values=".168;.405;.774;.405;.036;.168" keyTimes="0;.11;.36;.61;.86;1"
-            dur="3.2s" calcMode="spline" repeatCount="indefinite"
-            keySplines=".333 .278 .667 .64;.333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .374"/>
-          <path d="M-9.4 21.36 -6.82 20.82 -9.12 29.46Z M-11.7 30 -9.12 29.46 -9.32 39.46Z M-11.9 40 -9.32 39.46 -3.82 47.46Z M-6.4 48 -3.82 47.46 2.9 50.8Z" fill="url(#Ruby-shade)"/>
-          <path d="M-9.4 21.36 0 0 -6.82 20.82Z M-11.7 30 -6.82 20.82 -9.12 29.46Z M-11.9 40 -9.12 29.46 -9.32 39.46Z M-6.4 48 -9.32 39.46 -3.82 47.46Z" fill="url(#Ruby-mirror)"/>
-          <path d="M0 0 -6.82 20.82 -9.12 29.46 -9.32 39.46 -3.82 47.46 2.9 50.8" fill="none" stroke="url(#Ruby-silver)" stroke-width=".39"/>
-        </g>
         <g id="Ruby-fire-7-facets">
           <path d="M-7.66 30.73 -7.79 37.59 -9.6 34.56Z" fill="#FFF7E8" opacity="0">
             <animate attributeName="opacity" values="0;0;0.3034;0.7052;0.2296;0;0;0" keyTimes="0;0.263;0.2887;0.3165;0.3369;0.364;0.395;1" dur="3.2s" repeatCount="indefinite"/>
@@ -913,10 +905,10 @@
     </linearGradient>
     <clipPath id="YellowDiamond-shape"><path d="M0 0 13 28.3 10.2 42.6 1.5 52 -9.9 43.8 -11.8 30.8 -8.6 19.5Z"/></clipPath>
     <clipPath id="YellowDiamond-face"><path d="M0 10.15 8.52 29.56 6.68 39.37 0.98 45.82 -6.48 40.2 -7.73 31.28 -5.63 23.53Z"/></clipPath>
-    <g id="YellowDiamond-cut" stroke-linejoin="round">
-      <animateTransform attributeName="transform" type="scale" values="1 1;.936 1;.836 1;.936 1;1.036 1;1 1"
-        keyTimes="0;.11;.36;.61;.86;1" calcMode="spline" dur="3.2s" repeatCount="indefinite"
-        keySplines=".333 .278 .667 .64;.333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .374"/>
+    <g id="YellowDiamond-cut" stroke-linejoin="round" data-crown-height="6.55">
+      <animateTransform attributeName="transform" type="rotate" values="0;-1.35;0;1.35;0"
+        dur="3.2s" calcMode="spline" repeatCount="indefinite"
+        keySplines=".333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .476"/>
       <path d="M0 0 13 28.3 10.2 42.6 1.5 52 -9.9 43.8 -11.8 30.8 -8.6 19.5Z" fill="#DA9012" stroke="url(#YellowDiamond-ribbon)" stroke-width="2.56"/>
       <g clip-path="url(#YellowDiamond-shape)">
         <path d="M0 0 13 28.3 8.52 29.56 0 10.15Z" fill="url(#YellowDiamond-mirror)"/>
@@ -1364,14 +1356,6 @@
         <path d="M0 10.15 -3.5 13.6 -1.97 17.84Z" fill="url(#YellowDiamond-window)" opacity="0.55"/>
         <path d="M-5.63 23.53 -3.5 13.6 -1.97 17.84Z" fill="url(#YellowDiamond-edge)" opacity="0.29"/>
         <path d="M-3.5 13.6 -2.42 14.18 -1.97 17.84Z" fill="#FFFFFA" opacity="0.56"/>
-        <g opacity=".168">
-          <animate attributeName="opacity" values=".168;.405;.774;.405;.036;.168" keyTimes="0;.11;.36;.61;.86;1"
-            dur="3.2s" calcMode="spline" repeatCount="indefinite"
-            keySplines=".333 .278 .667 .64;.333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .374"/>
-          <path d="M-8.6 19.5 -6.02 18.96 -9.22 30.26Z M-11.8 30.8 -9.22 30.26 -7.32 43.26Z M-9.9 43.8 -7.32 43.26 1.5 52Z" fill="url(#YellowDiamond-shade)"/>
-          <path d="M-8.6 19.5 0 0 -6.02 18.96Z M-11.8 30.8 -6.02 18.96 -9.22 30.26Z M-9.9 43.8 -9.22 30.26 -7.32 43.26Z" fill="url(#YellowDiamond-mirror)"/>
-          <path d="M0 0 -6.02 18.96 -9.22 30.26 -7.32 43.26 1.5 52" fill="none" stroke="url(#YellowDiamond-silver)" stroke-width=".39"/>
-        </g>
         <g id="YellowDiamond-fire-10-facets">
           <path d="M0.98 45.82 -6.48 40.2 -2.92 45.61Z" fill="#FFFFFA" opacity="0">
             <animate attributeName="opacity" values="0;0;0.2701;0.6278;0.2044;0;0;0" keyTimes="0;0.052;0.0731;0.0957;0.1125;0.1346;0.16;1" dur="3.2s" repeatCount="indefinite"/>
@@ -1709,10 +1693,10 @@
     </linearGradient>
     <clipPath id="Emerald-shape"><path d="M0 0 11.3 22.7 11.3 40 6.2 48.3 -5.6 48.3 -11.4 43.1 -11.4 25.2Z"/></clipPath>
     <clipPath id="Emerald-face"><path d="M0 10.15 7.4 25.72 7.4 37.59 4.06 43.28 -3.67 43.28 -7.47 39.72 -7.47 27.44Z"/></clipPath>
-    <g id="Emerald-cut" stroke-linejoin="round">
-      <animateTransform attributeName="transform" type="scale" values="1 1;.936 1;.836 1;.936 1;1.036 1;1 1"
-        keyTimes="0;.11;.36;.61;.86;1" calcMode="spline" dur="3.2s" repeatCount="indefinite"
-        keySplines=".333 .278 .667 .64;.333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .374"/>
+    <g id="Emerald-cut" stroke-linejoin="round" data-crown-height="5.5">
+      <animateTransform attributeName="transform" type="rotate" values="0;-1.35;0;1.35;0"
+        dur="3.2s" calcMode="spline" repeatCount="indefinite"
+        keySplines=".333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .476"/>
       <path d="M0 0 11.3 22.7 11.3 40 6.2 48.3 -5.6 48.3 -11.4 43.1 -11.4 25.2Z" fill="#00845F" stroke="url(#Emerald-ribbon)" stroke-width="2.56"/>
       <g clip-path="url(#Emerald-shape)">
         <path d="M0 0 11.3 22.7 10.09 23.64 0 3.15Z" fill="url(#Emerald-shade)"/>
@@ -1965,14 +1949,6 @@
             </path>
           </g>
         </g>
-        <g opacity=".168">
-          <animate attributeName="opacity" values=".168;.405;.774;.405;.036;.168" keyTimes="0;.11;.36;.61;.86;1"
-            dur="3.2s" calcMode="spline" repeatCount="indefinite"
-            keySplines=".333 .278 .667 .64;.333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .374"/>
-          <path d="M-11.4 25.2 -8.82 24.66 -8.82 42.56Z M-11.4 43.1 -8.82 42.56 -3.02 47.76Z M-5.6 48.3 -3.02 47.76 6.2 48.3Z" fill="url(#Emerald-shade)"/>
-          <path d="M-11.4 25.2 0 0 -8.82 24.66Z M-11.4 43.1 -8.82 24.66 -8.82 42.56Z M-5.6 48.3 -8.82 42.56 -3.02 47.76Z" fill="url(#Emerald-mirror)"/>
-          <path d="M0 0 -8.82 24.66 -8.82 42.56 -3.02 47.76 6.2 48.3" fill="none" stroke="url(#Emerald-silver)" stroke-width=".39"/>
-        </g>
         <g id="Emerald-fire-7-facets">
           <path d="M9.09 40.9 7.58 46.06 6.68 44.87Z" fill="#F1FFF4" opacity="0">
             <animate attributeName="opacity" values="0;0;0.333;0.774;0.252;0;0;0" keyTimes="0;0.607;0.6398;0.675;0.7011;0.7355;0.775;1" dur="3.2s" repeatCount="indefinite"/>
@@ -2152,10 +2128,10 @@
     </linearGradient>
     <clipPath id="Paraiba-shape"><path d="M0 0 9.5 19.6 12.4 30.5 12.1 40.1 7.7 47.6 1.1 50.5 -7.1 47.3 -11.3 41.4 -12.2 30.4 -9.1 20.7Z"/></clipPath>
     <clipPath id="Paraiba-face"><path d="M0 8.5 7.6 23.9 9 32.4 8.15 39.7 5.2 44.6 0.8 46.3 -4.65 44.4 -7.7 40.1 -8.3 32.6 -7.3 24.1Z"/></clipPath>
-    <g id="Paraiba-cut" stroke-linejoin="round">
-      <animateTransform attributeName="transform" type="scale" values="1 1;.936 1;.836 1;.936 1;1.036 1;1 1"
-        keyTimes="0;.11;.36;.61;.86;1" calcMode="spline" dur="3.2s" repeatCount="indefinite"
-        keySplines=".333 .278 .667 .64;.333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .374"/>
+    <g id="Paraiba-cut" stroke-linejoin="round" data-crown-height="4.75">
+      <animateTransform attributeName="transform" type="rotate" values="0;-1.35;0;1.35;0"
+        dur="3.2s" calcMode="spline" repeatCount="indefinite"
+        keySplines=".333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .476"/>
       <path d="M0 0 9.5 19.6 12.4 30.5 12.1 40.1 7.7 47.6 1.1 50.5 -7.1 47.3 -11.3 41.4 -12.2 30.4 -9.1 20.7Z" fill="#00AFBC" stroke="url(#Paraiba-ribbon)" stroke-width="2.56"/>
       <g clip-path="url(#Paraiba-shape)">
         <path d="M0 0 9.5 19.6 7.6 23.9 0 8.5Z" fill="url(#Paraiba-mirror)"/>
@@ -2394,14 +2370,6 @@
         <path d="M-7.3 24.1 -4.45 14.44 -3.64 18.15Z" fill="url(#Paraiba-window)" opacity="0.43"/>
         <path d="M0 8.5 -4.45 14.44 -3.64 18.15Z" fill="url(#Paraiba-shade)" opacity="0.22"/>
         <path d="M-4.45 14.44 -4.74 17.27 -3.64 18.15Z" fill="#B4FFED" opacity="0.46"/>
-        <g opacity=".168">
-          <animate attributeName="opacity" values=".168;.405;.774;.405;.036;.168" keyTimes="0;.11;.36;.61;.86;1"
-            dur="3.2s" calcMode="spline" repeatCount="indefinite"
-            keySplines=".333 .278 .667 .64;.333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .374"/>
-          <path d="M-9.1 20.7 -6.52 20.16 -9.62 29.86Z M-12.2 30.4 -9.62 29.86 -8.72 40.86Z M-11.3 41.4 -8.72 40.86 -4.52 46.76Z M-7.1 47.3 -4.52 46.76 1.1 50.5Z" fill="url(#Paraiba-shade)"/>
-          <path d="M-9.1 20.7 0 0 -6.52 20.16Z M-12.2 30.4 -6.52 20.16 -9.62 29.86Z M-11.3 41.4 -9.62 29.86 -8.72 40.86Z M-7.1 47.3 -8.72 40.86 -4.52 46.76Z" fill="url(#Paraiba-mirror)"/>
-          <path d="M0 0 -6.52 20.16 -9.62 29.86 -8.72 40.86 -4.52 46.76 1.1 50.5" fill="none" stroke="url(#Paraiba-silver)" stroke-width=".39"/>
-        </g>
         <g id="Paraiba-fire-4-facets">
           <path d="M8.15 39.7 5.2 44.6 8.35 42.61Z" fill="#F7FFFF" opacity="0">
             <animate attributeName="opacity" values="0;0;0.2997;0.6966;0.2268;0;0;0" keyTimes="0;0.289;0.3159;0.3449;0.3663;0.3946;0.427;1" dur="3.2s" repeatCount="indefinite"/>
@@ -2726,10 +2694,10 @@
     </linearGradient>
     <clipPath id="Sapphire-shape"><path d="M0 0 12.3 26.5 11.4 39.3 3.7 50.5 -8 46.2 -11.6 39.2 -10.4 21.8Z"/></clipPath>
     <clipPath id="Sapphire-face"><path d="M0 10.15 8.06 28.33 7.47 37.11 2.42 44.79 -5.24 41.84 -7.6 37.04 -6.81 25.1Z"/></clipPath>
-    <g id="Sapphire-cut" stroke-linejoin="round">
-      <animateTransform attributeName="transform" type="scale" values="1 1;.936 1;.836 1;.936 1;1.036 1;1 1"
-        keyTimes="0;.11;.36;.61;.86;1" calcMode="spline" dur="3.2s" repeatCount="indefinite"
-        keySplines=".333 .278 .667 .64;.333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .374"/>
+    <g id="Sapphire-cut" stroke-linejoin="round" data-crown-height="6.12">
+      <animateTransform attributeName="transform" type="rotate" values="0;-1.35;0;1.35;0"
+        dur="3.2s" calcMode="spline" repeatCount="indefinite"
+        keySplines=".333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .476"/>
       <path d="M0 0 12.3 26.5 11.4 39.3 3.7 50.5 -8 46.2 -11.6 39.2 -10.4 21.8Z" fill="#1C52CF" stroke="url(#Sapphire-ribbon)" stroke-width="2.56"/>
       <g clip-path="url(#Sapphire-shape)">
         <path d="M0 0 12.3 26.5 8.06 28.33 0 10.15Z" fill="url(#Sapphire-mirror)"/>
@@ -2855,7 +2823,7 @@
               <animate attributeName="opacity" values="0.01;0.01;0.7;0.01;0.01" keyTimes="0;0.26;0.36;0.47;1" dur="3.2s" repeatCount="indefinite"/>
             </path>
             <path d="M0 10.15 8.06 28.33 7.47 37.11 2.42 44.79 -5.24 41.84 -7.6 37.04 -6.81 25.1Z" fill="#092B97" opacity="0.16"/>
-            <g transform="translate(-.2 32.2)" opacity=".26">
+            <g id="Sapphire-star" transform="translate(-.2 32.2)" opacity=".26">
                 <animate attributeName="opacity" values=".26;.16;.88;.24;.13;.6;.26" keyTimes="0;.16;.31;.41;.53;.71;1" dur="3.2s" repeatCount="indefinite"/>
                 <use xlink:href="#asterism" transform="rotate(9) scale(1.27 1.55)"/>
             </g>
@@ -3072,14 +3040,6 @@
         <path d="M0 10.15 -4.23 14.56 -2.5 17.58Z" fill="url(#Sapphire-window)" opacity="0.55"/>
         <path d="M-6.81 25.1 -4.23 14.56 -2.5 17.58Z" fill="url(#Sapphire-edge)" opacity="0.29"/>
         <path d="M-4.23 14.56 -2.96 14.62 -2.5 17.58Z" fill="#FFFFFF" opacity="0.56"/>
-        <g opacity=".168">
-          <animate attributeName="opacity" values=".168;.405;.774;.405;.036;.168" keyTimes="0;.11;.36;.61;.86;1"
-            dur="3.2s" calcMode="spline" repeatCount="indefinite"
-            keySplines=".333 .278 .667 .64;.333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .374"/>
-          <path d="M-10.4 21.8 -7.82 21.26 -9.02 38.66Z M-11.6 39.2 -9.02 38.66 -5.42 45.66Z M-8 46.2 -5.42 45.66 3.7 50.5Z" fill="url(#Sapphire-shade)"/>
-          <path d="M-10.4 21.8 0 0 -7.82 21.26Z M-11.6 39.2 -7.82 21.26 -9.02 38.66Z M-8 46.2 -9.02 38.66 -5.42 45.66Z" fill="url(#Sapphire-mirror)"/>
-          <path d="M0 0 -7.82 21.26 -9.02 38.66 -5.42 45.66 3.7 50.5" fill="none" stroke="url(#Sapphire-silver)" stroke-width=".39"/>
-        </g>
         <g id="Sapphire-fire-7-facets">
           <path d="M-7.6 37.04 -6.81 25.1 -9 31.56Z" fill="#FFFFFF" opacity="0">
             <animate attributeName="opacity" values="0;0;0.2627;0.6106;0.1988;0;0;0" keyTimes="0;0.717;0.7431;0.7713;0.792;0.8195;0.851;1" dur="3.2s" repeatCount="indefinite"/>
@@ -3359,10 +3319,10 @@
     </linearGradient>
     <clipPath id="Amethyst-shape"><path d="M0 0 12.9 26.5 12.5 38.4 1.6 51.7 -10.85 42.7 -11.7 25.4Z"/></clipPath>
     <clipPath id="Amethyst-face"><path d="M0 10.2 8.4 28.9 8 37.1 1.4 45.2 -7.6 40.65 -7.4 28.4Z"/></clipPath>
-    <g id="Amethyst-cut" stroke-linejoin="round">
-      <animateTransform attributeName="transform" type="scale" values="1 1;.936 1;.836 1;.936 1;1.036 1;1 1"
-        keyTimes="0;.11;.36;.61;.86;1" calcMode="spline" dur="3.2s" repeatCount="indefinite"
-        keySplines=".333 .278 .667 .64;.333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .374"/>
+    <g id="Amethyst-cut" stroke-linejoin="round" data-crown-height="6">
+      <animateTransform attributeName="transform" type="rotate" values="0;-1.35;0;1.35;0"
+        dur="3.2s" calcMode="spline" repeatCount="indefinite"
+        keySplines=".333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .476"/>
       <path d="M0 0 12.9 26.5 12.5 38.4 1.6 51.7 -10.85 42.7 -11.7 25.4Z" fill="#8142D0" stroke="url(#Amethyst-ribbon)" stroke-width="2.56"/>
       <g clip-path="url(#Amethyst-shape)">
         <path d="M0 0 12.9 26.5 8.4 28.9 0 10.2Z" fill="url(#Amethyst-mirror)"/>
@@ -3642,14 +3602,6 @@
         <path d="M-7.4 28.4 -5.2 17.35 -3.41 22.25Z" fill="url(#Amethyst-return)" opacity="0.43"/>
         <path d="M0 10.2 -5.2 17.35 -3.41 22.25Z" fill="url(#Amethyst-shade)" opacity="0.22"/>
         <path d="M-7.4 28.4 -5.2 17.35 -4.83 18.38Z" fill="#FFF2FC" opacity="0.6"/>
-        <g opacity=".168">
-          <animate attributeName="opacity" values=".168;.405;.774;.405;.036;.168" keyTimes="0;.11;.36;.61;.86;1"
-            dur="3.2s" calcMode="spline" repeatCount="indefinite"
-            keySplines=".333 .278 .667 .64;.333 .524 .667 1;.333 0 .667 .476;.333 .524 .667 1;.333 0 .667 .374"/>
-          <path d="M-11.7 25.4 -9.12 24.86 -8.27 42.16Z M-10.85 42.7 -8.27 42.16 1.6 51.7Z" fill="url(#Amethyst-shade)"/>
-          <path d="M-11.7 25.4 0 0 -9.12 24.86Z M-10.85 42.7 -9.12 24.86 -8.27 42.16Z" fill="url(#Amethyst-mirror)"/>
-          <path d="M0 0 -9.12 24.86 -8.27 42.16 1.6 51.7" fill="none" stroke="url(#Amethyst-silver)" stroke-width=".39"/>
-        </g>
         <g id="Amethyst-fire-6-facets">
           <path d="M8.4 28.9 8 37.1 10.29 32.23Z" fill="#FFF2FC" opacity="0">
             <animate attributeName="opacity" values="0;0;0.3034;0.7052;0.2296;0;0;0" keyTimes="0;0.176;0.2025;0.2311;0.2522;0.28;0.312;1" dur="3.2s" repeatCount="indefinite"/>
