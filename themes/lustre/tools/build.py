@@ -12,7 +12,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from motion import Animation, artwork
 from PIL import Image, ImageDraw, ImageFont
-from verify import verify, verify_materials, verify_tip
+from verify import verify, verify_materials, verify_reflections, verify_tip
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from windows_cursor import encode_ani, encode_cur
@@ -34,6 +34,16 @@ FINISHES = {
     "Paraiba": "水滴弧面 · 流动高光",
     "Sapphire": "弧形晶面 · 六线星光",
     "Amethyst": "斜切盾形 · 紫白色带",
+}
+
+# Begin the preview at a distinct facet reflection in each stone's 96-frame loop.
+PREVIEW_START = {
+    "Ruby": 30,
+    "YellowDiamond": 44,
+    "Emerald": 65,
+    "Paraiba": 33,
+    "Sapphire": 77,
+    "Amethyst": 22,
 }
 
 # Order in HKCU\Control Panel\Cursors\Schemes. Times are in 1/60 s.
@@ -102,6 +112,8 @@ def encode(svg, role, hero, detail=None):
         images = {
             n: supersampled.resize((n, n), Image.Resampling.LANCZOS) for n in SIZES
         }
+        for image in images.values():
+            verify_reflections(image)
         if role == "Arrow":
             verify_tip(images[32], hotspot(role, 32))
         if detail is not None and i * rate % 4 == 0:
@@ -163,7 +175,7 @@ def animated_preview(path, pages, rate):
         save_all=True,
         append_images=pages[1:],
         loop=0,
-        quality=94,
+        quality=96,
         method=4,
         duration=[b - a for a, b in itertools.pairwise(ticks)],
     )
@@ -218,7 +230,7 @@ def previews(folder, heroes, samples, demo, details):
     for k in range(count):
         page = base.copy()
         for j, gem in enumerate(GEMS):
-            icon = heroes[gem][(k + 9 * j + 4) % count]
+            icon = heroes[gem][(k + PREVIEW_START[gem]) % count]
             page.paste(icon, (67 + j % 3 * 288, 3 + j // 3 * 249), icon)
         for j, key in enumerate(DEMO):
             _, frames, delay = ROLES[key[1]]

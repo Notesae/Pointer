@@ -5,16 +5,34 @@ from itertools import combinations
 from pathlib import Path
 from statistics import correlation
 
-from PIL import ImageChops
+from PIL import ImageChops, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from windows_cursor_verify import chunks, native, verify
 
-__all__ = ["chunks", "native", "verify", "verify_materials", "verify_tip"]
+__all__ = [
+    "chunks",
+    "native",
+    "verify",
+    "verify_materials",
+    "verify_reflections",
+    "verify_tip",
+]
+
+
+def verify_reflections(frame):
+    """Reject detached pools of light beyond the antialiased stone edges."""
+    alpha = frame.getchannel("A")
+    solid = alpha.point([0] * 128 + [255] * 128)
+    # Allow two pixels for resampling. The old projected shadows peaked at 33–53.
+    margin = solid.filter(ImageFilter.MaxFilter(5))
+    outside = ImageChops.subtract(alpha, margin)
+    if outside.getextrema()[1] > 16:
+        raise ValueError(f"Stray light outside the {frame.width}px cursor silhouette")
 
 
 def verify_tip(frame, hotspot):
-    """Check the silhouette at desktop size, ignoring the translucent reflection."""
+    """Check the silhouette and click pixel at desktop size."""
     mask = frame.getchannel("A").point([0] * 128 + [255] * 128)
     left, top, right, _ = mask.getbbox()
     if (left, top) != hotspot or not mask.getpixel(hotspot):
