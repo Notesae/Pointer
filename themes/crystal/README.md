@@ -1,6 +1,6 @@
 # Crystal · 切面晶石
 
-**[下载 Windows 五色指针（ZIP）](dist/Crystal-Windows.zip?raw=true)** · [直接打开指针目录](cursors/)
+**[下载 Crystal 1.1 Windows 五色指针（ZIP）](dist/Crystal-Windows.zip?raw=true)** · [直接打开指针目录](cursors/)
 
 1. 完整解压 ZIP，打开 `Crystal` 文件夹，双击 `Install.cmd`。
 2. 在弹出的「鼠标属性 → 指针 → 方案」里选择喜欢的配色。名称以 `Animated` 结尾的是动态版，`Static` 是静态版。

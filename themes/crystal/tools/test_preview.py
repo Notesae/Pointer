@@ -7,11 +7,12 @@ from xml.etree import ElementTree
 
 import preview_motion
 import preview_roles
+import static_trace
 from components import CURSORS, POINTERS, hotspot
 from gemstones import GEMS, Cut, pavilion
+from optics import OUTLINE, TABLE
 from PIL import Image, ImageChops, ImageSequence, ImageStat
 from raster import render
-from static_trace import OUTLINE, TABLE
 
 
 class PreviewTests(unittest.TestCase):
@@ -32,8 +33,8 @@ preview_motion.document(0, 0)
         self.assertEqual(set(GEMS), {"IceBlue", "Mint", "Violet", "RosePink", "Amber"})
         self.assertEqual(len(pavilion(Cut.ZIRCON)), len(pavilion(Cut.BRILLIANT)) + 8)
         master = (preview_motion.OUT / "static-study-14.svg").read_text(encoding="utf-8")
-        self.assertIn(OUTLINE, master)
-        self.assertIn(TABLE, master)
+        self.assertIn(static_trace.OUTLINE, master)
+        self.assertIn(static_trace.TABLE, master)
         self.assertEqual(render(master, 32).size, (32, 32))
         self.assertEqual(preview_motion.PERIODS, [96, 48, 48, 36])
         cuts = set()
@@ -59,6 +60,28 @@ preview_motion.document(0, 0)
                 if role == "Arrow":
                     self.assertEqual(first, preview_motion.document(role, spec.frames - 1, color))
         self.assertEqual(len(cuts), len(GEMS))
+
+    def test_compact_pointer_and_fine_accents(self):
+        def alpha(role, frame):
+            return render(preview_motion.document(role, frame), 384).getchannel("A")
+
+        def footprint(channel):
+            small = channel.resize((32, 32), Image.Resampling.LANCZOS)
+            return small.point(lambda a: 255 if a >= 128 else 0).getbbox()
+
+        # The tip stays put when entering a link. Its three shards sit outside the gem.
+        self.assertEqual(hotspot("Hand", 32), hotspot("Arrow", 32))
+        for frame in range(0, 48, 6):
+            arrow = alpha("Arrow", 2 * frame)
+            left, top, right, bottom = footprint(arrow)
+            self.assertLessEqual(right - left, 21)
+            self.assertGreaterEqual(bottom - top, 18)
+            # Compare before resampling, when separate rays cannot affect neighbouring pixels.
+            self.assertIsNone(ImageChops.subtract(arrow, alpha("Hand", frame)).getbbox())
+            # Each resize stone fits a seven-pixel strip at standard scale.
+            box = footprint(alpha("SizeWE", frame))
+            self.assertLessEqual(box[3] - box[1], 7)
+            self.assertGreaterEqual(box[2] - box[0], 20)
 
     def test_dispersion_at_32_pixels(self):
         # Compare the same lighting with and without spectral returns.

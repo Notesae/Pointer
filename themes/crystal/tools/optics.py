@@ -4,9 +4,20 @@ import math
 from dataclasses import dataclass
 from functools import cache
 
-from components import CURSORS, POINTERS, component, group
-from gemstones import CROWN, CULET, GEMS, Facet, Gem, between, crown, pavilion
-from static_trace import OUTLINE, TABLE, polished_outline
+from components import CURSORS, POINTERS, component
+from gemstones import (
+    CROWN,
+    CULET,
+    GEMS,
+    GIRDLE,
+    Facet,
+    Gem,
+    between,
+    crown,
+    pavilion,
+    shade,
+)
+from static_trace import polished_outline
 
 PREVIEW_ROLES = ("Arrow", "Hand", "AppStarting", "Wait")
 PERIODS = [CURSORS[name].frames for name in PREVIEW_ROLES]
@@ -20,18 +31,6 @@ class Light:
     def flash(self, direction: float, width: float) -> float:
         cos = math.cos(math.tau * (self.angle - direction))
         return self.energy * max(0, cos) ** (22 / width**2)
-
-
-@cache
-def rgb(color):
-    return bytes.fromhex(color)
-
-
-def shade(palette, value):
-    value = max(0, min(6, value))
-    i = min(5, int(value))
-    a, b = rgb(palette[i]), rgb(palette[i + 1])
-    return "#" + bytes(round(x + (y - x) * (value - i)) for x, y in zip(a, b)).hex()
 
 
 def paint_face(face: Facet, gem: Gem, light: Light, index: int) -> str:
@@ -146,36 +145,54 @@ def scintillation(gem: Gem, light: Light) -> str:
     return "".join(pieces)
 
 
-SIDE = polished_outline(54)
-BEVEL = polished_outline(32)
+def girdle(inset=0):
+    return polished_outline(
+        inset, points=GIRDLE, center=CULET, trims=((42, 46), (42, 48), (36, 44), (70, 87))
+    )
 
 
-def stone(gem: Gem, phase: float, compact: bool) -> str:
+OUTLINE = girdle()
+TABLE = polished_outline(table=True, points=CROWN)
+SIDE = girdle(54)
+BEVEL = girdle(29)
+
+
+def stone(gem: Gem, phase: float, role: str) -> str:
     # Orthographic roll around the long axis through the tip. The raised
     # table and the recessed culet travel in opposite directions.
     t = min(phase / 0.91, 1)
     travel = t - 0.78 * math.sin(math.tau * t) / math.tau if t < 1 else 0
     arc = math.sin(math.tau * travel)
-    swing = arc * (6.8 + 3.3 * arc)
+    swing = arc * (6.5 + 1.5 * arc)
     roll = math.radians(arc * (38 + 10 * arc))
     foreshortening = 1 - 0.046 * min(0, arc) ** 2
     light = Light(0.5 + travel, 0.65 + 0.42 * math.sin(math.pi * travel))
-    normal = 48 * math.tan(roll)
+    normal = 41 * math.tan(roll)
     dx, dy = -0.592 * normal, 0.806 * normal
     table = tuple((x + dx, y + dy) for x, y in CROWN)
     faces = crown(gem.cut, table)
     reflections = pavilion(gem.cut, (CULET[0] - 1.75 * dx, CULET[1] - 1.75 * dy))
-    pivot = (
-        "translate(3 11) scale(.0365) translate(-63 -58)"
-        if compact
-        else "scale(.0650406504) translate(0 124)"
-    )
+    x, y = CURSORS[role].anchor
+    angle = 51 + swing
+    scale = 0.065
+    width = 0.91
+    if role == "UpArrow":
+        angle, width = 90 + 3 * arc, 0.84
+    elif role == "IBeam":
+        x, y = 32, 5.25 + 1.86 * math.cos(math.tau * phase)
+        angle, scale, width = 90 + 4.8 * arc, 0.020, 1.06
+    elif role == "No":
+        angle += 16 * math.sin(math.pi * phase) ** 2
+    elif role not in ("Arrow", "Hand"):
+        angle += 4
+    pivot = f"translate({x} {y:.3f}) rotate({angle:.4f}) scale({scale})"
     pieces = [
         polish(gem),
         (
-            f'<g transform="{pivot} translate(46 45) rotate({36.27 + swing:.4f}) '
-            f'scale({foreshortening:.5f} {math.cos(roll):.5f}) rotate(-36.27) translate(-46 -45)">'
+            f'<g transform="{pivot} '
+            f'scale({foreshortening:.5f} {width * math.cos(roll):.5f}) rotate(-36.27) translate(-54 -45)">'
         ),
+        f'<path d="{OUTLINE}" fill="none" stroke="#{gem.tones[0]}" stroke-width="14"/>',
         '<g clip-path="url(#bodyClip)">',
         f'<path d="{OUTLINE}" fill="url(#side)"/>',
     ]
@@ -184,7 +201,7 @@ def stone(gem: Gem, phase: float, compact: bool) -> str:
     pieces.append(f'<g transform="translate({dx:.3f} {dy:.3f})"><g clip-path="url(#tableClip)">')
     pieces.extend(paint_face(f, gem, light, i) for i, f in enumerate(reflections, len(faces)))
     pieces.append(dispersion(reflections, gem, light))
-    center = 480 + 380 * math.sin(math.tau * light.angle)
+    center = 422 + 292 * math.sin(math.tau * light.angle)
     pieces.append(f"""<linearGradient id="beam" gradientUnits="userSpaceOnUse"
         x1="{center - 150:.1f}" y1="250" x2="{center + 150:.1f}" y2="440">
         <stop stop-color="white" stop-opacity="0"/>
@@ -200,7 +217,7 @@ def stone(gem: Gem, phase: float, compact: bool) -> str:
         <path d="{BEVEL} {SIDE}" fill="url(#rim)" fill-rule="evenodd"/>
         <path d="{SIDE}" fill="none" stroke="white" stroke-width="3" opacity=".85"/>
         <g transform="translate({dx:.3f} {dy:.3f})">{scintillation(gem, light)}</g>
-        <path d="{OUTLINE}" fill="none" stroke="#{gem.tones[0]}" stroke-width="14"/>
+        <path d="{OUTLINE}" fill="none" stroke="#{gem.tones[0]}" stroke-width="10"/>
         </g></g>""")
     return "".join(pieces)
 
@@ -211,10 +228,8 @@ def document(role: str | int, frame: int, color: str = "IceBlue") -> str:
     count = CURSORS[role].frames
     phase = (frame % count) / count
     gem = GEMS[color]
-    body = stone(gem, phase, role not in ("Arrow", "Hand")) if role in POINTERS else ""
-    if role == "Hand":
-        body = group("translate(11 11) scale(.855) translate(-3 -11)", body)
-    if role != "Arrow":
+    body = stone(gem, phase, role) if role in POINTERS or role == "IBeam" else ""
+    if role not in ("Arrow", "UpArrow"):
         body += component(gem, role, phase)
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64">'

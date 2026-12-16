@@ -14,15 +14,16 @@ TA, TB, TC, TD = (260,170), (604,252), (733,518), (347,391)
 CORNER_TRIMS = ((54,58), (64,72), (88,122), (104,126))
 
 
-def polished_outline(inset=0, table=False):
+def polished_outline(inset=0, table=False, *, points=None, center=(490,365), trims=None):
     """以相切二次圆角连接轻微弯曲的长边；内侧亮棱复用同一几何，避免拐角断开。"""
     # 尖端处内缩量降为肩部的 18%，厚边沿长边渐收，避免形成厚重包头。
     vertices=[]
-    for i,(x,y) in enumerate((TA,TB,TC,TD) if table else (A,B,C,D)):
+    points = points or ((TA,TB,TC,TD) if table else (A,B,C,D))
+    for i,(x,y) in enumerate(points):
         local_inset=inset*(.18 if not table and i in (0,2) else 1)
-        vertices.append((x+(490-x)*local_inset/500,y+(365-y)*local_inset/500))
+        vertices.append((x+(center[0]-x)*local_inset/500,y+(center[1]-y)*local_inset/500))
     # 台面独立控制圆角与轻微边线弧度，填充和高光必须共用同一路径。
-    trims=((20,20),(15,15),(24,24),(17,17)) if table else CORNER_TRIMS
+    trims = trims or (((20,20),(15,15),(24,24),(17,17)) if table else CORNER_TRIMS)
     entry,exit_points=[],[]
     for i,(x,y) in enumerate(vertices):
         for side,(neighbor,target) in enumerate([(vertices[(i-1)%4],entry),(vertices[(i+1)%4],exit_points)]):

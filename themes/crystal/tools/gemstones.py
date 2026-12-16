@@ -2,13 +2,16 @@
 
 from dataclasses import dataclass
 from enum import Enum
+from functools import cache
 
-from static_trace import TA, TB, TC, TD, A, B, C, D
+from static_trace import A, B, D
 
 Point = tuple[float, float]
-GIRDLE = (A, B, C, D)
-CROWN = (TA, TB, TC, TD)
-CULET = (502, 347)
+# Preserve the tip and both shoulders. The back point sits closer to the
+# shoulder line, and the table and pavilion follow the new rear facets.
+GIRDLE = (A, B, (720, 533), D)
+CROWN = ((237, 155), (557, 241), (586, 432), (338, 381))
+CULET = (443, 316)
 
 
 class Cut(Enum):
@@ -69,6 +72,18 @@ GEMS = {
         0.87,
     ),
 }
+
+
+@cache
+def rgb(color):
+    return bytes.fromhex(color)
+
+
+def shade(palette, value):
+    value = max(0, min(6, value))
+    i = min(5, int(value))
+    a, b = rgb(palette[i]), rgb(palette[i + 1])
+    return "#" + bytes(round(x + (y - x) * (value - i)) for x, y in zip(a, b)).hex()
 
 
 def between(a: Point, b: Point, t=0.5) -> Point:
