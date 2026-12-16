@@ -17,6 +17,7 @@ from verify import (
     verify_cut_motion,
     verify_materials,
     verify_reflections,
+    verify_text_stem,
     verify_tip,
 )
 
@@ -124,6 +125,8 @@ def encode(svg, role, hero, detail=None):
             verify_reflections(image)
         if role == "Arrow":
             verify_tip(images[32], hotspot(role, 32))
+        elif role == "IBeam":
+            verify_text_stem(images[32])
         if detail is not None and i * rate % 4 == 0:
             large = supersampled.resize((128, 128), Image.Resampling.LANCZOS)
             detail.append((large, images[32]))

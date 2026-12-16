@@ -5,6 +5,7 @@ from itertools import combinations
 from pathlib import Path
 from statistics import correlation
 
+from motion import XLINK
 from PIL import ImageChops, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -17,23 +18,35 @@ __all__ = [
     "verify_cut_motion",
     "verify_materials",
     "verify_reflections",
+    "verify_text_stem",
     "verify_tip",
 ]
 
 
 def verify_cut_motion(animation):
-    """The main stone has one shared pose. Only its lighting varies locally."""
+    """The tip pivots a single cut containing both the crown and the table."""
     geometry = [
         track
         for track in animation.tracks
         if track.attr in {"transform", "d", "points", "x", "y"}
     ]
-    if (
-        len(geometry) != 1
-        or geometry[0].attr != "transform"
-        or not geometry[0].node.get("id", "").endswith("-cut")
-    ):
+    if [track.transform for track in geometry] != ["rotate", "scale"]:
         raise ValueError("The table and crown must move together as a single cut")
+    pivot, facets = geometry
+    if (
+        not pivot.node.get("id", "").endswith("-cut")
+        or len(pivot.node) != 1
+        or pivot.node[0].get(f"{{{XLINK}}}href") != f"#{facets.node.get('id')}"
+    ):
+        raise ValueError("The pointer pivot must carry the complete facet group")
+
+
+def verify_text_stem(frame):
+    """Keep the 32px I-beam on the same two columns through the text line."""
+    stem = frame.getchannel("A").crop((0, 10, 32, 22))
+    mask = stem.point([0] * 128 + [255] * 128)
+    if mask.getbbox() != (15, 0, 17, 12) or mask.histogram()[255] != 24:
+        raise ValueError("The text stem moved or obscured the surrounding letters")
 
 
 def verify_reflections(frame):
