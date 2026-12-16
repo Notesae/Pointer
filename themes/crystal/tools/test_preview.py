@@ -83,6 +83,41 @@ preview_motion.document(0, 0)
             self.assertLessEqual(box[3] - box[1], 7)
             self.assertGreaterEqual(box[2] - box[0], 20)
 
+    def test_volume_at_both_roll_extremes(self):
+        # At +48 and -28 degrees a flat sheet retains only 67% and 84%
+        # of the face-on area. Measure coverage after desktop resampling.
+        for color in GEMS:
+            frames = [
+                render(preview_motion.document("Arrow", frame, color), 384).getchannel("A")
+                for frame in (0, 31, 57)
+            ]
+            for size in preview_motion.SIZES:
+                with self.subTest(color=color, size=size):
+                    rest, right, left = [
+                        alpha.resize((size, size), Image.Resampling.LANCZOS) for alpha in frames
+                    ]
+                    area = sum(rest.tobytes())
+                    for turned in (right, left):
+                        self.assertGreater(sum(turned.tobytes()), 0.89 * area)
+                        self.assertGreaterEqual(turned.getpixel(hotspot("Arrow", size)), 128)
+                    delta = ImageChops.difference(right, left)
+                    self.assertGreater(sum(delta.tobytes()), 0.2 * area)
+
+    def test_pedestal_reflects_the_turn_without_sliding(self):
+        for color in GEMS:
+            feet = []
+            for frame in (31, 57):
+                beam = render(preview_motion.document("IBeam", frame, color), 384)
+                small = beam.resize((32, 32), Image.Resampling.LANCZOS)
+                feet.append(small.crop((10, 24, 22, 30)).convert("RGBa"))
+            with self.subTest(color=color):
+                outlines = [
+                    foot.getchannel("a").point(lambda a: 255 if a >= 128 else 0) for foot in feet
+                ]
+                self.assertEqual(outlines[0].tobytes(), outlines[1].tobytes())
+                change = ImageChops.difference(*feet)
+                self.assertGreater(sum(ImageStat.Stat(change).sum[:3]), 1000)
+
     def test_dispersion_at_32_pixels(self):
         # Compare the same lighting with and without spectral returns.
         def small(svg):

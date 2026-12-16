@@ -63,7 +63,7 @@ bash Install.sh --color pink --size 32 --theme-only
 
 ## Crystal · 切面晶石
 
-Crystal 1.1 收短了主石尾尖，侧转时能看到台面与底尖的反光交错。指向链接时，三枚晶片在尖端展开。选择文字时，一颗小宝石在细晶柱上方浮动。
+Crystal 1.2 的主石绕尖端侧转，依次露出抛光腰棱和下方的深色切面。指向链接时，三枚晶片在尖端展开。选择文字时，宝石悬在细晶柱上方，反光随它的转动掠过托口和八角底座。
 
 ![Crystal 的 17 种 Windows 动态指针](themes/crystal/preview/Components.webp)
 
