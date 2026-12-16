@@ -18,9 +18,7 @@ from gemstones import (
     crown,
     pavilion,
     shade,
-    steps,
 )
-from static_trace import polished_outline
 
 PREVIEW_ROLES = ("Arrow", "Hand", "AppStarting", "Wait")
 PERIODS = [CURSORS[name].frames for name in PREVIEW_ROLES]
@@ -36,7 +34,7 @@ class Light:
         return self.energy * max(0, cos) ** (22 / width**2)
 
 
-def paint_face(face: Facet, gem: Gem, light: Light, index: int) -> str:
+def paint_face(face: Facet, gem: Gem, light: Light, index: int, side: int) -> str:
     # Neighbouring planes return different parts of the same environment.
     direction = face.direction
     bias = math.sin(math.tau * direction + 0.42)
@@ -57,14 +55,15 @@ def paint_face(face: Facet, gem: Gem, light: Light, index: int) -> str:
     level = low + edge * (high - low)
     accent = 2.25 if index % 3 else -1.85
     coords = " ".join(f"{px:.1f},{py:.1f}" for px, py in vertices)
+    name = f"f{side}_{index}"
     return (
-        f'<linearGradient id="f{index}" gradientUnits="userSpaceOnUse" '
+        f'<linearGradient id="{name}" gradientUnits="userSpaceOnUse" '
         f'x1="{x:.1f}" y1="{y:.1f}" x2="{u:.1f}" y2="{v:.1f}">'
         f'<stop stop-color="{start}"/>'
         f'<stop offset="{edge:.3f}" stop-color="{shade(palette, level - 0.38)}"/>'
         f'<stop offset="{edge + 0.022:.3f}" stop-color="{shade(palette, level + accent)}"/>'
         f'<stop offset="1" stop-color="{end}"/></linearGradient>'
-        f'<polygon points="{coords}" fill="url(#f{index})"/>'
+        f'<polygon points="{coords}" fill="url(#{name})"/>'
     )
 
 
@@ -72,8 +71,6 @@ def paint_face(face: Facet, gem: Gem, light: Light, index: int) -> str:
 def polish(gem):
     dark, shadow, mid, base, bright, pale, white = gem.tones
     return f"""<defs>
-    <clipPath id="bodyClip"><path d="{OUTLINE}"/></clipPath>
-    <clipPath id="tableClip"><path d="{TABLE}"/></clipPath>
     <linearGradient id="side" x1="0" y1="0" x2=".7" y2="1">
       <stop stop-color="#{dark}"/><stop offset=".17" stop-color="#{bright}"/>
       <stop offset=".32" stop-color="#{shadow}"/><stop offset=".59" stop-color="#{dark}"/>
@@ -85,6 +82,11 @@ def polish(gem):
       <stop offset=".27" stop-color="#{bright}"/><stop offset=".48" stop-color="#{white}"/>
       <stop offset=".57" stop-color="#{mid}"/><stop offset=".72" stop-color="#{pale}"/>
       <stop offset=".88" stop-color="#{white}"/><stop offset="1" stop-color="#{bright}"/>
+    </linearGradient>
+    <linearGradient id="girdle" gradientUnits="userSpaceOnUse" x1="-48" x2="826" y1="0" y2="0">
+      <stop stop-color="#{bright}"/><stop offset=".24" stop-color="#{white}"/>
+      <stop offset=".48" stop-color="#{base}"/><stop offset=".63" stop-color="#{pale}"/>
+      <stop offset=".72" stop-color="#{white}"/><stop offset="1" stop-color="#{bright}"/>
     </linearGradient>
     <linearGradient id="glass" x1=".42" y1="0" x2=".16" y2="1">
       <stop stop-color="#{dark}" stop-opacity=".35"/>
@@ -123,21 +125,24 @@ def dispersion(faces: tuple[Facet, ...], gem: Gem, light: Light) -> str:
     return "".join(pieces)
 
 
-def scintillation(gem: Gem, light: Light) -> str:
+def scintillation(gem: Gem, light: Light, highlights) -> str:
     pieces = []
-    for i, (x, y) in enumerate(CROWN):
-        flash = light.flash(i / 4, gem.width)
-        strength = (0.09, 0.42, 0.3, 0.12)[i] + 1.08 * flash
-        rotation = (28, 146, 201, -32)[i]
-        fire = min(1, (0.13 + flash) * gem.fire * 1.65)
-        pieces.append(f"""<g transform="translate({x} {y}) rotate({rotation})" opacity="{fire:.3f}">
+    phase_offset = 0.033 * math.sin(math.tau * light.angle)
+    for i, (x, y), side, visibility in highlights:
+        flash = light.flash(i / 4 + phase_offset * side, gem.width)
+        strength = visibility * ((0.09, 0.36, 0.3, 0.16)[i] + 1.08 * flash)
+        # The refracted ray runs inward on its own crown.
+        rotation = math.degrees(math.atan2(-y, CENTER_X - x))
+        length = min(1, math.hypot(CENTER_X - x, y) / 205)
+        fire = min(1, visibility * (0.13 + flash) * gem.fire * 1.65)
+        pieces.append(f"""<g transform="translate({x} {y}) rotate({rotation:.2f}) scale({length:.3f} {side * length:.3f})" opacity="{fire:.3f}">
             <path d="M-15 0 L126 -42 L171 -26 L62 5 Z" fill="url(#spectrum)"/>
             <path d="M-34 2 L120 -4 L199 22 Z" fill="url(#spectrum)" opacity=".78"/>
             <path d="M-14 0 L161 -21 L113 -9 Z" fill="white"/>
         </g>""")
         # A tight core stays legible after resampling. All rays are body-clipped.
         scale = (0.77, 0.58, 1, 0.83)[i]
-        pieces.append(f"""<g transform="translate({x} {y}) rotate({i * 17 - 25}) scale({scale})" opacity="{min(1, strength):.3f}">
+        pieces.append(f"""<g transform="translate({x} {y}) rotate({i * 17 - 61}) scale({scale})" opacity="{min(1, strength):.3f}">
             <circle r="140" fill="url(#bloom)"/>
             <path d="M0 -160 Q4 -10 12 -7 L107 0 Q8 5 6 10 L0 160
                      Q-5 11 -11 7 L-107 0 Q-8 -5 -6 -10 Z" fill="white"/>
@@ -148,98 +153,143 @@ def scintillation(gem: Gem, light: Light) -> str:
     return "".join(pieces)
 
 
-def girdle(inset=0, points=GIRDLE):
-    return polished_outline(
-        inset, points=points, center=CULET, trims=((42, 46), (42, 48), (36, 44), (70, 87))
-    )
+# The long axis passes through the pointed end of the cursor. Heights are
+# in the same units as the outline, on either side of the shared girdle.
+AXIS = math.atan2(GIRDLE[2][1] - GIRDLE[0][1], GIRDLE[2][0] - GIRDLE[0][0])
+AX, AY = math.cos(AXIS), math.sin(AXIS)
+CENTER_X = AX * (CULET[0] - 54) + AY * (CULET[1] - 45)
+CROWN_HEIGHT = 130
+SUMMIT_HEIGHT = 172
 
 
-OUTLINE = girdle()
-TABLE = polished_outline(table=True, points=CROWN)
-SIDE = girdle(54)
-BEVEL = girdle(29)
+@dataclass(frozen=True)
+class Panel:
+    side: int
+    edge: int
+    corners: tuple[Point, ...]
+    facets: tuple[Facet, ...]
 
 
-def roll_offset(height: float, slope: float, inset: float = 0) -> Point:
-    # The enclosing transform scales the transverse axis by cos(roll),
-    # so a vertex at height z moves by z * sin(roll) on screen.
-    offset = height * slope + math.copysign(inset, slope)
-    return -0.592 * offset, 0.806 * offset
+def facing(a: Point, b: Point, c: Point) -> float:
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
 
 
-def shifted(point: Point, offset: Point) -> Point:
-    return point[0] + offset[0], point[1] + offset[1]
+def visible_panels(cut: Cut, roll: float) -> tuple[Panel, ...]:
+    cos, sin = math.cos(roll), math.sin(roll)
+
+    def project(p: Point, height: float) -> Point:
+        x, y = p[0] - 54, p[1] - 45
+        return AX * x + AY * y, (AX * y - AY * x) * cos + height * sin
+
+    girdle = tuple(project(p, 0) for p in GIRDLE)
+    panels = []
+    for side in (1, -1):
+        ring = tuple(project(p, side * CROWN_HEIGHT) for p in CROWN)
+        summit = project(CULET, side * SUMMIT_HEIGHT)
+        for i, a in enumerate(girdle):
+            j = (i + 1) % 4
+            b, p, q = girdle[j], ring[i], ring[j]
+            # Subdivision commutes with the orthographic projection. Cull
+            # the entire plane before cutting it to keep facets joined.
+            if side * facing(a, b, p) > 0.001:
+                panels.append(Panel(side, i, (a, b, q, p), crown(cut, ring, girdle, (i,))))
+            if side * facing(p, q, summit) > 0.001:
+                panels.append(Panel(side, i, (p, q, summit), pavilion(cut, summit, ring, (i,))))
+    return tuple(panels)
 
 
-def flank(gem: Gem, light: Light, slope: float, first_id: int) -> str:
-    if not slope:
-        return ""
+def outline(panels: tuple[Panel, ...]) -> str:
+    # The silhouette changes from the girdle to the crowns at grazing angles.
+    points = sorted({p for panel in panels for p in panel.corners})
+    hull = []
+    for chain in (points, reversed(points)):
+        half = []
+        for p in chain:
+            while len(half) >= 2 and facing(half[-2], half[-1], p) <= 0.001:
+                half.pop()
+            half.append(p)
+        hull.extend(half[:-1])
 
-    # Both points stay on the roll axis. The pavilion below the waist
-    # stays hidden until its projected depth exceeds the inward bevel.
-    index = 1 if slope > 0 else 3
-    shoulder = GIRDLE[index]
-    waist = shifted(shoulder, roll_offset(-56, slope))
-    depth, inset = 123, 28
-    exposed = abs(slope) * depth > inset
-    lower = shifted(waist, roll_offset(-depth, slope, inset)) if exposed else waist
-    points = list(GIRDLE)
-    points[index] = lower
-    outline = girdle(points=points)
-    girdle_faces, lower_faces = [], []
-    for i in (0, 2):
-        end = GIRDLE[i]
-        angle = (index + i) / 4
-        girdle_faces.append(Facet((end, shoulder, waist), 4.1, 1.7, angle + 0.45))
-        if gem.cut == Cut.STEP:
-            if exposed:
-                lower_faces.extend(
-                    steps(end, waist, lower, end, angle, ((0.28, 3.8, 1.6), (1, 0.5, 3.4)))
-                )
-            continue
-        ridge = between(end, waist, 0.63)
-        girdle_faces.append(
-            Facet((between(end, shoulder, 0.45), shoulder, ridge), 0.9, 3.8, angle + 0.12)
+    pieces = []
+    for i, p in enumerate(hull):
+        a, b = hull[i - 1], hull[(i + 1) % len(hull)]
+        trim = 40 if p in (points[0], points[-1]) else 32
+        x, y = between(p, a, min(0.4, trim / math.dist(a, p)))
+        u, v = between(p, b, min(0.4, trim / math.dist(b, p)))
+        pieces.append(f"{'L' if i else 'M'}{x:.2f} {y:.2f} Q{p[0]:.2f} {p[1]:.2f} {u:.2f} {v:.2f}")
+    return " ".join(pieces) + "Z"
+
+
+def segment(a: Point, b: Point) -> str:
+    return f"M{a[0]:.2f} {a[1]:.2f} L{b[0]:.2f} {b[1]:.2f}"
+
+
+@cache
+def double_cut(gem: Gem, roll: float) -> str:
+    light = Light(0.5 + roll / math.tau, 0.65 + 0.42 * abs(math.sin(roll)))
+    panels = visible_panels(gem.cut, roll)
+    body = outline(panels)
+    pieces = [
+        polish(gem),
+        f'<clipPath id="bodyClip"><path d="{body}"/></clipPath>',
+        f'<path d="{body}" fill="url(#side)" stroke="#{gem.tones[0]}" stroke-width="16"/>',
+        '<g clip-path="url(#bodyClip)">',
+    ]
+    seams, shoulders, core, highlights = {}, [], [], []
+    for panel in panels:
+        corners = panel.corners
+        outer = len(corners) == 4
+        if outer:
+            a, b, q, p = corners
+            seams[panel.edge] = segment(a, b)
+            shoulders.append(segment(p, q))
+            visibility = min(1, abs(facing(a, b, p)) / 22000)
+            highlights.append((panel.edge, p, panel.side, visibility))
+        else:
+            p, q, tip = corners
+            core.append(segment(p, q) + f" L{tip[0]:.2f} {tip[1]:.2f}Z")
+        # Keep reflection patterns tied to the same physical facet as other
+        # panels turn away. Each sector has at most eight subdivisions.
+        index = (0 if outer else 40) + panel.edge * 10
+        glancing = 0.045 * panel.side * math.sin(roll)
+        reflection = Light(light.angle + glancing, light.energy)
+        pieces.extend(
+            paint_face(face, gem, reflection, i, panel.side)
+            for i, face in enumerate(panel.facets, index)
         )
-        if exposed:
-            split = between(end, lower, 0.47)
-            knee = between(end, lower, 0.75)
-            lower_faces.extend(
-                (
-                    Facet((end, ridge, split), 3.1, 0.7, angle + 0.33),
-                    Facet((split, ridge, knee), 3.6, 1.1, angle + 0.05),
-                    Facet((ridge, waist, knee), 3.65, 1.1, angle + 0.18),
-                    Facet((waist, lower, knee), 0.95, 4.1, angle - 0.21),
-                )
-            )
-    side_light = Light(light.angle, 0.58 * light.energy)
-    facets = "".join(
-        paint_face(face, gem, side_light, i)
-        for i, face in enumerate(girdle_faces + lower_faces, first_id)
-    )
-    return f"""<clipPath id="flankClip"><path d="{outline}"/></clipPath>
-        <path d="{outline}" fill="url(#side)" stroke="#{gem.tones[0]}" stroke-width="14"/>
-        <g clip-path="url(#flankClip)">{facets}
-        <path d="{outline}" stroke="url(#rim)" stroke-width="12" fill="none"/></g>"""
+        pieces.append(dispersion(panel.facets, gem, reflection))
+
+    center = 387 + 360 * math.sin(math.tau * light.angle)
+    core_path = " ".join(core)
+    shoulder_path = " ".join(shoulders)
+    girdle_path = " ".join(seams.values())
+    pieces.append(f"""<clipPath id="tableClip"><path d="{core_path}" fill-rule="evenodd"/></clipPath>
+        <g clip-path="url(#tableClip)">
+        <linearGradient id="beam" gradientUnits="userSpaceOnUse"
+        x1="{center - 150:.1f}" y1="-130" x2="{center + 150:.1f}" y2="90">
+        <stop stop-color="white" stop-opacity="0"/>
+        <stop offset=".48" stop-color="white" stop-opacity=".22"/>
+        <stop offset=".51" stop-color="white" stop-opacity=".04"/>
+        <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        <rect x="-60" y="-300" width="900" height="600" fill="url(#glass)"/>
+        <rect x="-60" y="-300" width="900" height="600" fill="url(#beam)"/></g>
+        <path d="{shoulder_path}" stroke="url(#rim)" stroke-width="5" fill="none"/>
+        <path d="{girdle_path}" stroke="#{gem.tones[0]}" stroke-width="10" opacity=".55" fill="none"/>
+        <path d="{girdle_path}" stroke="url(#girdle)" stroke-width="6" fill="none"/>
+        <path d="{body}" stroke="url(#side)" stroke-width="32" fill="none"/>
+        <path d="{body}" stroke="url(#rim)" stroke-width="19" fill="none"/>
+        {scintillation(gem, Light(1 - light.angle, light.energy), highlights)}
+        <path d="{body}" stroke="#{gem.tones[0]}" stroke-width="6" fill="none"/>
+        </g>""")
+    return "".join(pieces)
 
 
 def stone(gem: Gem, phase: float, role: str) -> str:
-    # Orthographic roll around the long axis through the tip. The raised
-    # table and the recessed culet travel in opposite directions.
-    travel = roll_phase(phase)
-    arc = math.sin(math.tau * travel)
-    swing = arc * (6.5 + 1.5 * arc)
-    roll = math.radians(arc * (38 + 10 * arc))
-    foreshortening = 1 - 0.046 * min(0, arc) ** 2
-    light = Light(0.5 + travel, 0.65 + 0.42 * math.sin(math.pi * travel))
-    slope = math.tan(roll)
-    table_offset = roll_offset(41, slope)
-    dx, dy = table_offset
-    table = tuple(shifted(p, table_offset) for p in CROWN)
-    faces = crown(gem.cut, table)
-    reflections = pavilion(gem.cut, shifted(CULET, roll_offset(-71.75, slope)))
+    roll = math.tau * roll_phase(phase)
+    arc = math.sin(roll)
     x, y = CURSORS[role].anchor
-    angle = 51 + swing
+    angle = 51 + 6 * arc
     scale = 0.065
     width = 0.91
     if role == "UpArrow":
@@ -251,42 +301,8 @@ def stone(gem: Gem, phase: float, role: str) -> str:
         angle += 16 * math.sin(math.pi * phase) ** 2
     elif role not in ("Arrow", "Hand"):
         angle += 4
-    pivot = f"translate({x} {y:.3f}) rotate({angle:.4f}) scale({scale})"
-    pieces = [
-        polish(gem),
-        (
-            f'<g transform="{pivot} '
-            f'scale({foreshortening:.5f} {width * math.cos(roll):.5f}) rotate(-36.27) translate(-54 -45)">'
-        ),
-        flank(gem, light, slope, len(faces) + len(reflections)),
-        f'<path d="{OUTLINE}" fill="none" stroke="#{gem.tones[0]}" stroke-width="14"/>',
-        '<g clip-path="url(#bodyClip)">',
-        f'<path d="{OUTLINE}" fill="url(#side)"/>',
-    ]
-    pieces.extend(paint_face(f, gem, light, i) for i, f in enumerate(faces))
-    pieces.append(dispersion(faces, gem, light))
-    pieces.append(f'<g transform="translate({dx:.3f} {dy:.3f})"><g clip-path="url(#tableClip)">')
-    pieces.extend(paint_face(f, gem, light, i) for i, f in enumerate(reflections, len(faces)))
-    pieces.append(dispersion(reflections, gem, light))
-    center = 422 + 292 * math.sin(math.tau * light.angle)
-    pieces.append(f"""<linearGradient id="beam" gradientUnits="userSpaceOnUse"
-        x1="{center - 150:.1f}" y1="250" x2="{center + 150:.1f}" y2="440">
-        <stop stop-color="white" stop-opacity="0"/>
-        <stop offset=".48" stop-color="white" stop-opacity=".22"/>
-        <stop offset=".51" stop-color="white" stop-opacity=".04"/>
-        <stop offset="1" stop-color="white" stop-opacity="0"/>
-        </linearGradient>
-        <path d="{TABLE}" fill="url(#glass)"/>
-        <rect width="984" height="736" fill="url(#beam)"/></g>
-        <path d="{TABLE}" stroke="url(#rim)" stroke-width="5" fill="none"/>
-        </g>
-        <path d="{OUTLINE} {BEVEL}" fill="url(#side)" fill-rule="evenodd"/>
-        <path d="{BEVEL} {SIDE}" fill="url(#rim)" fill-rule="evenodd"/>
-        <path d="{SIDE}" fill="none" stroke="white" stroke-width="3" opacity=".85"/>
-        <g transform="translate({dx:.3f} {dy:.3f})">{scintillation(gem, light)}</g>
-        <path d="{OUTLINE}" fill="none" stroke="#{gem.tones[0]}" stroke-width="10"/>
-        </g></g>""")
-    return "".join(pieces)
+    pivot = f"translate({x} {y:.3f}) rotate({angle:.4f}) scale({scale} {width * scale:.6f})"
+    return f'<g transform="{pivot}">{double_cut(gem, roll)}</g>'
 
 
 def document(role: str | int, frame: int, color: str = "IceBlue") -> str:

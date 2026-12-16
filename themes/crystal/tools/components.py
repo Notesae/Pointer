@@ -52,8 +52,9 @@ def hotspot(role: str, size: int) -> tuple[int, int]:
 
 
 def roll_phase(phase: float) -> float:
-    t = min(phase / 0.91, 1)
-    return t - 0.78 * math.sin(math.tau * t) / math.tau if t < 1 else 0
+    # One revolution with matching front and back easing and a short rest.
+    t = min(phase * 12 / 11, 1)
+    return t - 0.24 * math.sin(2 * math.tau * t) / (2 * math.tau) if t < 1 else 0
 
 
 def pulse(phase):

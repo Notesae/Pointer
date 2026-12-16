@@ -7,10 +7,8 @@ from functools import cache
 from static_trace import A, B, D
 
 Point = tuple[float, float]
-# Preserve the tip and both shoulders. The back point sits closer to the
-# shoulder line, and the table and pavilion follow the new rear facets.
+# The two crowns meet on this outline and share a common axis.
 GIRDLE = (A, B, (720, 533), D)
-CROWN = ((237, 155), (557, 241), (586, 432), (338, 381))
 CULET = (443, 316)
 
 
@@ -90,6 +88,10 @@ def between(a: Point, b: Point, t=0.5) -> Point:
     return a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
 
 
+# Parallel corresponding edges keep each cut plane flat during rotation.
+CROWN = tuple(between(CULET, corner, 0.55) for corner in GIRDLE)
+
+
 @dataclass(frozen=True)
 class Facet:
     vertices: tuple[Point, ...]
@@ -135,11 +137,11 @@ def brilliant(a, b, c, d, angle, split):
             yield Facet((end, peak, corner), 5.6 - 5 * i, 1.2 + 3 * i, angle + 0.42)
 
 
-def crown(cut: Cut, table=CROWN) -> tuple[Facet, ...]:
+def crown(cut: Cut, table=CROWN, girdle=GIRDLE, edges=range(4)) -> tuple[Facet, ...]:
     faces = []
-    for i in range(4):
+    for i in edges:
         j = (i + 1) % 4
-        a, b, c, d = GIRDLE[i], GIRDLE[j], table[j], table[i]
+        a, b, c, d = girdle[i], girdle[j], table[j], table[i]
         angle = i / 4
         if cut == Cut.SCISSOR:
             faces.extend(scissors(a, b, c, d, angle))
@@ -155,11 +157,11 @@ def crown(cut: Cut, table=CROWN) -> tuple[Facet, ...]:
     return tuple(faces)
 
 
-def pavilion(cut: Cut, culet=CULET) -> tuple[Facet, ...]:
-    """Reflections visible through the single polished table."""
+def pavilion(cut: Cut, culet=CULET, table=CROWN, edges=range(4)) -> tuple[Facet, ...]:
+    """Inner facets converging at the summit of either crown."""
     faces = []
-    for i, a in enumerate(CROWN):
-        b = CROWN[(i + 1) % 4]
+    for i in edges:
+        a, b = table[i], table[(i + 1) % 4]
         angle = 0.125 + i / 4
         if cut == Cut.STEP:
             levels = ((0.14, 5.4, 2), (0.21, 0.3, 3), (0.32, 4.7, 1.5), (1, 1.3, 3.9))

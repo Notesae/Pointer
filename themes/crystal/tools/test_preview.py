@@ -3,6 +3,7 @@
 import subprocess
 import sys
 import unittest
+from collections import Counter
 from xml.etree import ElementTree
 
 import preview_motion
@@ -10,7 +11,6 @@ import preview_roles
 import static_trace
 from components import CURSORS, POINTERS, hotspot
 from gemstones import GEMS, Cut, pavilion
-from optics import OUTLINE, TABLE
 from PIL import Image, ImageChops, ImageSequence, ImageStat
 from raster import render
 
@@ -48,14 +48,18 @@ preview_motion.document(0, 0)
                     doc = ElementTree.fromstring(preview_motion.document(role, frame, color))
                     body = doc.find('.//{*}g[@clip-path="url(#bodyClip)"]')
                     self.assertIsNotNone(body.find('.//{*}g[@clip-path="url(#tableClip)"]/{*}rect'))
-                    for name, path in (("bodyClip", OUTLINE), ("tableClip", TABLE)):
-                        clip = doc.find(f'.//{{*}}clipPath[@id="{name}"]/{{*}}path')
-                        self.assertEqual(clip.get("d"), path)
+                    clips = [
+                        doc.find(f'.//{{*}}clipPath[@id="{name}"]/{{*}}path').get("d")
+                        for name in ("bodyClip", "tableClip")
+                    ]
                     planes = tuple(p.get("points") for p in body.findall(".//{*}polygon"))
                     if frame == 0:
+                        rest_clips = clips
                         rest = planes
                         cuts.add(rest)
                     else:
+                        for before, after in zip(rest_clips, clips, strict=True):
+                            self.assertNotEqual(before, after)
                         self.assertNotEqual(planes, rest)
                 if role == "Arrow":
                     self.assertEqual(first, preview_motion.document(role, spec.frames - 1, color))
@@ -83,22 +87,40 @@ preview_motion.document(0, 0)
             self.assertLessEqual(box[3] - box[1], 7)
             self.assertGreaterEqual(box[2] - box[0], 20)
 
+    def test_matching_cuts_on_both_faces(self):
+        # Compare actual projected vertices in the stone's local coordinates.
+        # At 90 and 270 degrees, the waist passes through y=0.
+        def facets(color, frame, sign):
+            doc = ElementTree.fromstring(preview_motion.document("Arrow", frame, color))
+            body = doc.find('.//{*}g[@clip-path="url(#bodyClip)"]')
+            planes = Counter()
+            for face in body.findall("./{*}polygon"):
+                points = (p.split(",") for p in face.get("points").split())
+                planes[tuple((float(x), sign * float(y)) for x, y in points)] += 1
+            return planes
+
+        for color in GEMS:
+            for front, back in ((0, 44), (11, 33), (22, 22), (55, 77), (66, 66)):
+                with self.subTest(color=color, frame=front):
+                    actual = facets(color, front, 1)
+                    self.assertTrue(actual)
+                    self.assertEqual(actual, facets(color, back, -1))
+
     def test_volume_at_both_roll_extremes(self):
-        # At +48 and -28 degrees a flat sheet retains only 67% and 84%
-        # of the face-on area. Measure coverage after desktop resampling.
         for color in GEMS:
             frames = [
                 render(preview_motion.document("Arrow", frame, color), 384).getchannel("A")
-                for frame in (0, 31, 57)
+                for frame in (0, 22, 66, 31, 57)
             ]
             for size in preview_motion.SIZES:
                 with self.subTest(color=color, size=size):
-                    rest, right, left = [
+                    rest, right, left, oblique, reverse = [
                         alpha.resize((size, size), Image.Resampling.LANCZOS) for alpha in frames
                     ]
                     area = sum(rest.tobytes())
-                    for turned in (right, left):
+                    for turned in (right, left, oblique, reverse):
                         self.assertGreater(sum(turned.tobytes()), 0.89 * area)
+                        self.assertLess(sum(turned.tobytes()), 1.12 * area)
                         self.assertGreaterEqual(turned.getpixel(hotspot("Arrow", size)), 128)
                     delta = ImageChops.difference(right, left)
                     self.assertGreater(sum(delta.tobytes()), 0.2 * area)

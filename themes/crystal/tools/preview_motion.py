@@ -6,7 +6,7 @@ from pathlib import Path
 
 from components import CURSORS
 from gemstones import GEMS
-from optics import PERIODS, PREVIEW_ROLES, document
+from optics import PERIODS, PREVIEW_ROLES, document, double_cut
 from PIL import Image, ImageDraw, ImageFont
 from raster import render
 
@@ -101,6 +101,32 @@ def gallery():
     save_webp(OUT / "gemstones.webp", frames)
 
 
+def profiles():
+    # Keep the long axis horizontal to compare both crowns directly.
+    views = ("正面  0°", "侧面  90°", "背面  180°", "另一侧  270°")
+    width, height = 294, 170
+    sheet = Image.new("RGB", (144 + width * len(views), 60 + height * len(GEMS)), "#101624")
+    draw = ImageDraw.Draw(sheet)
+    title, caption = font(18, True), font(14)
+    draw.text((22, 30), "双面切割", font=title, fill="white", anchor="lm")
+    for i, heading in enumerate(views):
+        draw.text((144 + i * width + width // 2, 30), heading, font=title, fill="#dbe8fa", anchor="mm")
+    for j, gem in enumerate(GEMS.values()):
+        y = 60 + j * height
+        draw.line((16, y, sheet.width - 16, y), fill="#253247")
+        draw.text((22, y + 69), gem.name, font=title, fill="#" + gem.tones[4], anchor="lm")
+        draw.text((22, y + 100), gem.cut.value, font=caption, fill="#c2cfe2", anchor="lm")
+        for i in range(len(views)):
+            svg = (
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -250 940 500">'
+                + double_cut(gem, i * math.pi / 2)
+                + "</svg>"
+            )
+            image = render(svg, 940, 500).resize((282, 150), Image.Resampling.LANCZOS)
+            sheet.paste(image, (150 + i * width, y + 10), image)
+    sheet.save(OUT / "DoubleCut.png")
+
+
 def states():
     columns = [frames_for("IceBlue", role, 168) for role in range(len(PERIODS))]
     title, small = font(18, True), font(13)
@@ -137,6 +163,7 @@ def states():
 
 def build():
     OUT.mkdir(exist_ok=True)
+    profiles()
     gallery()
     states()
 
